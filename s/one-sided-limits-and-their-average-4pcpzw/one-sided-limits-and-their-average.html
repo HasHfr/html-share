@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-sided limits and their average</title>
+<meta name="claude:search" content="A dark-themed study page on one-sided limits of piecewise functions, worked from handwritten homework. For three piecewise functions it finds the left-hand and right-hand limits at x = 1 and their average, with animated graphs where two points approach x = 1 from each side, step-by-step solutions and quick check questions.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#131a2c;--card2:#18213a;--ink:#e8ecf7;--muted:#9aa6c4;--line:#24304d;--L:#7dd3fc;--R:#f9a8d4;--avg:#facc15;--acc:#ff5c8a;--ok:#4ade80;--bad:#fb7185}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.1;margin:0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+header h1{font-weight:300;font-size:clamp(32px,5.5vw,50px)}
+header p{color:var(--muted);margin:12px 0 0;max-width:64ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.how b{display:block;font-size:17px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
+</style>
+<header>
+  <div class="wrap">
+    <h1>One-sided limits and their average</h1>
+    <p>For each piecewise function, find the left-hand limit and the right-hand limit at x = 1, then their average. In the graphs, two points slide toward x = 1 from each side, and the height each one is heading for is that limit.</p>
+    <div class="how">
+      <div><b style="color:var(--L)">Left limit, x → 1⁻</b>Come from values below 1, like 0.9, 0.99. Use the piece for x &lt; 1.</div>
+      <div><b style="color:var(--R)">Right limit, x → 1⁺</b>Come from values above 1, like 1.1, 1.01. Use the piece for x &gt; 1.</div>
+      <div><b style="color:var(--avg)">Average</b>(left + right) / 2, the point halfway between the two heights.</div>
+    </div>
+    <nav><a href="#p1">Problem 1</a><a href="#p2">Problem 2</a><a href="#p3">Problem 3</a></nav>
+  </div>
+</header>
+
+<style>
+section{padding:44px 0 12px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--acc);font-weight:700;font-size:15px}
+section h2{font-size:clamp(26px,4vw,34px);font-weight:700;margin-top:6px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0}
+.task .prob{font-size:1.15em}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--L);padding-left:12px;margin:10px 0 0}
+.graph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.graph canvas{display:block;width:100%;border-radius:10px;background:#0e1426}
+.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px;font-size:15px}
+.read div{background:var(--card2);border-radius:10px;padding:8px 12px}
+.read b{font-size:18px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{flex:1 1 200px;accent-color:var(--acc);min-height:44px}
+h3{font-size:20px;margin:28px 0 10px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--card2);border-left:4px solid var(--c)}
+.row .lbl{font-weight:600;color:var(--c)}
+.row .calc{overflow-x:auto;overflow-y:hidden}
+.row .val{font-weight:700;font-size:19px;text-align:end}
+@media(max-width:560px){.row{grid-template-columns:1fr auto}.row .calc{grid-column:1/-1;grid-row:2}}
+.answer{background:var(--card2);border-left:4px solid var(--avg);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:18px}
+.quiz{margin:20px 0 28px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button.right{border-color:var(--ok);background:#14331f}
+.opts button.wrong{border-color:var(--bad);background:#3a1620}
+.fb{margin:10px 0 0;font-size:15px;color:var(--muted)}
+</style>
+
+<section id="p1">
+  <div class="wrap">
+    <div class="kicker">Problem 1 · at x = 1</div>
+    <h2>A line meets a parabola</h2>
+    <div class="task"><div class="prob">$$f(x)=\begin{cases}x+3, & \text{if } 0\le x\lt 1\\[4pt] x^2-3x, & \text{if } 1\lt x\le 2\end{cases}$$</div></div>
+    <div class="graph" id="g1"><canvas></canvas><div class="read"></div>
+      <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move both points toward x = 1"></div></div>
+    <h3>Solution</h3>
+    <div class="rows">
+      <div class="row" style="--c:var(--L)"><span class="lbl">Left limit</span><span class="calc">\(\displaystyle\lim_{x\to1^-}(x+3)=1+3\)</span><span class="val">4</span></div>
+      <div class="row" style="--c:var(--R)"><span class="lbl">Right limit</span><span class="calc">\(\displaystyle\lim_{x\to1^+}(x^2-3x)=1-3\)</span><span class="val">−2</span></div>
+      <div class="row" style="--c:var(--avg)"><span class="lbl">Average</span><span class="calc">\(\dfrac{4+(-2)}{2}=\dfrac{2}{2}\)</span><span class="val">1</span></div>
+    </div>
+    <div class="answer">Left = 4 · Right = −2 · <b>Average = 1</b></div>
+    <div class="quiz" data-q="1"></div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="wrap">
+    <div class="kicker">Problem 2 · at x = 1</div>
+    <h2>A logarithm meets an exponential</h2>
+    <div class="task"><div class="prob">$$y=\begin{cases}\log_2 \dfrac{x}{4}, & \text{if } 0\lt x\lt 1\\[8pt] e^{x-1}+2, & \text{if } 1\le x\le 2\end{cases}$$</div></div>
+    <div class="graph" id="g2"><canvas></canvas><div class="read"></div>
+      <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move both points toward x = 1"></div></div>
+    <h3>Solution</h3>
+    <div class="rows">
+      <div class="row" style="--c:var(--L)"><span class="lbl">Left limit</span><span class="calc">\(\displaystyle\lim_{x\to1^-}\log_2\tfrac{x}{4}=\log_2\tfrac14=\log_2 2^{-2}\)</span><span class="val">−2</span></div>
+      <div class="row" style="--c:var(--R)"><span class="lbl">Right limit</span><span class="calc">\(\displaystyle\lim_{x\to1^+}\left(e^{x-1}+2\right)=e^0+2=1+2\)</span><span class="val">3</span></div>
+      <div class="row" style="--c:var(--avg)"><span class="lbl">Average</span><span class="calc">\(\dfrac{(-2)+3}{2}\)</span><span class="val">1/2</span></div>
+    </div>
+    <div class="answer">Left = −2 · Right = 3 · <b>Average = 1/2</b></div>
+    <div class="quiz" data-q="2"></div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="wrap">
+    <div class="kicker">Problem 3 · at x = 1</div>
+    <h2>A logarithm meets a parabola</h2>
+    <div class="task"><div class="prob">$$f(x)=\begin{cases}\log_2(x+15), & \text{if } 0\le x\le 1\\[4pt] x^2-ax-1, & \text{if } x\gt 1\end{cases}$$</div>
+      <p class="note">The coefficient before x could be the letter a or the number 9. The graph starts at 9; move the slider to try other values.</p></div>
+    <div class="graph" id="g3"><canvas></canvas><div class="read"></div>
+      <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move both points toward x = 1"></div>
+      <div class="ctrl"><label for="ka">coefficient a = <b id="kv">9</b></label><input id="ka" type="range" min="-10" max="10" step="1" value="9"></div></div>
+    <h3>Solution</h3>
+    <div class="rows">
+      <div class="row" style="--c:var(--L)"><span class="lbl">Left limit</span><span class="calc">\(\displaystyle\lim_{x\to1^-}\log_2(x+15)=\log_2 16=\log_2 2^4\)</span><span class="val">4</span></div>
+      <div class="row" style="--c:var(--R)"><span class="lbl">Right limit</span><span class="calc">\(\displaystyle\lim_{x\to1^+}(x^2-ax-1)=1-a-1\)</span><span class="val">−a</span></div>
+      <div class="row" style="--c:var(--avg)"><span class="lbl">Average</span><span class="calc">\(\dfrac{4+(-a)}{2}\)</span><span class="val">(4 − a)/2</span></div>
+    </div>
+    <div class="answer">Left = 4 · Right = −a · <b>Average = (4 − a)/2</b><br><span style="font-size:16px;color:var(--muted)">If the coefficient is 9: right = −9, average = (4 − 9)/2 = <b style="color:var(--ink)">−5/2</b></span></div>
+    <div class="quiz" data-q="3"></div>
+  </div>
+</section>
+
+<style>footer{padding:28px 0 56px;color:var(--muted);font-size:14px}</style>
+<footer><div class="wrap">Transcribed from handwritten notes (section X, page 10).</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = v => { const r = Math.round(v * 100) / 100; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+const C = {grid:'#1b2540', axis:'#3b4b72', txt:'#9aa6c4', ink:'#e8ecf7', L:'#7dd3fc', R:'#f9a8d4', avg:'#facc15', bg:'#0e1426'};
+
+const P = {
+  g1: {L:{f:x=>x+3, from:0, closed:false}, R:{f:x=>x*x-3*x, to:2, closed:false}, xmin:-0.15, xmax:2.15},
+  g2: {L:{f:x=>Math.log2(x/4), from:0.02, closed:false}, R:{f:x=>Math.exp(x-1)+2, to:2, closed:true}, xmin:-0.1, xmax:2.15, ymin:-7, ymax:6},
+  g3: {a:9, L:{f:x=>Math.log2(x+15), from:0, closed:true}, R:{f:null, to:2.5, closed:false}, xmin:-0.15, xmax:2.65}
+};
+P.g3.R.f = x => x*x - P.g3.a*x - 1;
+
+function graph(id) {
+  const p = P[id], el = document.getElementById(id);
+  const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+  const rd = el.querySelector('.read'), sl = el.querySelector('.scrub'), btn = el.querySelector('.play');
+  let W = 0, H = 0, t = reduce ? 1 : 0, hold = 0, playing = !reduce, ymin, ymax;
+
+  function range() {
+    if (p.ymin != null && id !== 'g3') { ymin = p.ymin; ymax = p.ymax; return; }
+    let lo = 0, hi = 0;
+    for (let i = 0; i <= 100; i++) {
+      const a = p.L.from + (1 - p.L.from) * i / 100, b = 1 + (p.R.to - 1) * i / 100;
+      for (const v of [p.L.f(a), p.R.f(b)]) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    }
+    const pad = (hi - lo) * 0.15 + 0.5; ymin = lo - pad; ymax = hi + pad;
+  }
+  const X = x => (x - p.xmin) / (p.xmax - p.xmin) * W, Y = y => H - (y - ymin) / (ymax - ymin) * H;
+  const line = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+  const step = v => { const raw = v / 6, m = 10 ** Math.floor(Math.log10(raw)), n = raw / m; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * m; };
+  const text = (s, x, y, c, w = '600 13px') => { ctx.font = w + ' Hanken Grotesk, sans-serif'; ctx.fillStyle = c; const tw = ctx.measureText(s).width; ctx.fillText(s, Math.max(4, Math.min(W - tw - 4, x)), Math.max(14, Math.min(H - 6, y))); };
+  function ring(x, y, c, closed) { ctx.lineWidth = 2.5; ctx.strokeStyle = c; ctx.fillStyle = closed ? c : C.bg; ctx.beginPath(); ctx.arc(X(x), Y(y), 6, 0, 7); ctx.fill(); ctx.stroke(); }
+  function curve(f, a, b, c) { ctx.strokeStyle = c; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const x = a + (b - a) * i / 200, y = f(x); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); } ctx.stroke(); }
+
+  function size() { const d = devicePixelRatio || 1; W = cv.clientWidth; H = Math.round(Math.max(260, Math.min(430, W * 0.6))); cv.style.height = H + 'px'; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(); }
+
+  function draw() {
+    if (!W) return;
+    range(); ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.strokeStyle = C.grid;
+    for (let i = 0; i <= 2.5; i += 0.5) { if (i > p.xmax) break; line(X(i), 0, X(i), H); if (i) text(fmt(i), X(i) + 3, Y(0) + 16, C.txt, '12px'); }
+    const s = step(ymax - ymin);
+    for (let j = Math.ceil(ymin / s) * s; j <= ymax; j += s) { line(0, Y(j), W, Y(j)); if (Math.abs(j) > 1e-9) text(fmt(j), X(0) + 5, Y(j) - 3, C.txt, '12px'); }
+    ctx.strokeStyle = C.axis; ctx.lineWidth = 1.5; line(0, Y(0), W, Y(0)); line(X(0), 0, X(0), H);
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(250,204,21,0.35)'; line(X(1), 0, X(1), H); ctx.setLineDash([]);
+    text('x = 1', X(1) + 5, 16, C.avg, '600 12px');
+
+    const Lv = p.L.f(1), Rv = p.R.f(1);
+    ctx.globalAlpha = 0.35; curve(p.L.f, p.L.from, 1, C.L); curve(p.R.f, 1, p.R.to, C.R); ctx.globalAlpha = 1;
+
+    const e = 1 - (1 - Math.min(t, 1)) ** 2;
+    const xl = p.L.from + (1 - p.L.from) * e * 0.999, xr = p.R.to - (p.R.to - 1) * e * 0.999;
+    curve(p.L.f, p.L.from, xl, C.L); curve(p.R.f, xr, p.R.to, C.R);
+
+    const done = t >= 1;
+    if (done) {
+      ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = C.L; line(X(0), Y(Lv), X(1), Y(Lv));
+      ctx.strokeStyle = C.R; line(X(1), Y(Rv), X(0), Y(Rv));
+      ctx.setLineDash([]);
+      ring(1, Lv, C.L, p.L.closed); ring(1, Rv, C.R, p.R.closed);
+      const av = (Lv + Rv) / 2;
+      ctx.strokeStyle = C.avg; ctx.lineWidth = 2; line(X(1), Y(Lv), X(1), Y(Rv));
+      ctx.fillStyle = C.avg; ctx.beginPath(); ctx.moveTo(X(1), Y(av) - 8); ctx.lineTo(X(1) + 8, Y(av)); ctx.lineTo(X(1), Y(av) + 8); ctx.lineTo(X(1) - 8, Y(av)); ctx.fill();
+      text('left limit ' + fmt(Lv), X(1) - 120, Y(Lv) - 10, C.L);
+      text('right limit ' + fmt(Rv), X(1) + 14, Y(Rv) + (Rv > Lv ? -10 : 20), C.R);
+      text('average ' + fmt(av), X(1) + 14, Y(av) + 5, C.avg, '700 14px');
+    } else {
+      for (const [x, f, c] of [[xl, p.L.f, C.L], [xr, p.R.f, C.R]]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(x), Y(f(x)), 7, 0, 7); ctx.fill(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(x), Y(f(x)), 4.5, 0, 7); ctx.fill(); }
+    }
+    rd.innerHTML =
+      `<div>From the left: x = ${done ? '1⁻' : fmt(xl)}<br><b style="color:${C.L}">f → ${fmt(done ? Lv : p.L.f(xl))}</b></div>` +
+      `<div>From the right: x = ${done ? '1⁺' : fmt(xr)}<br><b style="color:${C.R}">f → ${fmt(done ? Rv : p.R.f(xr))}</b></div>` +
+      `<div>Average<br><b style="color:${C.avg}">${done ? fmt((Lv + Rv) / 2) : '…'}</b></div>`;
+    sl.value = Math.round(Math.min(t, 1) * 1000);
+  }
+
+  let last = 0;
+  function tick(now) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (playing) {
+      if (t >= 1) { hold += dt; if (hold > 2.5) { t = 0; hold = 0; } }
+      else t = Math.min(1, t + dt / 4);
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  btn.textContent = playing ? 'Pause' : 'Play';
+  btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing && t >= 1) { t = 0; hold = 0; } });
+  sl.addEventListener('input', () => { playing = false; btn.textContent = 'Play'; t = sl.value / 1000; hold = 0; draw(); });
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  requestAnimationFrame(tick);
+  return { draw };
+}
+
+const gs = {};
+for (const id of Object.keys(P)) gs[id] = graph(id);
+
+const ka = document.getElementById('ka');
+ka.addEventListener('input', () => { P.g3.a = +ka.value; document.getElementById('kv').textContent = fmt(P.g3.a); gs.g3.draw(); });
+
+const Q = {
+  1: [
+    {q:'For the left-hand limit at x = 1, which piece do you use?', o:['x + 3', 'x² − 3x', 'both'], a:0, e:'Coming from the left means x < 1, and the piece for 0 ≤ x < 1 is x + 3.'},
+    {q:'f(1) is not defined here. Does the limit from the left still exist?', o:['Yes, it is 4', 'No'], a:0, e:'A limit only looks at values near 1, not at 1 itself. The open circles in the graph show that the point x = 1 is missing.'},
+    {q:'If the right piece were x² + 3, what would the average be?', o:['4', '1', '3.5'], a:0, e:'Right limit = 1 + 3 = 4, left limit = 4, so the average is (4 + 4)/2 = 4. When both sides match, the average is just that shared value.'}
+  ],
+  2: [
+    {q:'Why is log₂(1/4) = −2?', o:['Because 2⁻² = 1/4', 'Because 1/4 = 0.25', 'Because log of a fraction is always −2'], a:0, e:'log₂ asks which power of 2 gives the number. 2⁻² = 1/2² = 1/4.'},
+    {q:'What is e⁰?', o:['1', '0', 'e'], a:0, e:'Any non-zero number to the power 0 is 1, so e^(1−1) + 2 = 1 + 2 = 3.'}
+  ],
+  3: [
+    {q:'If the coefficient is 9, what is the right-hand limit?', o:['−9', '9', '−7'], a:0, e:'1² − 9·1 − 1 = 1 − 9 − 1 = −9. Set the slider to 9 to see it.'},
+    {q:'For which value of a are the left and right limits equal?', o:['a = −4', 'a = 4', 'a = 0'], a:0, e:'Right limit = −a, left limit = 4, so −a = 4 gives a = −4. Set the slider to −4 and the two ends meet.'},
+    {q:'Why is log₂ 16 = 4?', o:['Because 2⁴ = 16', 'Because 16 / 4 = 4', 'Because 4² = 16'], a:0, e:'The log base 2 of 16 is the power of 2 that gives 16, and 2·2·2·2 = 16.'}
+  ]
+};
+for (const box of document.querySelectorAll('.quiz')) {
+  const list = Q[box.dataset.q];
+  box.innerHTML = '<h3>Check yourself</h3>' + list.map((x, i) =>
+    `<div class="q" data-i="${i}"><p>${x.q}</p><div class="opts">${x.o.map((o, j) => `<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.opts button'); if (!b) return;
+    const q = b.closest('.q'), item = list[q.dataset.i], ok = +b.dataset.j === item.a;
+    q.querySelectorAll('.opts button').forEach(x => x.classList.remove('right', 'wrong'));
+    b.classList.add(ok ? 'right' : 'wrong');
+    const fb = q.querySelector('.fb'); fb.hidden = false; fb.textContent = (ok ? 'Right. ' : 'Not quite. ') + item.e;
+  });
+}
+
+try { renderMathInElement(document.body, {delimiters:[{left:'$$', right:'$$', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false}); } catch (e) {}
+}
+</script>
+</body>
+</html>
