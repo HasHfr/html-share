@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and continuity</title>
+<meta name="claude:search" content="A math worksheet page transcribed from handwritten notes, with limit problems and piecewise continuity problems. Each problem is typeset as formulas with a short worked solution and answer. Clean study sheet on a deep blue header with white cards.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f9fc,#071a2e);--card:light-dark(#ffffff,#0d2a47);--ink:light-dark(#0a2540,#e9f4ff);--muted:light-dark(#4a6178,#9cb6cf);--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--line:light-dark(#dbe6f0,#1d3d5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.1;margin:0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:48px 0 40px}
+header h1{font-weight:300;font-size:clamp(34px,6vw,52px)}
+header p{color:var(--sky);margin:12px 0 0;max-width:60ch}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+nav a{color:#fff;text-decoration:none;border:1px solid #2d4f73;border-radius:999px;padding:10px 18px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--sky);color:var(--sea);outline:none}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Limits and continuity</h1>
+    <p>Transcribed from handwritten notes: two sections of problems, each with a short worked solution.</p>
+    <nav><a href="#limits">IX · Limits (page 9)</a><a href="#continuity">X · Continuity (page 10)</a></nav>
+  </div>
+</header>
+
+<style>
+section{padding:40px 0 8px}
+section>.wrap>h2{font-size:clamp(26px,4vw,34px);font-weight:700}
+section>.wrap>h2 span{color:var(--pink)}
+.lead{color:var(--muted);margin:8px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h3{font-size:15px;font-weight:600;color:var(--muted)}
+.prob{font-size:1.15em}
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+.ans{display:inline-block;background:var(--pink);color:#fff;font-weight:700;border-radius:8px;padding:2px 12px;margin-top:6px}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--sky);padding-left:12px;margin:10px 0 0}
+.steps{display:grid;gap:8px;margin:6px 0 4px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:light-dark(#eef5fb,#0a2238)}
+.lbl{font-weight:600;color:var(--muted);font-size:15px}
+.calc{overflow-x:auto;overflow-y:hidden}
+.val{font-weight:700;font-size:18px;text-align:end}
+.expl{margin:12px 0 6px}
+.task{margin:8px 0 0;font-weight:600;color:var(--ink)}
+.row.avg{background:light-dark(#ffe3ec,#3a1a2a)}
+.ans.ok{background:#1f9d6b}
+@media(max-width:520px){.row{grid-template-columns:1fr auto}.calc{grid-column:1/-1;grid-row:2}}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+</style>
+
+<section id="limits">
+  <div class="wrap">
+    <h2><span>IX</span> Evaluate the limits</h2>
+    <p class="lead">Each one gives 0/0 when you plug in directly, so factor, cancel, then substitute.</p>
+    <div class="controls"><button id="openAll">Show all solutions</button><button id="closeAll">Hide all solutions</button></div>
+
+    <div class="card">
+      <h3>Problem 1</h3>
+      <div class="prob">$$\lim_{x\to 2}\frac{x^2-6x+8}{x^2-8x+12}$$</div>
+      <details><summary>Solution</summary>
+        $$\frac{(x-2)(x-4)}{(x-2)(x-6)}=\frac{x-4}{x-6}\;\xrightarrow{x\to2}\;\frac{-2}{-4}$$
+        <span class="ans">= 1/2</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 2</h3>
+      <div class="prob">$$\lim_{x\to 2}\frac{4-3x^2+4x}{2x-x^2}$$</div>
+      <details><summary>Solution</summary>
+        $$\frac{-(3x+2)(x-2)}{-x(x-2)}=\frac{3x+2}{x}\;\xrightarrow{x\to2}\;\frac{8}{2}$$
+        <span class="ans">= 4</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 3</h3>
+      <div class="prob">$$\lim_{x\to 1}\frac{x^2-1}{2x^2-x-1}$$</div>
+      <details><summary>Solution</summary>
+        $$\frac{(x-1)(x+1)}{(x-1)(2x+1)}=\frac{x+1}{2x+1}\;\xrightarrow{x\to1}\;\frac{2}{3}$$
+        <span class="ans">= 2/3</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 4</h3>
+      <div class="prob">$$\lim_{x\to 3}\frac{x^3-9x+4x-12}{x^2-9}=\lim_{x\to 3}\frac{x^3-5x-12}{x^2-9}$$</div>
+      <p class="note">In the notes, −9x + 4x is simplified to −5x above the line.</p>
+      <details><summary>Solution</summary>
+        $$\frac{(x-3)(x^2+3x+4)}{(x-3)(x+3)}=\frac{x^2+3x+4}{x+3}\;\xrightarrow{x\to3}\;\frac{22}{6}$$
+        <span class="ans">= 11/3</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 5</h3>
+      <div class="prob">$$\lim_{x\to 3}\frac{x^2-7x+12}{x^2-9}$$</div>
+      <p class="note">The middle coefficient is written over in the notes; 7 is the value that makes this a 0/0 limit like the others.</p>
+      <details><summary>Solution</summary>
+        $$\frac{(x-3)(x-4)}{(x-3)(x+3)}=\frac{x-4}{x+3}\;\xrightarrow{x\to3}\;\frac{-1}{6}$$
+        <span class="ans">= −1/6</span>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="continuity">
+  <div class="wrap">
+    <h2><span>X</span> One-sided limits and continuity</h2>
+    <p class="lead">For each function, find the left-hand and right-hand limits at x = 1, then their average: (left + right) / 2.</p>
+
+    <div class="card">
+      <h3>Problem 1 · at x = 1</h3>
+      <p class="task">Task: find the left-hand and right-hand limits at x = 1, then their average.</p>
+      <div class="prob">$$f(x)=\begin{cases}x+3, & \text{if } 0\le x\lt 1\\[4pt] x^2-3x, & \text{if } 1\lt x\le 2\end{cases}$$</div>
+      <details open><summary>Solution</summary>
+        <div class="steps">
+          <div class="row"><span class="lbl">Left limit</span><span class="calc">\(\lim_{x\to1^-}(x+3)=1+3\)</span><span class="val">4</span></div>
+          <div class="row"><span class="lbl">Right limit</span><span class="calc">\(\lim_{x\to1^+}(x^2-3x)=1-3\)</span><span class="val">−2</span></div>
+          <div class="row"><span class="lbl">Value f(1)</span><span class="calc">\(x=1 \text{ is in neither piece}\)</span><span class="val">not defined</span></div>
+          <div class="row avg"><span class="lbl">Average</span><span class="calc">\(\dfrac{4+(-2)}{2}=\dfrac{2}{2}\)</span><span class="val">1</span></div>
+        </div>
+        <p class="expl">The left-hand limit is 4 and the right-hand limit is −2. They aren't equal, so the function jumps at x = 1.</p>
+        <span class="ans ok">Left = 4 · Right = −2 · Average = 1</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 2 · at x = 1</h3>
+      <p class="task">Task: find the left-hand and right-hand limits at x = 1, then their average.</p>
+      <div class="prob">$$y=\begin{cases}\log_2 \dfrac{x}{4}, & \text{if } 0\lt x\lt 1\\[6pt] e^{x-1}+2, & \text{if } 1\le x\le 2\end{cases}$$</div>
+      <details open><summary>Solution</summary>
+        <div class="steps">
+          <div class="row"><span class="lbl">Left limit</span><span class="calc">\(\lim_{x\to1^-}\log_2\tfrac{x}{4}=\log_2\tfrac14\)</span><span class="val">−2</span></div>
+          <div class="row"><span class="lbl">Right limit</span><span class="calc">\(\lim_{x\to1^+}\left(e^{x-1}+2\right)=e^0+2\)</span><span class="val">3</span></div>
+          <div class="row"><span class="lbl">Value y(1)</span><span class="calc">\(e^{0}+2\)</span><span class="val">3</span></div>
+          <div class="row avg"><span class="lbl">Average</span><span class="calc">\(\dfrac{(-2)+3}{2}=\dfrac{1}{2}\)</span><span class="val">1/2</span></div>
+        </div>
+        <p class="expl">The left-hand limit is −2 and the right-hand limit is 3. They aren't equal, so the two-sided limit at x = 1 doesn't exist and the function has a jump there.</p>
+        <span class="ans ok">Left = −2 · Right = 3 · Average = 1/2</span>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Problem 3 · at x = 1</h3>
+      <p class="task">Task: find the left-hand and right-hand limits at x = 1, then their average.</p>
+      <div class="prob">$$f(x)=\begin{cases}\log_2(x+15), & \text{if } 0\le x\le 1\\[4pt] x^2-ax-1, & \text{if } x\gt 1\end{cases}$$</div>
+      <p class="note">The letter before x looks like a parameter a, but it could be a 9. Both readings are worked out below.</p>
+      <details open><summary>Solution</summary>
+        <div class="steps">
+          <div class="row"><span class="lbl">Left limit</span><span class="calc">\(\lim_{x\to1^-}\log_2(x+15)=\log_2 16\)</span><span class="val">4</span></div>
+          <div class="row"><span class="lbl">Right limit</span><span class="calc">\(\lim_{x\to1^+}(x^2-ax-1)=1-a-1\)</span><span class="val">−a</span></div>
+          <div class="row"><span class="lbl">Value f(1)</span><span class="calc">\(\log_2 16\)</span><span class="val">4</span></div>
+          <div class="row avg"><span class="lbl">Average</span><span class="calc">\(\dfrac{4+(-a)}{2}\)</span><span class="val">(4 − a)/2</span></div>
+          <div class="row avg"><span class="lbl">If it's 9</span><span class="calc">\(\text{right} = 1-9-1=-9,\quad \dfrac{4+(-9)}{2}\)</span><span class="val">−5/2</span></div>
+        </div>
+        <p class="expl">With a parameter a, the average is (4 − a)/2. If the coefficient is 9, the right-hand limit is −9 and the average is −5/2.</p>
+        <span class="ans ok">Left = 4 · Right = −a · Average = (4 − a)/2</span>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:24px 0 48px;color:var(--muted);font-size:14px}
+</style>
+<footer><div class="wrap">Transcribed from a photo of handwritten notes.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  const opts = {delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}], throwOnError:false};
+  const render = () => { try { renderMathInElement(document.body, opts); } catch(e) {} };
+  render();
+  let queued = false;
+  const mo = new MutationObserver(() => {
+    if (queued) return; queued = true;
+    requestAnimationFrame(() => { mo.disconnect(); render(); mo.takeRecords(); mo.observe(document.body, {childList:true, subtree:true, characterData:true}); queued = false; });
+  });
+  mo.observe(document.body, {childList:true, subtree:true, characterData:true});
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#openAll, #closeAll'); if (!b) return;
+    document.querySelectorAll('details').forEach(d => d.open = b.id === 'openAll');
+  });
+}
+</script>
+</body>
+</html>
