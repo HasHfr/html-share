@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean value theorem and L'Hôpital's rule</title>
+<meta name="claude:search" content="A dark-themed study page worked from handwritten homework: finding the number c from the mean value theorem (Lagrange) for three functions on closed intervals, and four limits solved with L'Hôpital's rule. Animated graphs show a tangent line sliding until it is parallel to the secant, and points approaching a limit, with step-by-step solutions and quick check questions.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#131a2c;--card2:#18213a;--ink:#e8ecf7;--muted:#9aa6c4;--line:#24304d;--sec:#facc15;--tan:#7dd3fc;--hit:#4ade80;--acc:#ff5c8a;--ok:#4ade80;--bad:#fb7185;--pink:#f9a8d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.1;margin:0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+header h1{font-weight:300;font-size:clamp(32px,5.5vw,50px)}
+header p{color:var(--muted);margin:12px 0 0;max-width:64ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Mean value theorem and L'Hôpital's rule</h1>
+    <p>Worked from your notes (page 9 and problem 16). Part 1 finds the number c from the mean value theorem; part 2 solves four limits with L'Hôpital's rule. Each graph is animated, and every problem ends with quick check questions.</p>
+    <nav><a href="#mvt">Part 1 · Mean value theorem</a><a href="#lh">Part 2 · L'Hôpital's rule</a></nav>
+  </div>
+</header>
+
+<style>
+section.part{padding:44px 0 8px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--acc);font-weight:700;font-size:15px}
+section.part>.wrap>h2{font-size:clamp(28px,4.5vw,40px);font-weight:700;margin-top:6px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.intro p{margin:6px 0}
+.prob{margin:40px 0 20px;padding-top:24px;border-top:1px dashed var(--line)}
+.prob h3{font-size:22px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:14px 0;font-size:1.1em}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--tan);padding-left:12px;margin:10px 0 0}
+.graph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.graph canvas{display:block;width:100%;border-radius:10px;background:#0e1426}
+.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px;font-size:15px}
+.read div{background:var(--card2);border-radius:10px;padding:8px 12px}
+.read b{font-size:18px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{flex:1 1 200px;accent-color:var(--acc);min-height:44px}
+ol.steps{padding-left:1.3em;margin:10px 0}
+ol.steps li{margin:0 0 12px}
+.answer{background:var(--card2);border-left:4px solid var(--hit);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:18px}
+.quiz{margin:16px 0 8px}
+.quiz h4{margin:0 0 10px;font-size:17px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button.right{border-color:var(--ok);background:#14331f}
+.opts button.wrong{border-color:var(--bad);background:#3a1620}
+.fb{margin:10px 0 0;font-size:15px;color:var(--muted)}
+</style>
+
+<section class="part" id="mvt">
+  <div class="wrap">
+    <div class="kicker">Part 1 · page 9</div>
+    <h2>Find c from the mean value theorem</h2>
+    <div class="intro">
+      <p>The mean value theorem (Lagrange's theorem) says: if f is smooth on \([a,b]\), there is at least one point c between a and b where the tangent is <b>parallel</b> to the line through the endpoints:</p>
+      $$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+      <p>Recipe: work out the right side (the <span style="color:var(--sec)">secant slope</span>), set \(f'(c)\) equal to it, solve for c, and check that c lies inside \((a, b)\). In the graphs, the <span style="color:var(--tan)">tangent</span> slides along the curve and turns <span style="color:var(--hit)">green</span> when it becomes parallel to the secant.</p>
+    </div>
+
+    <div class="prob">
+      <h3>1. f(x) = 2x² + 4x − 1 on [−1, 2]</h3>
+      <div class="graph" id="m1"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Slide the tangent along the curve"></div></div>
+      <ol class="steps">
+        <li>Endpoint values: \(f(-1) = 2 - 4 - 1 = -3\), \(\;f(2) = 8 + 8 - 1 = 15\)</li>
+        <li>Secant slope: \(\dfrac{15 - (-3)}{2 - (-1)} = \dfrac{18}{3} = 6\)</li>
+        <li>Derivative: \(f'(x) = 4x + 4\). Set \(4c + 4 = 6 \Rightarrow c = \tfrac12\)</li>
+        <li>Check: \(\tfrac12\) is between −1 and 2. ✓</li>
+      </ol>
+      <div class="answer"><b>c = 1/2</b></div>
+      <div class="quiz" data-q="m1"></div>
+    </div>
+
+    <div class="prob">
+      <h3>2. y = e³ˣ on [0, 1]</h3>
+      <div class="graph" id="m2"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Slide the tangent along the curve"></div></div>
+      <ol class="steps">
+        <li>Endpoint values: \(y(0) = e^0 = 1\), \(\;y(1) = e^3\)</li>
+        <li>Secant slope: \(\dfrac{e^3 - 1}{1 - 0} = e^3 - 1 \approx 19.09\)</li>
+        <li>Derivative: \(y' = 3e^{3x}\). Set \(3e^{3c} = e^3 - 1\):
+          $$e^{3c} = \frac{e^3 - 1}{3} \;\Rightarrow\; 3c = \ln\frac{e^3 - 1}{3} \;\Rightarrow\; c = \frac13\ln\frac{e^3 - 1}{3}$$</li>
+        <li>Check: \(c \approx \tfrac13 \cdot 1.850 \approx 0.617\), between 0 and 1. ✓</li>
+      </ol>
+      <div class="answer"><b>c = ⅓ · ln((e³ − 1)/3) ≈ 0.617</b></div>
+      <div class="quiz" data-q="m2"></div>
+    </div>
+
+    <div class="prob">
+      <h3>3. y = x² + 2x + 4 on [0, 2]</h3>
+      <div class="graph" id="m3"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Slide the tangent along the curve"></div></div>
+      <ol class="steps">
+        <li>Endpoint values: \(y(0) = 4\), \(\;y(2) = 4 + 4 + 4 = 12\)</li>
+        <li>Secant slope: \(\dfrac{12 - 4}{2 - 0} = 4\)</li>
+        <li>Derivative: \(y' = 2x + 2\). Set \(2c + 2 = 4 \Rightarrow c = 1\)</li>
+        <li>Check: 1 is between 0 and 2. ✓</li>
+      </ol>
+      <div class="answer"><b>c = 1</b></div>
+      <div class="quiz" data-q="m3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="lh">
+  <div class="wrap">
+    <div class="kicker">Part 2 · problem 16</div>
+    <h2>Limits with L'Hôpital's rule</h2>
+    <div class="intro">
+      <p>If plugging in gives \(\tfrac00\) or \(\tfrac{\infty}{\infty}\), replace the top and the bottom with their derivatives (separately, not the quotient rule) and try again:</p>
+      $$\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}$$
+      <p>Other forms such as \(0 \cdot \infty\) must first be rewritten as a fraction. In the graphs, the point slides toward the limit and the <span style="color:var(--sec)">dashed line</span> is the answer it approaches.</p>
+    </div>
+
+    <div class="prob">
+      <h3>1. lim (x → ∞) ln(x² − 4) / ln(x − 2)</h3>
+      <div class="task">$$\lim_{x\to\infty}\frac{\ln(x^2-4)}{\ln(x-2)}$$</div>
+      <p class="note">The number in x² − 4 and the limit point are hard to read in the photo. With x → ∞ the constant doesn't change the answer.</p>
+      <div class="graph" id="l1"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move the point toward the limit"></div></div>
+      <ol class="steps">
+        <li>Form: \(\tfrac{\infty}{\infty}\), so the rule applies.</li>
+        <li>Differentiate top and bottom:
+          $$\lim_{x\to\infty}\frac{\frac{2x}{x^2-4}}{\frac{1}{x-2}} = \lim_{x\to\infty}\frac{2x(x-2)}{x^2-4} = \lim_{x\to\infty}\frac{2x(x-2)}{(x-2)(x+2)} = \lim_{x\to\infty}\frac{2x}{x+2}$$</li>
+        <li>\(\dfrac{2x}{x+2} \to 2\) as x grows (divide top and bottom by x).</li>
+      </ol>
+      <div class="answer"><b>= 2</b></div>
+      <div class="quiz" data-q="l1"></div>
+    </div>
+
+    <div class="prob">
+      <h3>2. lim (x → 0) (eˣ − 1) / (x(eˣ + 3))</h3>
+      <div class="task">$$\lim_{x\to0}\frac{e^x-1}{x\,(e^x+3)}$$</div>
+      <div class="graph" id="l2"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move the points toward the limit"></div></div>
+      <ol class="steps">
+        <li>Form: \(\tfrac{e^0-1}{0} = \tfrac00\)</li>
+        <li>Top: \((e^x - 1)' = e^x\). Bottom, product rule: \(\big(x(e^x+3)\big)' = e^x + 3 + xe^x\)</li>
+        <li>$$\lim_{x\to0}\frac{e^x}{e^x+3+xe^x} = \frac{1}{1+3+0} = \frac14$$</li>
+      </ol>
+      <div class="answer"><b>= 1/4</b></div>
+      <div class="quiz" data-q="l2"></div>
+    </div>
+
+    <div class="prob">
+      <h3>3. lim (x → 0⁺) 2x (ln x)²</h3>
+      <div class="task">$$\lim_{x\to0^+}2x\,(\ln x)^2$$</div>
+      <p class="note">The limit point isn't written in the notes. x → 0⁺ is the case that needs L'Hôpital; as x → ∞ the answer would simply be ∞.</p>
+      <div class="graph" id="l3"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move the point toward the limit"></div></div>
+      <ol class="steps">
+        <li>Form: \(0 \cdot \infty\). Rewrite as a fraction: \(\;2x(\ln x)^2 = \dfrac{(\ln x)^2}{\frac{1}{2x}}\), which is \(\tfrac{\infty}{\infty}\).</li>
+        <li>Differentiate: \(\dfrac{2\ln x \cdot \frac1x}{-\frac{1}{2x^2}} = -4x\ln x = \dfrac{-4\ln x}{\frac1x}\), still \(\tfrac{\infty}{\infty}\).</li>
+        <li>Once more: \(\dfrac{-\frac4x}{-\frac{1}{x^2}} = 4x \to 0\)</li>
+      </ol>
+      <div class="answer"><b>= 0</b></div>
+      <div class="quiz" data-q="l3"></div>
+    </div>
+
+    <div class="prob">
+      <h3>4. lim (x → 0) x³ / (sin 2x − 2x)</h3>
+      <div class="task">$$\lim_{x\to0}\frac{x^3}{\sin 2x - 2x}$$</div>
+      <p class="note">The top is crossed out in the notes; x³ is what is written above it.</p>
+      <div class="graph" id="l4"><canvas></canvas><div class="read"></div>
+        <div class="ctrl"><button class="play">Pause</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Move the points toward the limit"></div></div>
+      <ol class="steps">
+        <li>Form: \(\tfrac00\). Apply the rule three times, since each step is still \(\tfrac00\):</li>
+        <li>$$\frac{3x^2}{2\cos 2x - 2} \;\to\; \frac{6x}{-4\sin 2x} \;\to\; \frac{6}{-8\cos 2x}$$</li>
+        <li>At x = 0: \(\dfrac{6}{-8} = -\dfrac34\)</li>
+      </ol>
+      <div class="answer"><b>= −3/4</b></div>
+      <div class="quiz" data-q="l4"></div>
+    </div>
+  </div>
+</section>
+
+<style>footer{padding:28px 0 56px;color:var(--muted);font-size:14px}</style>
+<footer><div class="wrap">Transcribed from handwritten notes. Places where the handwriting was unclear are marked with a note.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (v, d = 2) => { const r = Math.round(v * 10 ** d) / 10 ** d; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+const C = {grid:'#1b2540', axis:'#3b4b72', txt:'#9aa6c4', ink:'#e8ecf7', sec:'#facc15', tan:'#7dd3fc', hit:'#4ade80', pink:'#f9a8d4', curve:'#c7d2fe', bg:'#0e1426'};
+
+/* shared canvas + animation shell */
+function shell(id, dur, draw) {
+  const el = document.getElementById(id), cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+  const rd = el.querySelector('.read'), sl = el.querySelector('.scrub'), btn = el.querySelector('.play');
+  const s = {W:0, H:0, t: reduce ? 1 : 0, playing: !reduce, hold: 0};
+  const paint = () => { if (!s.W) return; ctx.clearRect(0, 0, s.W, s.H); rd.innerHTML = draw(ctx, s.W, s.H, s.t); sl.value = Math.round(s.t * 1000); };
+  const size = () => { const d = devicePixelRatio || 1; s.W = cv.clientWidth; s.H = Math.round(Math.max(260, Math.min(420, s.W * 0.58))); cv.style.height = s.H + 'px'; cv.width = s.W * d; cv.height = s.H * d; ctx.setTransform(d, 0, 0, d, 0, 0); paint(); };
+  let last = 0;
+  const tick = now => { const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (s.playing) { if (s.t >= 1) { s.hold += dt; if (s.hold > 2) { s.t = 0; s.hold = 0; } } else s.t = Math.min(1, s.t + dt / dur); paint(); }
+    requestAnimationFrame(tick); };
+  btn.textContent = s.playing ? 'Pause' : 'Play';
+  btn.addEventListener('click', () => { s.playing = !s.playing; btn.textContent = s.playing ? 'Pause' : 'Play'; if (s.playing && s.t >= 1) { s.t = 0; s.hold = 0; } });
+  sl.addEventListener('input', () => { s.playing = false; btn.textContent = 'Play'; s.t = sl.value / 1000; s.hold = 0; paint(); });
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  requestAnimationFrame(tick);
+}
+
+function niceStep(span, n = 6) { const raw = span / n, m = 10 ** Math.floor(Math.log10(raw)), k = raw / m; return (k < 1.5 ? 1 : k < 3.5 ? 2 : k < 7.5 ? 5 : 10) * m; }
+function axes(ctx, W, H, v, xlab) {
+  const X = x => (x - v.x0) / (v.x1 - v.x0) * W, Y = y => H - (y - v.y0) / (v.y1 - v.y0) * H;
+  const ln = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+  ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.font = '12px Hanken Grotesk, sans-serif'; ctx.fillStyle = C.txt;
+  const sx = v.sx || niceStep(v.x1 - v.x0), sy = niceStep(v.y1 - v.y0);
+  const ly = Math.min(H - 4, Math.max(14, Y(0) + 14)), lx = Math.min(W - 34, Math.max(4, X(0) + 4));
+  for (let i = Math.ceil(v.x0 / sx) * sx; i <= v.x1 + 1e-9; i += sx) { ln(X(i), 0, X(i), H); if (Math.abs(i) > 1e-9 || xlab) ctx.fillText(xlab ? xlab(i) : fmt(i), X(i) + 3, ly); }
+  for (let j = Math.ceil(v.y0 / sy) * sy; j <= v.y1 + 1e-9; j += sy) { ln(0, Y(j), W, Y(j)); if (Math.abs(j) > 1e-9) ctx.fillText(fmt(j), lx, Y(j) - 3); }
+  ctx.strokeStyle = C.axis; ctx.lineWidth = 1.5; if (v.y0 < 0 && v.y1 > 0) ln(0, Y(0), W, Y(0)); if (v.x0 < 0 && v.x1 > 0 && !xlab) ln(X(0), 0, X(0), H);
+  return {X, Y, ln};
+}
+const label = (ctx, W, H, s, x, y, c, w = '600 13px') => { ctx.font = w + ' Hanken Grotesk, sans-serif'; ctx.fillStyle = c; const tw = ctx.measureText(s).width; ctx.fillText(s, Math.max(4, Math.min(W - tw - 4, x)), Math.max(14, Math.min(H - 6, y))); };
+const dot = (ctx, x, y, c, r = 6) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+
+/* Part 1: MVT */
+const M = {
+  m1: {f:x=>2*x*x+4*x-1, df:x=>4*x+4, a:-1, b:2, x0:-1.6, x1:2.4, c:0.5, cs:'1/2'},
+  m2: {f:x=>Math.exp(3*x), df:x=>3*Math.exp(3*x), a:0, b:1, x0:-0.25, x1:1.2, c:Math.log((Math.exp(3)-1)/3)/3, cs:'≈ 0.617'},
+  m3: {f:x=>x*x+2*x+4, df:x=>2*x+2, a:0, b:2, x0:-0.6, x1:2.5, c:1, cs:'1'}
+};
+for (const id in M) {
+  const m = M[id];
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i <= 200; i++) { const y = m.f(m.x0 + (m.x1 - m.x0) * i / 200); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  lo = Math.min(lo, 0); const pad = (hi - lo) * 0.12; m.y0 = lo - pad; m.y1 = hi + pad;
+  const sec = (m.f(m.b) - m.f(m.a)) / (m.b - m.a);
+  shell(id, 5, (ctx, W, H, t) => {
+    const {X, Y, ln} = axes(ctx, W, H, m);
+    ctx.fillStyle = 'rgba(250,204,21,0.06)'; ctx.fillRect(X(m.a), 0, X(m.b) - X(m.a), H);
+    ctx.strokeStyle = C.curve; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 300; i++) { const x = m.x0 + (m.x1 - m.x0) * i / 300; i ? ctx.lineTo(X(x), Y(m.f(x))) : ctx.moveTo(X(x), Y(m.f(x))); } ctx.stroke();
+    const A = [m.a, m.f(m.a)], B = [m.b, m.f(m.b)];
+    ctx.strokeStyle = C.sec; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+    const e = (m.x1 - m.x0) * 0.08; ln(X(m.a - e), Y(A[1] - sec * e), X(m.b + e), Y(B[1] + sec * e)); ctx.setLineDash([]);
+    dot(ctx, X(A[0]), Y(A[1]), C.sec); dot(ctx, X(B[0]), Y(B[1]), C.sec);
+    label(ctx, W, H, `A(${fmt(m.a)}, ${fmt(A[1])})`, X(A[0]) + 8, Y(A[1]) + 20, C.sec);
+    label(ctx, W, H, `B(${fmt(m.b)}, ${fmt(B[1])})`, X(B[0]) - 110, Y(B[1]) - 10, C.sec);
+    const x = m.a + (m.b - m.a) * t, y = m.f(x), k = m.df(x), near = Math.abs(x - m.c) < (m.b - m.a) * 0.025;
+    const d = (m.x1 - m.x0) * 0.22, col = near ? C.hit : C.tan;
+    ctx.strokeStyle = col; ctx.lineWidth = near ? 3 : 2; ln(X(x - d), Y(y - k * d), X(x + d), Y(y + k * d));
+    dot(ctx, X(x), Y(y), '#fff', 7); dot(ctx, X(x), Y(y), col, 4.5);
+    if (near || t >= 1) { const cy = m.f(m.c); dot(ctx, X(m.c), Y(cy), C.hit, 6); label(ctx, W, H, 'c = ' + m.cs, X(m.c) - 30, Y(cy) + 26, C.hit, '700 14px'); }
+    return `<div>Secant slope<br><b style="color:${C.sec}">${fmt(sec)}</b></div><div>Tangent at x = ${fmt(x)}<br><b style="color:${col}">slope ${fmt(k)}</b></div><div>${near ? '<b style="color:' + C.hit + '">Parallel: this is c</b>' : k < sec ? 'Tangent is flatter than the secant' : 'Tangent is steeper than the secant'}</div>`;
+  });
+}
+
+/* Part 2: limits */
+const L = {
+  l1: {h:x=>Math.log(x*x-4)/Math.log(x-2), lim:2, log:true, u0:Math.log10(3.5), u1:6, y0:1.4, y1:4.2, ls:'2', side:'∞'},
+  l2: {h:x=>(Math.exp(x)-1)/(x*(Math.exp(x)+3)), lim:0.25, x0:-1.2, x1:1.2, y0:0.1, y1:0.38, ls:'1/4'},
+  l3: {h:x=>2*x*Math.log(x)**2, lim:0, log:true, u0:0, u1:-6, y0:-0.2, y1:1.35, ls:'0', side:'0⁺'},
+  l4: {h:x=>x**3/(Math.sin(2*x)-2*x), lim:-0.75, x0:-1.2, x1:1.2, y0:-1.05, y1:-0.55, ls:'−3/4'}
+};
+const sup = n => String(n).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+for (const id in L) {
+  const p = L[id];
+  shell(id, 5, (ctx, W, H, t) => {
+    const e = 1 - (1 - t) ** 2;
+    if (p.log) {
+      const v = {x0:Math.min(p.u0, p.u1), x1:Math.max(p.u0, p.u1), y0:p.y0, y1:p.y1, sx:1};
+      const {X, Y, ln} = axes(ctx, W, H, v, i => '10' + sup(Math.round(i)));
+      ctx.strokeStyle = C.sec; ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ln(0, Y(p.lim), W, Y(p.lim)); ctx.setLineDash([]);
+      label(ctx, W, H, 'limit = ' + p.ls, W - 100, Y(p.lim) - 8, C.sec, '700 14px');
+      ctx.strokeStyle = C.curve; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 300; i++) { const u = v.x0 + (v.x1 - v.x0) * i / 300, y = p.h(10 ** u); i ? ctx.lineTo(X(u), Y(y)) : ctx.moveTo(X(u), Y(y)); } ctx.stroke();
+      const u = p.u0 + (p.u1 - p.u0) * e, x = 10 ** u, y = p.h(x);
+      ctx.strokeStyle = 'rgba(125,211,252,0.5)'; ctx.lineWidth = 1; ln(X(u), Y(y), X(u), Y(p.lim));
+      dot(ctx, X(u), Y(y), '#fff', 7); dot(ctx, X(u), Y(y), C.tan, 4.5);
+      const xs = x >= 1000 || x < 0.001 ? x.toExponential(1).replace('e+', '·10^').replace('e-', '·10^−') : fmt(x, 4);
+      return `<div>x → ${p.side}<br><b style="color:${C.tan}">x = ${xs}</b></div><div>Value of the expression<br><b style="color:${C.tan}">${fmt(y, 4)}</b></div><div>Heading for<br><b style="color:${C.sec}">${p.ls}</b></div>`;
+    }
+    const {X, Y, ln} = axes(ctx, W, H, p);
+    ctx.strokeStyle = C.sec; ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ln(0, Y(p.lim), W, Y(p.lim)); ctx.setLineDash([]);
+    label(ctx, W, H, 'limit = ' + p.ls, X(0) + 10, Y(p.lim) - 10, C.sec, '700 14px');
+    ctx.strokeStyle = C.curve; ctx.lineWidth = 3;
+    for (const [a, b] of [[p.x0, -0.004], [0.004, p.x1]]) { ctx.beginPath(); for (let i = 0; i <= 150; i++) { const x = a + (b - a) * i / 150; i ? ctx.lineTo(X(x), Y(p.h(x))) : ctx.moveTo(X(x), Y(p.h(x))); } ctx.stroke(); }
+    ctx.lineWidth = 2.5; ctx.strokeStyle = C.sec; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(X(0), Y(p.lim), 6, 0, 7); ctx.fill(); ctx.stroke();
+    const r = 1 - e * 0.99, xl = -r, xr = r;
+    dot(ctx, X(xl), Y(p.h(xl)), '#fff', 7); dot(ctx, X(xl), Y(p.h(xl)), C.tan, 4.5);
+    dot(ctx, X(xr), Y(p.h(xr)), '#fff', 7); dot(ctx, X(xr), Y(p.h(xr)), C.pink, 4.5);
+    return `<div>From the left, x = ${fmt(xl, 3)}<br><b style="color:${C.tan}">${fmt(p.h(xl), 4)}</b></div><div>From the right, x = ${fmt(xr, 3)}<br><b style="color:${C.pink}">${fmt(p.h(xr), 4)}</b></div><div>Heading for<br><b style="color:${C.sec}">${p.ls}</b></div>`;
+  });
+}
+
+/* Follow-up questions */
+const Q = {
+  m1: [
+    {q:'What does the mean value theorem guarantee?', o:['A point where the tangent is parallel to the secant AB', 'A point where f(c) = 0', 'A point where f′(c) = 0'], a:0, e:'f′(c) equals the average slope over [a, b]. f′(c) = 0 is the special case where f(a) = f(b), which is Rolle\'s theorem.'},
+    {q:'If you got c = 3 on the interval [−1, 2], what would that mean?', o:['That c is not a valid answer; it must lie inside (−1, 2)', 'That the answer is 3', 'That the theorem is wrong'], a:0, e:'The theorem promises a c strictly between a and b, so always check. A value outside the interval means a mistake, or that it is the wrong root.'}
+  ],
+  m2: [
+    {q:'How do you get c out of e³ᶜ = (e³ − 1)/3?', o:['Take ln of both sides', 'Divide by e', 'Take the square root'], a:0, e:'ln undoes e: ln(e³ᶜ) = 3c, so 3c = ln((e³ − 1)/3).'}
+  ],
+  m3: [
+    {q:'For any parabola y = px² + qx + r on [a, b], where is c?', o:['Exactly in the middle, (a + b)/2', 'At a', 'It depends on r'], a:0, e:'For a parabola, c is always the midpoint. Here (0 + 2)/2 = 1, and in problem 1, (−1 + 2)/2 = 1/2. Handy for checking.'}
+  ],
+  l1: [
+    {q:'Can you use the quotient rule when applying L\'Hôpital?', o:['No, differentiate the top and the bottom separately', 'Yes, always'], a:0, e:'L\'Hôpital replaces f/g with f′/g′. The quotient rule computes (f/g)′, which is a different thing.'}
+  ],
+  l2: [
+    {q:'What do you get when you plug x = 0 into the original expression?', o:['0/0', '1/4', '1/0'], a:0, e:'e⁰ − 1 = 0 on top and 0·(1 + 3) = 0 on the bottom, so it\'s 0/0 and the rule applies.'}
+  ],
+  l3: [
+    {q:'2x(ln x)² as x → 0⁺ has which form?', o:['0 · ∞', '0/0', '∞ − ∞'], a:0, e:'2x → 0 and (ln x)² → +∞. You must rewrite it as a fraction before using L\'Hôpital.'},
+    {q:'Which goes to its limit faster as x → 0⁺: x → 0, or ln x → −∞?', o:['x → 0 wins', 'ln x wins', 'They tie'], a:0, e:'Any power of x beats any power of ln x, which is why the product goes to 0. The graph shows it climbing down to 0 slowly.'}
+  ],
+  l4: [
+    {q:'After the first step you get 3x²/(2cos 2x − 2). What is it at x = 0?', o:['0/0 again, so apply the rule again', '3/0', '0'], a:0, e:'2cos 0 − 2 = 0, so it\'s still 0/0. Keep going until the bottom isn\'t 0.'}
+  ]
+};
+for (const box of document.querySelectorAll('.quiz')) {
+  const list = Q[box.dataset.q];
+  box.innerHTML = '<h4>Check yourself</h4>' + list.map((x, i) =>
+    `<div class="q" data-i="${i}"><p>${x.q}</p><div class="opts">${x.o.map((o, j) => `<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.opts button'); if (!b) return;
+    const q = b.closest('.q'), item = list[q.dataset.i], ok = +b.dataset.j === item.a;
+    q.querySelectorAll('.opts button').forEach(x => x.classList.remove('right', 'wrong'));
+    b.classList.add(ok ? 'right' : 'wrong');
+    const fb = q.querySelector('.fb'); fb.hidden = false; fb.textContent = (ok ? 'Right. ' : 'Not quite. ') + item.e;
+  });
+}
+
+try { renderMathInElement(document.body, {delimiters:[{left:'$$', right:'$$', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false}); } catch (e) {}
+}
+</script>
+</body>
+</html>
