@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test keeper</title>
+<style>
+  :root { --bg:#fff; --ink:#1b1b1a; --muted:#6b6a66; --line:#e4e2dc; --soft:#f3f2ee; --accent:#1d5c4a; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1d1b; --ink:#ecebe7; --muted:#9a988f; --line:#2f2e2b; --soft:#262523; --accent:#5fbf9c; --accent-ink:#0d1f19; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .bar { position: fixed; inset: 0 0 auto 0; height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .exp { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; font-weight: 550; text-decoration: none; white-space: nowrap; border: 1px solid transparent; }
+  .btn svg { width: 16px; height: 16px; }
+  .ghost { color: var(--ink); border-color: var(--line); }
+  .ghost:hover { background: var(--soft); }
+  .solid { background: var(--accent); color: var(--accent-ink); }
+  iframe { position: fixed; top: 48px; left: 0; width: 100%; height: calc(100% - 48px); border: 0; background: #fff; }
+  .gone { height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .gone h1 { font-size: 20px; margin: 0 0 6px; }
+  .gone p { color: var(--muted); margin: 0; }
+  @media (max-width: 560px) { .exp, .ghost span { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="name">Test keeper</span>
+  <span class="exp" id="exp"></span>
+  <a class="btn ghost" href="keeper.html" target="_blank" rel="noopener" title="Open full page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Full page</span></a>
+  <a class="btn solid" href="keeper.html" download="keeper.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div>
+<script>
+  var expires = 1797854579331;
+  if (expires && Date.now() > expires) {
+    document.body.innerHTML = '<div class="gone"><div><h1>This link has expired</h1><p>The file is no longer available.</p></div></div>';
+  } else {
+    if (expires) document.getElementById("exp").textContent = "Available until " + new Date(expires).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    var frame = document.createElement("iframe");
+    frame.src = "keeper.html";
+    frame.title = document.title;
+    document.body.appendChild(frame);
+  }
+</script>
+</body>
+</html>
