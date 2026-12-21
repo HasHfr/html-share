@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculus quiz: 3.6, 3.10, 4.1, 4.2</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d5dbe3;--accent:#2457d6;--accent-ink:#fff;--good:#1d7f46;--mid:#a86f00;--bad:#c22d2d;--chip:#edf0f4;--focus:#ffb000}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1f24;--ink:#e8ebef;--muted:#a1abb7;--line:#323941;--accent:#7aa0ff;--accent-ink:#0b0d10;--good:#4cc27e;--mid:#e0b03a;--bad:#ff7070;--chip:#262b32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:.2em 0 .6em}h3{font-size:1.02rem;margin:1.1em 0 .4em}
+p{margin:.4em 0}
+button{font:inherit;padding:.5em 1em;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns .primary.end{margin-left:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}.timer.low{color:var(--bad)}
+.progress{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.1em .6em;font-size:.85rem;margin-right:4px}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.qmeta h2{margin:0 8px 0 0}.qtimer{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.prompt{font-size:1.08rem;margin:12px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.opt input{margin-top:.3em;width:1.1em;height:1.1em;flex:none}
+.opt .k{font-weight:700;color:var(--muted);min-width:1.2em}
+.opt.ok{border-color:var(--good);border-width:2px}.opt.no{border-color:var(--bad);border-width:2px}
+input[type=text],textarea,select{font:inherit;padding:.5em;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:14px 0 0;padding:8px 12px}
+fieldset label{margin-right:16px;display:inline-flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+.msg{color:var(--bad);min-height:1.3em;margin:6px 0 0}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.navgrid button{min-width:44px;padding:.3em}
+.navgrid .ans{background:color-mix(in srgb,var(--accent) 20%,var(--card))}
+.navgrid .skp{border:2px dashed var(--mid)}
+.navgrid .flg::after{content:"★";color:var(--mid);margin-left:2px}
+.navgrid .cur{outline:2px solid var(--ink);outline-offset:1px}
+.muted,.keys{color:var(--muted);font-size:.88rem}
+.warn{color:var(--mid)}.hint{background:var(--chip);padding:8px 12px;border-radius:8px;margin-top:10px}
+.feedback{border-left:4px solid var(--good);padding:8px 12px;margin-top:12px;background:var(--chip);border-radius:6px}.feedback.no{border-color:var(--bad)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.bad td{color:var(--bad);font-weight:600}
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.chart text{font-size:13px;fill:var(--ink)}.chart .track{fill:var(--chip)}
+.chart .good{fill:var(--good)}.chart .mid{fill:var(--mid)}.chart .bad{fill:var(--bad)}.chart .exp{fill:var(--muted);opacity:.5}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:2}.chart .dot{fill:var(--accent)}
+.big{font-size:2rem;font-weight:700;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:8px}
+.fix{border-left:4px solid var(--accent);padding:4px 12px;margin:12px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.ok-t{color:var(--good);font-weight:600}.no-t{color:var(--bad);font-weight:600}.part-t{color:var(--mid);font-weight:600}
+ol.order{list-style:none;padding:0}
+.order li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.order li .txt{flex:1}.order button{min-height:40px;padding:.2em .7em}
+.match td{vertical-align:middle}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+#dlg[hidden]{display:none}
+.dlg-box{background:var(--card);color:var(--ink);border-radius:12px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.warnbox{border-left:4px solid var(--mid);padding:6px 12px;background:var(--chip);border-radius:6px}
+ul.plain{padding-left:1.2em}
+@media (max-width:560px){main{padding:10px}.btns .primary.end{margin-left:0;flex:1 1 100%}.big{font-size:1.6rem}}
+@media print{
+ body{background:#fff;color:#000}.top{position:static}
+ .noprint,.btns,.filters,nav{display:none!important}
+ .card{border:none;padding:0;margin:0 0 14px;break-inside:avoid-page}
+ details{border:none;padding:0}
+ .q-item[hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+<!--
+  QUIZ DATA
+  Paste a filled Quiz Template (plain text) or quiz JSON between the two script tags below.
+  Leave it empty to paste a quiz into the page instead.
+-->
+<script id="quiz-template" type="text/plain">
+=== QUIZ TEMPLATE ===
+[SETTINGS]
+Subject: Calculus quiz: 3.6, 3.10, 4.1, 4.2
+Language: English
+Mode: exam
+Time limit: auto
+Questions per attempt: all
+Shuffle questions: yes
+Shuffle options: yes
+
+[DIAGNOSES]
+D1 | procedural | Forgets the chain rule inside ln | d/dx ln(g(x)) = g'(x)/g(x). Always multiply by the derivative of the inside.
+D2 | confusion:exponential derivative | Mixes up the derivatives of log_b(x) and b^x | (log_b x)' = 1/(x ln b): ln b divides. (b^x)' = b^x ln b: ln b multiplies.
+D3 | procedural | Uses the power or exponential rule on variable^variable, or forgets to multiply by y | For f(x)^g(x) take ln of both sides, differentiate, then multiply by y and substitute back.
+D4 | conceptual | Misuses the log laws | ln(ab) = ln a + ln b, ln(a/b) = ln a - ln b, ln(a^r) = r ln a. There is no rule for ln(a + b). (ln x)^2 is not ln(x^2).
+D5 | confusion:dy vs Δy | Builds L(x) or dy wrongly | L(x) = f(a) + f'(a)(x - a) with f' evaluated at a. dy = f'(x)dx is the change along the tangent, Δy is the exact change.
+D6 | conceptual | Wrong over/under-estimate from concavity | Concave up (f'' > 0): tangent lies below the curve, so L underestimates. Concave down: L overestimates.
+D7 | procedural | Closed Interval Method done incompletely | Candidates are the critical numbers INSIDE (a, b) plus both endpoints. Evaluate f at all of them and compare.
+D8 | conceptual | Wrong idea of critical numbers | Critical number: c in the domain with f'(c) = 0 OR f'(c) undefined. f'(c) = 0 does not guarantee a max or min.
+D9 | conceptual | Ignores the hypotheses of EVT, Rolle or MVT | Check: continuous on the closed [a, b], differentiable on the open (a, b), and for Rolle f(a) = f(b). Theorems about f' = 0 need one interval.
+D10 | procedural | Sets up the MVT equation wrongly | Solve f'(c) = (f(b) - f(a))/(b - a) for c, and keep only c inside (a, b).
+D11 | confusion:value vs location | Reports the x-value instead of the max/min value, or mixes up max and min | The maximum is the y-value f(c). "It occurs at x = c" gives the location.
+
+[QUESTIONS]
+---
+ID: Q1
+Topic: 3.6 Logarithmic derivatives
+Subtopic: ln with chain rule
+Skill: calculation
+Difficulty: easy
+Expected time: 40s
+Prompt: Find d/dx [ ln(x³ + 1) ].
+A) 3x² / (x³ + 1) *
+B) 1 / (x³ + 1) -> D1 | why: forgot to multiply by the inside's derivative 3x²
+C) 3x² · ln(x³ + 1) -> procedural | why: multiplied by ln instead of dividing by the inside
+D) 1 / (3x²) -> D1 | why: took 1 over the inside's derivative instead of inside-derivative over inside
+Hint: Derivative of the inside over the inside.
+Explanation: Inside g = x³ + 1, g' = 3x². So the derivative is g'/g = 3x²/(x³ + 1).
+Key rule: d/dx ln g(x) = g'(x)/g(x)
+---
+ID: Q2
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Other bases
+Skill: recall
+Difficulty: easy
+Expected time: 30s
+Prompt: Find d/dx [ log₃ x ].
+A) 1 / (x ln 3) *
+B) ln 3 / x -> D2 | why: put ln 3 in the numerator, as in the b^x rule
+C) 3^x ln 3 -> D2 | why: gave the derivative of 3^x
+D) 1 / x -> D2 | why: treated log₃ like the natural log
+Explanation: log₃ x = ln x / ln 3, so the derivative is (1/ln 3)(1/x).
+Key rule: d/dx log_b x = 1/(x ln b)
+---
+ID: Q3
+Topic: 3.6 Logarithmic derivatives
+Subtopic: ln with chain rule
+Skill: calculation
+Type: numeric
+Difficulty: medium
+Expected time: 50s
+Prompt: f(x) = ln(5x). Find f'(2). Give a decimal.
+Answer: 0.5
+Tolerance: 0.001
+Common wrong answers: 2.5 -> D1 | why: multiplied 1/x by 5 but kept x alone in the denominator; 0.1 -> D1 | why: wrote 1/(5x) without the chain-rule factor 5
+Hint: ln(5x) = ln 5 + ln x.
+Explanation: f'(x) = 5/(5x) = 1/x, so f'(2) = 0.5. The constant ln 5 disappears.
+Key rule: d/dx ln(kx) = 1/x for any constant k > 0.
+---
+ID: Q4
+Topic: 3.6 Logarithmic derivatives
+Subtopic: ln with chain rule
+Skill: calculation
+Difficulty: medium
+Expected time: 45s
+Prompt: Find d/dx [ ln|cos x| ].
+A) −tan x *
+B) tan x -> arithmetic | why: dropped the minus sign from (cos x)' = −sin x
+C) 1 / cos x -> D1 | why: forgot to multiply by the derivative of cos x
+D) −sin x -> procedural | why: differentiated the inside but forgot to divide by it
+Explanation: (−sin x)/(cos x) = −tan x.
+Key rule: d/dx ln|g(x)| = g'(x)/g(x)
+---
+ID: Q5
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Log laws
+Skill: concept
+Type: multi
+Difficulty: medium
+Expected time: 60s
+Prompt: Which statements are true? Select all that apply.
+A) ln(ab) = ln a + ln b *
+B) d/dx ln(x²) = 2/x *
+C) ln(√x) = ½ ln x *
+D) ln(a + b) = ln a + ln b -> D4 | why: applied the product law to a sum
+E) d/dx (ln x)² = 2/x -> D4 | why: treated (ln x)² as ln(x²)
+Explanation: Products become sums and powers come down in front. (ln x)² needs the chain rule: 2 ln x · (1/x).
+Key rule: Log laws work on products, quotients and powers, never on sums.
+---
+ID: Q6
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Logarithmic differentiation
+Skill: procedure
+Difficulty: medium
+Expected time: 60s
+Prompt: y = x^x (x > 0). Find y'.
+A) x^x (ln x + 1) *
+B) x · x^(x−1) -> D3 | why: used the power rule, which needs a constant exponent
+C) x^x ln x -> D3 | why: used the b^x rule, which needs a constant base
+D) ln x + 1 -> D3 | why: found y'/y but forgot to multiply by y
+Hint: Take ln of both sides first.
+Explanation: ln y = x ln x, so y'/y = ln x + 1 and y' = x^x(ln x + 1).
+Key rule: Variable base and variable exponent: use logarithmic differentiation.
+---
+ID: Q7
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Logarithmic differentiation
+Skill: procedure
+Difficulty: hard
+Expected time: 1m30s
+Prompt: y = x^(sin x) (x > 0). Find y'.
+A) x^(sin x) · ( cos x · ln x + (sin x)/x ) *
+B) sin x · x^(sin x − 1) -> D3 | why: used the power rule with a variable exponent
+C) x^(sin x) · cos x · ln x -> partial | why: product rule missing the second term (sin x)/x
+D) cos x · ln x + (sin x)/x -> D3 | why: stopped at y'/y and did not multiply by y
+Explanation: ln y = sin x · ln x. Product rule: y'/y = cos x ln x + sin x · (1/x). Multiply by y.
+Key rule: After differentiating ln y, multiply by y.
+---
+ID: Q8
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Log laws
+Skill: calculation
+Difficulty: medium
+Expected time: 1m
+Prompt: Find d/dx [ ln( (x + 1) / √(x − 2) ) ].
+A) 1/(x + 1) − 1/(2(x − 2)) *
+B) 1/(x + 1) + 1/(2(x − 2)) -> D4 | why: a quotient becomes a minus, not a plus
+C) 1/(x + 1) − 1/(x − 2) -> D4 | why: the power ½ from the square root was dropped
+D) √(x − 2)/(x + 1) -> procedural | why: treated the derivative of ln(u) as 1/u with u the whole fraction, without the chain rule
+Explanation: ln(x + 1) − ½ ln(x − 2), then differentiate each piece.
+Key rule: Expand logs before differentiating.
+---
+ID: Q9
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Logarithmic differentiation
+Skill: procedure
+Type: order
+Difficulty: easy
+Expected time: 45s
+Prompt: Put the steps of logarithmic differentiation in order.
+A) Take ln of both sides
+B) Expand the right side with log laws
+C) Differentiate both sides (the left becomes y'/y)
+D) Multiply both sides by y
+E) Replace y with the original function
+Explanation: ln, expand, differentiate, multiply by y, substitute back.
+Key rule: Never stop at y'/y.
+---
+ID: Q10
+Topic: 3.6 Logarithmic derivatives
+Subtopic: Other bases
+Skill: recall
+Difficulty: easy
+Expected time: 30s
+Prompt: Find d/dx [ 10^x ].
+A) 10^x · ln 10 *
+B) x · 10^(x−1) -> D3 | why: used the power rule on a variable exponent
+C) 10^x / ln 10 -> D2 | why: divided by ln 10 as in the log_b rule
+D) 1 / (x ln 10) -> D2 | why: gave the derivative of log₁₀ x
+Explanation: (b^x)' = b^x ln b.
+Key rule: Constant base, variable exponent: b^x ln b.
+---
+ID: Q11
+Topic: 3.10 Linear approximation
+Subtopic: Linearization
+Skill: calculation
+Type: numeric
+Difficulty: easy
+Expected time: 1m
+Prompt: Use the linearization of f(x) = √x at a = 25 to estimate √26.
+Answer: 5.1
+Tolerance: 0.001
+Common wrong answers: 5.2 -> D5 | why: used slope 1/5 instead of f'(25) = 1/(2·5) = 1/10; 6 -> D5 | why: used slope 1 instead of f'(25)
+Explanation: f(25) = 5, f'(25) = 1/10. L(26) = 5 + (1/10)(1) = 5.1.
+Key rule: L(x) = f(a) + f'(a)(x − a)
+---
+ID: Q12
+Topic: 3.10 Linear approximation
+Subtopic: Linearization
+Skill: procedure
+Difficulty: medium
+Expected time: 1m
+Prompt: What is the linearization of f(x) = ∛x at a = 8?
+A) L(x) = 2 + (x − 8)/12 *
+B) L(x) = 2 + (x − 8)/3 -> D5 | why: used the coefficient 1/3 without evaluating x^(−2/3) at 8
+C) L(x) = 8 + (x − 2)/12 -> D5 | why: swapped a and f(a)
+D) L(x) = 2 + 12(x − 8) -> D5 | why: inverted the slope
+Explanation: f(8) = 2. f'(x) = (1/3)x^(−2/3), so f'(8) = (1/3)(1/4) = 1/12.
+Key rule: Evaluate f'(x) at a before putting it into L.
+---
+ID: Q13
+Topic: 3.10 Linear approximation
+Subtopic: Over or under
+Skill: concept
+Difficulty: medium
+Expected time: 40s
+Prompt: The tangent line at 0 gives e^0.1 ≈ 1.1. This estimate is:
+A) too low *
+B) too high -> D6 | why: concave up means the tangent is below the curve, not above
+C) exactly right -> D6 | why: a tangent only matches at the point a itself
+D) impossible to judge -> D6 | why: the sign of f'' decides it
+Explanation: f''(x) = e^x > 0, so the graph is concave up and the tangent lies below it. Actual value ≈ 1.10517.
+Key rule: Concave up: underestimate. Concave down: overestimate.
+---
+ID: Q14
+Topic: 3.10 Linear approximation
+Subtopic: Over or under
+Skill: concept
+Type: truefalse
+Difficulty: medium
+Expected time: 30s
+Prompt: Using the tangent line of √x at a = 4 to estimate √4.05 gives a value slightly larger than the true value.
+A) True *
+B) False -> D6 | why: √x is concave down, so the tangent lies above the curve
+Explanation: L(4.05) = 2.0125, while √4.05 ≈ 2.01246. Concave down means overestimate.
+Key rule: Concave down: the tangent is above the curve.
+---
+ID: Q15
+Topic: 3.10 Linear approximation
+Subtopic: Differentials
+Skill: calculation
+Type: numeric
+Difficulty: easy
+Expected time: 45s
+Prompt: y = x³. Find dy when x = 2 and dx = 0.1.
+Answer: 1.2
+Tolerance: 0.001
+Common wrong answers: 1.261 -> D5 | why: computed the exact change Δy instead of dy; 12 -> procedural | why: gave f'(2) and forgot to multiply by dx; 0.3 -> procedural | why: used 3·dx instead of 3x²·dx
+Explanation: dy = 3x² dx = 3(4)(0.1) = 1.2. (Δy = 2.1³ − 8 = 1.261.)
+Key rule: dy = f'(x) dx
+---
+ID: Q16
+Topic: 3.10 Linear approximation
+Subtopic: Error estimation
+Skill: application
+Type: numeric
+Difficulty: hard
+Expected time: 1m30s
+Prompt: A sphere's radius is measured as 21 cm with possible error 0.05 cm. Use differentials to estimate the maximum error in the volume, in cm³ (round to a whole number). V = (4/3)πr³.
+Answer: 277
+Tolerance: 1
+Common wrong answers: 0.7 -> misread | why: gave the percentage error, not the error in volume; 0.0071 -> misread | why: gave the relative error; 92 -> procedural | why: used (4/3)πr²·dr instead of 4πr²·dr
+Explanation: dV = 4πr² dr = 4π(441)(0.05) ≈ 277 cm³.
+Key rule: Propagated error ≈ f'(x) · (error in x).
+---
+ID: Q17
+Topic: 3.10 Linear approximation
+Subtopic: Error estimation
+Skill: concept
+Difficulty: medium
+Expected time: 40s
+Prompt: The edge of a cube has a relative error of 1%. The relative error in its volume is about:
+A) 3% *
+B) 1% -> conceptual | why: assumed the error carries over unchanged
+C) 1% cubed, so 0.0001% -> conceptual | why: cubed the error instead of using dV/V = 3 dx/x
+D) 9% -> arithmetic | why: squared the factor 3
+Explanation: V = x³, dV = 3x² dx, so dV/V = 3 dx/x = 3 × 1%.
+Key rule: For V = x^n, relative error ≈ n × relative error of x.
+---
+ID: Q18
+Topic: 4.1 Max and min
+Subtopic: Definitions
+Skill: recall
+Type: match
+Difficulty: easy
+Expected time: 1m
+Prompt: Match each term with its meaning.
+A) Absolute maximum = the largest value of f on its whole domain
+B) Local maximum = larger than all values at nearby points
+C) Critical number = a point in the domain where f' is zero or undefined
+D) Extreme Value Theorem = continuous on a closed interval guarantees a max and a min
+Explanation: Absolute means the whole domain, local means a neighbourhood. Critical numbers are the only interior candidates for local extremes.
+Key rule: Absolute is global, local is a hilltop.
+---
+ID: Q19
+Topic: 4.1 Max and min
+Subtopic: Critical numbers
+Skill: calculation
+Difficulty: easy
+Expected time: 45s
+Prompt: Find the critical numbers of f(x) = x³ − 12x.
+A) −2 and 2 *
+B) 0, −√12 and √12 -> procedural | why: solved f(x) = 0 instead of f'(x) = 0
+C) 2 only -> partial | why: x² = 4 also has the solution −2
+D) 0 and 12 -> arithmetic | why: factored f'(x) incorrectly
+Explanation: f'(x) = 3x² − 12 = 0 gives x² = 4, so x = ±2. f' is defined everywhere.
+Key rule: Critical numbers come from f'(x), not f(x).
+---
+ID: Q20
+Topic: 4.1 Max and min
+Subtopic: Critical numbers
+Skill: concept
+Difficulty: medium
+Expected time: 50s
+Prompt: Find the critical numbers of f(x) = x^(2/3).
+A) 0 *
+B) none -> D8 | why: missed the point where f' is undefined
+C) 2/3 -> procedural | why: read the exponent as an answer
+D) −1 and 1 -> arithmetic | why: guessed values where f(x) = 1
+Explanation: f'(x) = 2/(3x^(1/3)) is never 0, but it is undefined at x = 0, and f(0) = 0 exists. So 0 is critical (a cusp).
+Key rule: Check both f' = 0 and f' undefined.
+---
+ID: Q21
+Topic: 4.1 Max and min
+Subtopic: Fermat's theorem
+Skill: concept
+Type: truefalse
+Difficulty: easy
+Expected time: 30s
+Prompt: If f'(c) = 0, then f must have a local maximum or minimum at c.
+A) True -> D8 | why: that is the converse of Fermat's theorem, which is false (x³ at 0)
+B) False *
+Explanation: f(x) = x³ has f'(0) = 0 but keeps increasing through 0.
+Key rule: Fermat works only one way: an extreme with f' existing gives f' = 0.
+---
+ID: Q22
+Topic: 4.1 Max and min
+Subtopic: Closed Interval Method
+Skill: calculation
+Type: numeric
+Difficulty: medium
+Expected time: 1m30s
+Prompt: Find the absolute maximum VALUE of f(x) = x³ − 3x² + 1 on [−1/2, 4].
+Answer: 17
+Tolerance: 0
+Common wrong answers: 1 -> D7 | why: compared only the critical values and skipped the endpoints; 4 -> D11 | why: gave the location x = 4 instead of the value; -3 -> D11 | why: gave the absolute minimum
+Explanation: f'(x) = 3x(x − 2), critical numbers 0 and 2. f(−1/2) = 1/8, f(0) = 1, f(2) = −3, f(4) = 17. Largest: 17.
+Key rule: Evaluate f at the critical numbers inside the interval and at both endpoints.
+---
+ID: Q23
+Topic: 4.1 Max and min
+Subtopic: Closed Interval Method
+Skill: application
+Difficulty: hard
+Expected time: 1m30s
+Prompt: Find the absolute minimum of f(x) = x² − 4x + 1 on [3, 5].
+A) −2, at x = 3 *
+B) −3, at x = 2 -> D7 | why: used the critical number 2, which is outside [3, 5]
+C) 3 -> D11 | why: gave the x-value instead of the minimum value
+D) 6, at x = 5 -> D11 | why: that is the absolute maximum
+Explanation: f'(x) = 2x − 4 = 0 at x = 2, which is not in [3, 5]. So compare only the endpoints: f(3) = −2, f(5) = 6.
+Key rule: Ignore critical numbers outside the interval.
+---
+ID: Q24
+Topic: 4.1 Max and min
+Subtopic: Extreme Value Theorem
+Skill: concept
+Difficulty: medium
+Expected time: 45s
+Prompt: Which function is guaranteed by the Extreme Value Theorem to have an absolute max and min?
+A) f(x) = sin x on [0, 10] *
+B) f(x) = 1/x on [−1, 1] -> D9 | why: not continuous at 0
+C) f(x) = x² on (0, 2) -> D9 | why: the interval is open
+D) f(x) = tan x on [0, π] -> D9 | why: not continuous at π/2
+Explanation: EVT needs continuity on a closed interval. Only sin x on [0, 10] satisfies both.
+Key rule: EVT: continuous + closed interval.
+---
+ID: Q25
+Topic: 4.2 Mean Value Theorem
+Subtopic: Rolle's theorem
+Skill: concept
+Difficulty: medium
+Expected time: 50s
+Prompt: For which function do all hypotheses of Rolle's theorem hold on the given interval?
+A) f(x) = x² − 4x on [0, 4] *
+B) f(x) = abs(x) on [−1, 1] -> D9 | why: not differentiable at 0
+C) f(x) = x on [0, 1] -> D9 | why: f(0) is not equal to f(1)
+D) f(x) = 1/x² on [−1, 1] -> D9 | why: not continuous at 0
+Explanation: x² − 4x is a polynomial and f(0) = 0 = f(4). Rolle gives c = 2.
+Key rule: Rolle: continuous, differentiable, f(a) = f(b).
+---
+ID: Q26
+Topic: 4.2 Mean Value Theorem
+Subtopic: Finding c
+Skill: calculation
+Type: numeric
+Difficulty: medium
+Expected time: 1m30s
+Prompt: Find the number c given by the Mean Value Theorem for f(x) = x³ − x on [0, 2]. Give 3 decimals.
+Answer: 1.155
+Tolerance: 0.005
+Common wrong answers: 3 -> D10 | why: gave the secant slope instead of solving for c; -1.155 -> D10 | why: kept the root outside (0, 2); 1.528 -> D10 | why: forgot to divide f(b) − f(a) by b − a
+Explanation: Slope = (6 − 0)/2 = 3. 3c² − 1 = 3, c² = 4/3, c = 2/√3 ≈ 1.155.
+Key rule: f'(c) = (f(b) − f(a))/(b − a), c in (a, b).
+---
+ID: Q27
+Topic: 4.2 Mean Value Theorem
+Subtopic: Finding c
+Skill: calculation
+Difficulty: easy
+Expected time: 1m
+Prompt: For f(x) = √x on [0, 4], the Mean Value Theorem gives c =
+A) 1 *
+B) 1/2 -> D10 | why: gave the secant slope, not c
+C) 2 -> D10 | why: guessed the midpoint instead of solving f'(c) = slope
+D) 4 -> D10 | why: set f(c) equal to the slope
+Explanation: Slope = (2 − 0)/4 = 1/2. 1/(2√c) = 1/2 gives √c = 1, c = 1.
+Key rule: Solve f'(c) = slope, not f(c) = slope.
+---
+ID: Q28
+Topic: 4.2 Mean Value Theorem
+Subtopic: Using the MVT
+Skill: application
+Type: numeric
+Difficulty: hard
+Expected time: 1m15s
+Prompt: f(1) = 10 and f'(x) ≥ 2 for all x. What is the smallest possible value of f(4)?
+Answer: 16
+Tolerance: 0
+Common wrong answers: 12 -> D10 | why: forgot to multiply f'(c) by b − a = 3; 13 -> arithmetic | why: added 3 instead of 2 × 3
+Explanation: f(4) − f(1) = f'(c)(4 − 1) ≥ 2 × 3 = 6, so f(4) ≥ 16.
+Key rule: f(b) − f(a) = f'(c)(b − a).
+---
+ID: Q29
+Topic: 4.2 Mean Value Theorem
+Subtopic: Consequences
+Skill: concept
+Type: truefalse
+Difficulty: hard
+Expected time: 45s
+Prompt: f(x) = x / abs(x) has f'(x) = 0 for every x ≠ 0. Therefore f is constant on its domain.
+A) True -> D9 | why: the theorem needs one interval, and this domain is two pieces
+B) False *
+Explanation: f = 1 for x > 0 and f = −1 for x < 0. The domain is not a single interval.
+Key rule: f' = 0 on an INTERVAL means f is constant there.
+---
+ID: Q30
+Topic: 4.2 Mean Value Theorem
+Subtopic: Using the MVT
+Skill: application
+Difficulty: easy
+Expected time: 40s
+Prompt: A car travels 150 km in 2 hours. What does the Mean Value Theorem guarantee?
+A) At some moment its speed was exactly 75 km/h *
+B) Its speed was always 75 km/h -> conceptual | why: the MVT gives one moment, not all moments
+C) Its top speed was 75 km/h -> conceptual | why: the MVT says nothing about the maximum
+D) It never went faster than 75 km/h -> conceptual | why: the MVT gives existence, not a bound
+Explanation: Average speed is 75 km/h, so the instant speed equals 75 at least once.
+Key rule: Average rate = instant rate somewhere.
+---
+ID: Q31
+Topic: 4.2 Mean Value Theorem
+Subtopic: Rolle's theorem
+Skill: concept
+Difficulty: medium
+Expected time: 45s
+Prompt: To prove that x³ + x − 1 = 0 has exactly one real root, which two theorems are used?
+A) Intermediate Value Theorem and Rolle's theorem *
+B) Extreme Value Theorem and Fermat's theorem -> D9 | why: these find extremes, not roots
+C) Only the Mean Value Theorem -> partial | why: you also need existence of a root, from the IVT
+D) Fermat's theorem and the IVT -> partial | why: uniqueness comes from Rolle, not Fermat
+Explanation: IVT: f(0) = −1 < 0 < 1 = f(1), so at least one root. Rolle: two roots would force f'(c) = 0, but f'(x) = 3x² + 1 > 0.
+Key rule: Existence by IVT, uniqueness by Rolle.
+---
+</script>
+
+<main id="app"></main>
+<div id="dlg" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- small helpers ---------- */
+const app=document.getElementById('app'), live=document.getElementById('live');
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtText=s=>esc(s).replace(/\n/g,'<br>');
+const store={
+  get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},
+  del(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+const fmtTime=sec=>{sec=Math.max(0,Math.round(sec||0));const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
+const ratio=(a,b)=>b>0?a/b:null;
+const pctStr=v=>v==null||isNaN(v)?'–':Math.round(v*100)+'%';
+const fmtPts=v=>(Math.round(v*100)/100).toString();
+const sum=(a,f)=>a.reduce((t,x)=>t+(f(x)||0),0);
+const LETTERS='ABCDEFGHIJKLMNOP';
+const trunc=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s;};
+const clone=v=>JSON.parse(JSON.stringify(v));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function announce(t){live.textContent='';setTimeout(()=>{live.textContent=t;},30);}
+function parseNum(v){
+  if(typeof v==='number')return v;
+  let s=String(v==null?'':v).trim().replace(/\s/g,'').replace(/%$/,'');
+  if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');
+  const f=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if(f)return parseFloat(f[2])?parseFloat(f[1])/parseFloat(f[2]):NaN;
+  return s===''?NaN:Number(s);
+}
+const normText=s=>String(s==null?'':s).toLowerCase().normalize('NFKC').replace(/[.,;:!?'"`]/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- blank template + sample ---------- */
+const BLANK_TEMPLATE=`=== QUIZ TEMPLATE ===
+# Lines starting with # are notes. Leave any field blank or delete it: it gets a default.
+# Copy the block between --- lines once per question.
+
+[SETTINGS]
+Subject:
+Language:
+Mode:                    # exam | practice
+Time limit:              # total 30m | per question | per question 90s | none | auto
+Questions per attempt:   # all, or a number drawn at random from the bank
+Shuffle questions:       # yes | no
+Shuffle options:         # yes | no
+
+[DIAGNOSES]
+# Mistakes or misconceptions the quiz should detect. Use the code in the questions.
+# Format: CODE | type | name | fix rule
+# type: conceptual | procedural | arithmetic | misread | partial | confusion:<other concept>
+D1 | conceptual |  |
+D2 | confusion:  |  |
+
+[QUESTIONS]
+---
+ID: Q1
+Topic:
+Subtopic:
+Skill:                   # concept | procedure | calculation | application | recall
+Type:                    # single | multi | truefalse | numeric | short | order | match
+Difficulty:              # 1-3 or easy | medium | hard
+Points:                  # default = difficulty
+Expected time:           # 45s | 1m30s | 1:30
+Prompt:
+A)                       # mark correct with *    e.g.  A) 42 *
+B)                       # link a wrong option:   B) 24 -> D1 | why: swapped the digits
+C)                       # order: list items in the CORRECT order (they get shuffled)
+D)                       # match: write pairs as  left = right
+Answer:                  # numeric / short / truefalse (true or false)
+Tolerance:               # numeric only, e.g. 0.01
+Accepted variants:       # short only, separated by ;
+Common wrong answers:    # e.g.  -42 -> D2; 4.2 -> arithmetic | why: dropped a zero
+Hint:
+Explanation:
+Key rule:
+---
+`;
+
+const SAMPLE=`[SETTINGS]
+Subject: Sample quiz: percentages and fractions
+Mode: exam
+Time limit: auto
+
+[DIAGNOSES]
+D1 | conceptual | Treats opposite % changes as cancelling | Each % is taken of a different base, so +x% then -x% never cancels.
+D2 | procedural | Adds fractions without a common denominator | Find a common denominator first, then add only the numerators.
+D3 | confusion:percentage points | Mixes up percent and percentage points | 10% to 12% is +2 percentage points but a 20% increase.
+
+[QUESTIONS]
+---
+ID: Q1
+Topic: Percentages
+Subtopic: Successive changes
+Skill: concept
+Difficulty: medium
+Expected time: 40s
+Prompt: A price rises by 10%, then falls by 10%. Compared with the start, the price is:
+A) 1% lower *
+B) the same -> D1 | why: assumes +10% and -10% cancel
+C) 1% higher -> arithmetic | why: sign error when multiplying 1.1 x 0.9
+D) 10% lower -> misread | why: only looked at the last change
+Hint: Try it with a price of 100.
+Explanation: 100 x 1.10 = 110, then 110 x 0.90 = 99. The price ends 1% below the start.
+Key rule: Chain percentage changes by multiplying their factors.
+---
+ID: Q2
+Topic: Fractions
+Subtopic: Adding fractions
+Skill: calculation
+Type: numeric
+Difficulty: easy
+Expected time: 45s
+Prompt: Work out 1/2 + 1/3. Give the answer as a decimal to 2 places.
+Answer: 0.83
+Tolerance: 0.01
+Common wrong answers: 0.4 -> D2 | why: added tops and bottoms to get 2/5; 0.17 -> procedural | why: subtracted instead of adding
+Explanation: 1/2 = 3/6 and 1/3 = 2/6, so the sum is 5/6 = 0.833…
+Key rule: Same denominator first, then add numerators.
+---
+ID: Q3
+Topic: Fractions
+Subtopic: Equivalent forms
+Skill: recall
+Difficulty: easy
+Prompt: Which of these are equal to 0.25? Select all that apply.
+A) 1/4 *
+B) 25% *
+C) 2/8 *
+D) 0.025 -> misread | why: misplaced the decimal point
+E) 1/25 -> conceptual | why: read "25" as the denominator
+Explanation: 0.25 = 25/100 = 1/4 = 2/8 = 25%.
+Key rule: Percent means "out of 100".
+---
+ID: Q4
+Topic: Percentages
+Subtopic: Percentage points
+Skill: concept
+Type: truefalse
+Difficulty: hard
+Expected time: 30s
+Prompt: An interest rate rising from 10% to 12% is a 2% increase.
+A) True -> D3 | why: treats percentage points as percent
+B) False *
+Explanation: It rises by 2 percentage points, which is 2/10 = 20% of the old rate.
+Key rule: Change of a rate = percentage points; relative change = percent.
+---
+ID: Q5
+Topic: Fractions
+Subtopic: Adding fractions
+Skill: procedure
+Type: order
+Difficulty: medium
+Prompt: Put the steps for working out 2/3 + 1/4 in order.
+A) Find a common denominator (12)
+B) Rewrite as 8/12 and 3/12
+C) Add the numerators to get 11/12
+D) Simplify if possible
+Explanation: Common denominator, rewrite, add numerators, simplify.
+Key rule: Never add denominators.
+---
+ID: Q6
+Topic: Fractions
+Subtopic: Equivalent forms
+Skill: recall
+Type: match
+Difficulty: easy
+Prompt: Match each fraction to its percentage.
+A) 1/2 = 50%
+B) 1/5 = 20%
+C) 3/4 = 75%
+D) 1/8 = 12.5%
+Explanation: Divide the top by the bottom and multiply by 100.
+Key rule: Fraction to percent: divide, then x100.
+---
+ID: Q7
+Topic: Fractions
+Subtopic: Vocabulary
+Skill: recall
+Type: short
+Difficulty: easy
+Expected time: 20s
+Prompt: What is the bottom number of a fraction called?
+Answer: denominator
+Accepted variants: the denominator
+Common wrong answers: numerator -> confusion:numerator | why: swapped the names of the top and bottom numbers
+Explanation: The bottom number (denominator) says how many equal parts make a whole.
+Key rule: Numerator on top, denominator down below.
+---
+`;
+
+/* ---------- template parser ---------- */
+const FIELD_KEYS={'id':'id','topic':'topic','subtopic':'subtopic','skill':'skill','type':'type','difficulty':'difficulty','points':'points',
+ 'expected time':'expected','expected seconds':'expected','expectedseconds':'expected','time':'expected',
+ 'prompt':'prompt','question':'prompt','answer':'answer','tolerance':'tolerance','accepted variants':'variants',
+ 'common wrong answers':'cwa','hint':'hint','explanation':'explanation','key rule':'keyRule','keyrule':'keyRule'};
+function stripComment(line){
+  if(/^\s*#/.test(line))return null;
+  return line.replace(/(^|\s)#\s.*$/,'').replace(/\s+$/,'');
+}
+function parseTagged(t){
+  let why='',ref='',correct=false;
+  const w=t.match(/\|\s*why\s*:\s*(.*)$/i);if(w){why=w[1].trim();t=t.slice(0,w.index).trim();}
+  const a=t.match(/(?:->|→)\s*(\S+)\s*$/);if(a){ref=a[1];t=t.slice(0,a.index).trim();}
+  const c=t.match(/(?:^|\s)(\*|✓|✔)\s*$/);if(c){correct=true;t=t.slice(0,c.index).trim();}
+  return {text:t,correct,tagRef:ref,why};
+}
+function parseQBlock(lines){
+  const raw={},options=[];let last=null;
+  for(const line of lines){
+    const kv=line.match(/^\s*([A-Za-z][A-Za-z ]*?)\s*:\s*(.*)$/);
+    if(kv&&FIELD_KEYS[kv[1].toLowerCase()]){const k=FIELD_KEYS[kv[1].toLowerCase()];raw[k]=kv[2].trim();last={k};continue;}
+    const opt=line.match(/^\s*([A-Za-z])[\)\.]\s*(.*)$/);
+    if(opt){const t=opt[2].trim();if(t){options.push(parseTagged(t));last={o:options.length-1};}else last=null;continue;}
+    if(last&&line.trim()){
+      if(last.k)raw[last.k]+=(raw[last.k]?'\n':'')+line.trim();
+      else options[last.o].text+=' '+line.trim();
+    }
+  }
+  if(!raw.prompt&&!options.length)return null;
+  const split=s=>(s||'').split(';').map(x=>x.trim()).filter(Boolean);
+  return {id:raw.id,topic:raw.topic,subtopic:raw.subtopic,skill:raw.skill,type:raw.type,difficulty:raw.difficulty,points:raw.points,
+    expectedSeconds:raw.expected,prompt:raw.prompt,options,answer:raw.answer,tolerance:raw.tolerance,
+    acceptedVariants:split(raw.variants),commonWrongAnswers:split(raw.cwa).map(s=>{const p=parseTagged(s);return {value:p.text,tagRef:p.tagRef,why:p.why};}),
+    hint:raw.hint,explanation:raw.explanation,keyRule:raw.keyRule};
+}
+function parseTemplate(text){
+  const res={settings:{},diagnoses:[],questions:[]};let section=null,q=null;const blocks=[];
+  for(const rawLine of text.replace(/\r/g,'').split('\n')){
+    if(/^\s*===/.test(rawLine))continue;
+    const sec=rawLine.match(/^\s*\[\s*([A-Za-z]+)\s*\]\s*$/);
+    if(sec){if(q&&q.some(l=>l.trim()))blocks.push(q);q=null;section=sec[1].toUpperCase();continue;}
+    if(section==='QUESTIONS'){
+      if(/^\s*-{3,}\s*$/.test(rawLine)){if(q&&q.some(l=>l.trim()))blocks.push(q);q=[];continue;}
+      const l=stripComment(rawLine);if(l===null)continue;(q=q||[]).push(l);continue;
+    }
+    const line=stripComment(rawLine);if(line===null||!line.trim())continue;
+    if(section==='SETTINGS'){const m=line.match(/^\s*([^:]+):\s*(.*)$/);if(m)res.settings[m[1].trim()]=m[2].trim();}
+    else if(section==='DIAGNOSES'){const p=line.split('|').map(s=>s.trim());if(p[0]&&p.length>=3&&p[2])res.diagnoses.push({code:p[0],type:p[1],name:p[2],fix:p.slice(3).join(' | ').trim()});}
+  }
+  if(q&&q.some(l=>l.trim()))blocks.push(q);
+  blocks.forEach(b=>{const x=parseQBlock(b);if(x)res.questions.push(x);});
+  return res;
+}
+
+/* ---------- normalise (template or JSON) ---------- */
+const TAG_BASE=['conceptual','procedural','arithmetic','misread','partial'];
+const isTagType=s=>TAG_BASE.includes(s)||/^confusion:/.test(s||'');
+const SKILLS=['concept','procedure','calculation','application','recall'];
+const TYPE_MAP={single:'single',singlechoice:'single',mcq:'single',multiplechoice:'single',multi:'multi',multiple:'multi',multiselect:'multi',selectall:'multi',
+ truefalse:'truefalse',tf:'truefalse',numeric:'numeric',number:'numeric',numerical:'numeric',short:'short',shortanswer:'short',text:'short',
+ order:'order',ordering:'order',sequence:'order',match:'match',matching:'match'};
+function parseDifficulty(d){
+  const s=String(d==null?'':d).trim().toLowerCase();
+  if(/^(1|easy|e|low)$/.test(s))return 1;if(/^(3|hard|h|high|difficult)$/.test(s))return 3;
+  if(/^(2|medium|med|m|moderate)$/.test(s))return 2;return null;
+}
+function parseDuration(v){
+  if(v==null||v==='')return null;if(typeof v==='number')return v>0?v:null;
+  const s=String(v).trim().toLowerCase();
+  const c=s.match(/(\d+):(\d{1,2})/);if(c)return +c[1]*60+ +c[2];
+  const re=/(\d+(?:\.\d+)?)\s*(h|hr|hrs|hours?|m|min|mins|minutes?|s|sec|secs|seconds?)?/g;let r,t=0,f=false;
+  while((r=re.exec(s))){f=true;const n=parseFloat(r[1]),u=(r[2]||'s')[0];t+=u==='h'?n*3600:u==='m'?n*60:n;}
+  return f&&t>0?Math.round(t):null;
+}
+const DEF_EXPECTED={single:40,truefalse:20,multi:60,numeric:75,short:40,order:60,match:75};
+function normalizeSettings(s0){
+  const g=(...ks)=>{for(const k of ks)for(const key in s0){if(key.toLowerCase().replace(/[^a-z]/g,'')===k){const v=s0[key];if(v!==''&&v!=null)return String(v).trim();}}return '';};
+  const no=v=>/^(no|false|0|off|n)$/i.test(v);
+  const n=parseInt(g('questionsperattempt','numberofquestions','questions','count'),10);
+  return {subject:g('subject','title')||'Quiz',language:g('language'),mode:/^p/i.test(g('mode'))?'practice':'exam',
+    timeLimit:g('timelimit','time'),shuffleQuestions:!no(g('shufflequestions')),shuffleOptions:!no(g('shuffleoptions')),perAttempt:n>0?n:0};
+}
+function normalize(data){
+  const warnings=[];const settings=normalizeSettings(data.settings||{});
+  const diags={};let dl=data.diagnoses||[];
+  if(!Array.isArray(dl))dl=Object.keys(dl).map(k=>Object.assign({code:k},typeof dl[k]==='string'?{name:dl[k]}:dl[k]));
+  dl.forEach(d=>{if(d&&d.code){let t=String(d.type||'conceptual').trim();if(!isTagType(t)){warnings.push(`Diagnosis ${d.code}: unknown type "${t}", using conceptual`);t='conceptual';}
+    diags[d.code]={code:String(d.code),type:t,name:d.name||d.code,fix:d.fix||d.fixRule||''};}});
+  const qs=[],seen=new Set();
+  (data.questions||[]).forEach((q0,i)=>{
+    const q=Object.assign({},q0);
+    q.id=String(q.id||('Q'+(i+1))).trim();if(seen.has(q.id)){warnings.push(`Duplicate ID ${q.id}, renamed to ${q.id}_${i+1}`);q.id+='_'+(i+1);}seen.add(q.id);
+    q.topic=String(q.topic||'').trim()||settings.subject;q.subtopic=String(q.subtopic||'').trim()||q.topic;
+    q.prompt=String(q.prompt||'').trim();
+    q.options=(q.options||[]).map(o=>typeof o==='string'?parseTagged(o):Object.assign({},o));
+    const resolve=o=>{const ref=o.tagRef||o.diagnosis||'';delete o.tagRef;
+      if(ref){if(diags[ref]){o.diagnosis=ref;o.errorTag=o.errorTag||diags[ref].type;o.why=o.why||diags[ref].name;}
+        else if(isTagType(ref)){o.errorTag=ref;delete o.diagnosis;}
+        else{warnings.push(`${q.id}: unknown diagnosis code "${ref}"`);delete o.diagnosis;}}
+      if(o.errorTag&&!isTagType(o.errorTag)&&o.errorTag!=='unclassified')o.errorTag='unclassified';};
+    q.options.forEach(resolve);
+    q.commonWrongAnswers=(q.commonWrongAnswers||[]).map(c=>{c=Object.assign({},c);resolve(c);c.errorTag=c.errorTag||'unclassified';return c;});
+    q.acceptedVariants=(q.acceptedVariants||[]).map(String);
+    let t=TYPE_MAP[String(q.type||'').toLowerCase().replace(/[^a-z]/g,'')]||'';
+    const nCorrect=q.options.filter(o=>o.correct).length;
+    const ans=q.answer==null?'':q.answer;
+    if(!t){if(q.options.length)t=nCorrect>1?'multi':'single';else if(String(ans).trim()!==''&&!isNaN(parseNum(ans)))t='numeric';
+      else if(/^(true|false)$/i.test(String(ans).trim()))t='truefalse';else t='short';}
+    q.type=t;
+    if(t==='truefalse'&&!q.options.length){const a=String(ans).trim().toLowerCase();
+      if(/^(true|t|yes|1|false|f|no|0)$/.test(a)){const tv=/^(true|t|yes|1)$/.test(a);q.options=[{text:'True',correct:tv},{text:'False',correct:!tv}];}}
+    if(t==='order')q.items=Array.isArray(q.items)&&q.items.length?q.items.map(String):(Array.isArray(ans)?ans.map(String):q.options.map(o=>o.text));
+    if(t==='match'){q.pairs=Array.isArray(q.pairs)&&q.pairs.length?q.pairs.map(p=>({left:String(p.left),right:String(p.right)})):
+      q.options.map(o=>{const k=o.text.indexOf('=');return k<0?null:{left:o.text.slice(0,k).trim(),right:o.text.slice(k+1).trim()};}).filter(p=>p&&p.left&&p.right);}
+    let bad='';
+    if(!q.prompt)bad='no prompt';
+    else if(t==='single'||t==='truefalse'){if(q.options.length<2)bad='needs at least 2 options';else if(q.options.filter(o=>o.correct).length!==1)bad='needs exactly one correct option (mark it with *)';}
+    else if(t==='multi'){if(q.options.length<2)bad='needs at least 2 options';else if(!nCorrect)bad='no correct option marked with *';}
+    else if(t==='numeric'){if(isNaN(parseNum(ans)))bad='numeric answer missing';}
+    else if(t==='short'){if(!String(ans).trim())bad='answer missing';}
+    else if(t==='order'){if(q.items.length<2)bad='needs at least 2 items';}
+    else if(t==='match'){if(q.pairs.length<2)bad='needs at least 2 "left = right" pairs';}
+    if(bad){warnings.push(`${q.id} skipped: ${bad}`);return;}
+    q.difficulty=parseDifficulty(q.difficulty)||2;
+    q.points=parseFloat(q.points)>0?parseFloat(q.points):q.difficulty;
+    q.expectedSeconds=parseDuration(q.expectedSeconds)||Math.round(DEF_EXPECTED[t]*[0,.75,1,1.5][q.difficulty]);
+    const sk=String(q.skill||'').toLowerCase().trim();
+    q.skill=SKILLS.includes(sk)?sk:(SKILLS.find(s=>sk&&s.startsWith(sk.slice(0,4)))||(t==='numeric'?'calculation':t==='order'?'procedure':'concept'));
+    q.options.forEach(o=>{o.correct=!!o.correct;o.text=String(o.text);if(!o.correct){o.errorTag=o.errorTag||'unclassified';o.why=o.why||'';}});
+    q.answer=String(ans).trim();
+    const tol=parseFloat(q.tolerance);q.tolerance=isFinite(tol)?Math.abs(tol):0;
+    ['hint','explanation','keyRule'].forEach(k=>q[k]=q[k]?String(q[k]):'');
+    qs.push(q);
+  });
+  return {settings,diagnoses:diags,questions:qs,warnings};
+}
+
+/* ---------- grading ---------- */
+function isAnswered(q,a){
+  if(a==null)return false;
+  if(Array.isArray(a))return q.type==='match'?a.some(x=>x!=null):a.length>0;
+  if(typeof a==='string')return a.trim()!=='';
+  return true;
+}
+function grade(q,a){
+  if(!isAnswered(q,a))return {correct:false,frac:0,errorTag:'unanswered',why:''};
+  const miss=(o)=>({correct:false,frac:0,errorTag:(o&&o.errorTag)||'unclassified',diagnosis:o&&o.diagnosis,why:(o&&o.why)||''});
+  switch(q.type){
+    case 'single':case 'truefalse':{const o=q.options[a];return o&&o.correct?{correct:true,frac:1}:miss(o);}
+    case 'multi':{const set=new Set(a);const corr=q.options.map((o,i)=>o.correct?i:-1).filter(i=>i>=0);
+      const hit=corr.filter(i=>set.has(i)).length;const wrong=[...set].filter(i=>q.options[i]&&!q.options[i].correct);
+      if(hit===corr.length&&!wrong.length)return {correct:true,frac:1};
+      const frac=Math.max(0,(hit-wrong.length)/corr.length);const w=wrong.length?q.options[wrong[0]]:null;
+      return {correct:false,frac,errorTag:w?w.errorTag:'partial',diagnosis:w&&w.diagnosis,why:w?w.why:`missed ${corr.length-hit} correct option(s)`};}
+    case 'numeric':{const v=parseNum(a),k=parseNum(q.answer);if(isNaN(v))return {correct:false,frac:0,errorTag:'misread',why:'answer was not a number'};
+      const tol=q.tolerance||1e-9*Math.max(1,Math.abs(k));if(Math.abs(v-k)<=tol)return {correct:true,frac:1};
+      return miss(q.commonWrongAnswers.find(c=>Math.abs(parseNum(c.value)-v)<=tol));}
+    case 'short':{const n=normText(a);if([q.answer].concat(q.acceptedVariants).some(x=>normText(x)===n))return {correct:true,frac:1};
+      return miss(q.commonWrongAnswers.find(c=>normText(c.value)===n));}
+    case 'order':{const right=a.filter((v,i)=>v===i).length;const frac=right/q.items.length;
+      return frac===1?{correct:true,frac:1}:{correct:false,frac,errorTag:right?'partial':'procedural',why:`${q.items.length-right} step(s) out of place`};}
+    case 'match':{const right=q.pairs.filter((p,i)=>a[i]===i).length;const frac=right/q.pairs.length;
+      return frac===1?{correct:true,frac:1}:{correct:false,frac,errorTag:right?'partial':'conceptual',why:`${q.pairs.length-right} pair(s) wrong`};}
+  }
+  return miss(null);
+}
+function fmtAnswer(q,a){
+  if(!isAnswered(q,a))return '(no answer)';
+  switch(q.type){
+    case 'single':case 'truefalse':return q.options[a]?q.options[a].text:'?';
+    case 'multi':return a.map(i=>q.options[i]?q.options[i].text:'?').join('; ');
+    case 'order':return a.map(i=>q.items[i]).join(' → ');
+    case 'match':return q.pairs.map((p,i)=>p.left+' = '+(a[i]==null?'(none)':q.pairs[a[i]].right)).join('; ');
+    default:return String(a);
+  }
+}
+function fmtCorrect(q){
+  switch(q.type){
+    case 'single':case 'truefalse':case 'multi':return q.options.filter(o=>o.correct).map(o=>o.text).join('; ');
+    case 'numeric':return q.answer+(q.tolerance?' (± '+q.tolerance+')':'');
+    case 'short':return q.answer+(q.acceptedVariants.length?' (also accepted: '+q.acceptedVariants.join(', ')+')':'');
+    case 'order':return q.items.join(' → ');
+    case 'match':return q.pairs.map(p=>p.left+' = '+p.right).join('; ');
+  }
+  return '';
+}
+const TAGS={
+  conceptual:{label:'Conceptual',desc:"the underlying idea isn't understood yet",ease:1,rule:'Learn the idea before the procedure: explain it in your own words.'},
+  procedural:{label:'Procedural',desc:'the idea is known but the steps go wrong',ease:2,rule:'Write the steps down and follow them in order.'},
+  arithmetic:{label:'Arithmetic',desc:'set up correctly but miscalculated',ease:3,rule:'Estimate first, then check the calculation.'},
+  misread:{label:'Misread',desc:'answered a different question from the one asked',ease:3,rule:'Underline what is asked before answering.'},
+  partial:{label:'Partial',desc:'got part of it but missed or added pieces',ease:2,rule:'Check every option or item on its own.'},
+  confusion:{label:'Confusion',desc:'mixed up with a related concept',ease:1,rule:'Contrast the two ideas side by side.'},
+  unanswered:{label:'Unanswered',desc:'left blank or ran out of time',ease:2,rule:'Answer every question; guess if you must, then flag it.'},
+  unclassified:{label:'Unclassified',desc:'a wrong answer the question bank did not anticipate',ease:1,rule:'Compare your working with the explanation line by line.'}
+};
+function tagInfo(t){
+  if(t&&t.startsWith('confusion:'))return Object.assign({},TAGS.confusion,{label:'Confused with '+t.slice(10),desc:'mixed up with '+t.slice(10)});
+  return TAGS[t]||Object.assign({},TAGS.unclassified,{label:t||'Unclassified'});
+}
+const DIFF=['','Easy','Medium','Hard'];
+
+/* ---------- state ---------- */
+const EMBEDDED=(document.getElementById('quiz-template')||{}).textContent||'';
+let QUIZ=null,BANK={},S=null,screen='load',qStart=null,ticker=null,tickN=0,dlgOpen=false,dlgResolve=null,dlgReturn=null,LAST=null;
+const curQ=()=>BANK[S.order[S.cur]];
+const key=k=>'dqe-'+k+'-'+QUIZ.id;
+
+function loadSource(text){
+  const t=String(text||'').trim();if(!t)return {error:'There is nothing to load yet.'};
+  let data;
+  const isJson=t[0]==='{'||(t[0]==='['&&!/^\[\s*[A-Za-z]+\s*\]/.test(t));
+  try{data=isJson?JSON.parse(t):parseTemplate(t);}catch(e){return {error:'Could not read this quiz: '+e.message};}
+  if(Array.isArray(data))data={questions:data};
+  const n=normalize(data);
+  if(!n.questions.length)return {error:'No usable questions were found.',warnings:n.warnings};
+  QUIZ=n;QUIZ.id=hash(n.settings.subject+'|'+n.questions.map(q=>q.id+q.prompt).join('|'));
+  BANK={};n.questions.forEach(q=>BANK[q.id]=q);return {ok:true};
+}
+function computeLimit(qs){
+  const raw=(QUIZ.settings.timeLimit||'auto').toLowerCase().trim();const sumExp=sum(qs,q=>q.expectedSeconds);
+  if(/^(none|no|off|unlimited|untimed|0)$/.test(raw))return {kind:'none'};
+  if(/per/.test(raw))return {kind:'per',seconds:parseDuration(raw.replace(/per\s*question/,''))};
+  const d=parseDuration(raw);if(d)return {kind:'total',seconds:d};
+  return {kind:'total',seconds:Math.max(60,Math.round(sumExp*1.2))};
+}
+function limitText(l){return l.kind==='none'?'No time limit':l.kind==='per'?(l.seconds?fmtTime(l.seconds)+' per question':'1.5× expected time per question'):fmtTime(l.seconds)+' total';}
+
+/* ---------- clock ---------- */
+function flushClock(){
+  if(qStart==null||!S||S.phase!=='quiz')return;
+  const now=Date.now(),d=now-qStart;qStart=now;
+  if(screen==='question')S.rec[curQ().id].timeMs+=d;
+  if(screen==='question'||screen==='review')S.activeMs+=d;
+}
+function pending(){return qStart==null?0:Date.now()-qStart;}
+function saveProgress(){if(!S||S.phase==='report')return;flushClock();store.set(key('progress'),S);}
+function ensureTick(){if(!ticker)ticker=setInterval(tick,250);}
+function tick(){
+  if(!S||S.phase!=='quiz'||(screen!=='question'&&screen!=='review'))return;
+  const p=pending(),total=S.activeMs+p,el=$('#t-total');
+  if(S.limit.kind==='total'){const left=S.limit.seconds*1000-total;
+    if(el){el.textContent=fmtTime(left/1000)+' left';el.classList.toggle('low',left<60000);}
+    if(left<=0){announce('Time is up. Your quiz was submitted.');submit(true);return;}}
+  else if(el)el.textContent=fmtTime(total/1000);
+  if(screen==='question'){const q=curQ(),r=S.rec[q.id],qMs=r.timeMs+p,qe=$('#t-q');
+    if(S.limit.kind==='per'&&!r.timedOut){const lim=(S.limit.seconds||Math.round(q.expectedSeconds*1.5))*1000,left=lim-qMs;
+      if(qe)qe.textContent=fmtTime(left/1000)+' left';
+      if(left<=0){flushClock();r.timedOut=true;if(!isAnswered(q,r.answer))r.skipped=true;announce('Time is up for this question.');
+        const nx=S.order.findIndex((id,i)=>i>S.cur&&!S.rec[id].timedOut);if(nx>=0)goTo(nx);else showReview();return;}}
+    else if(qe)qe.textContent=fmtTime(qMs/1000);}
+  if(++tickN%8===0)saveProgress();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!S||S.phase!=='quiz')return;
+  if(document.hidden){flushClock();qStart=null;saveProgress();}
+  else if(screen==='question'||screen==='review')qStart=Date.now();
+});
+window.addEventListener('beforeunload',e=>{if(S&&S.phase==='quiz'){saveProgress();e.preventDefault();e.returnValue='';}});
+
+/* ---------- dialog ---------- */
+function openDialog(title,bodyHtml,buttons){
+  return new Promise(res=>{
+    if(dlgOpen)closeDialog(null);
+    dlgResolve=res;dlgOpen=true;dlgReturn=document.activeElement;
+    const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t">${esc(title)}</h2><div>${bodyHtml}</div><div class="btns">${buttons.map((b,i)=>`<button data-v="${esc(b.value)}" class="${b.primary?'primary':''}">${esc(b.label)}</button>`).join('')}</div></div>`;
+    d.hidden=false;
+    $$('button',d).forEach(b=>b.onclick=()=>closeDialog(b.dataset.v));
+    const first=$('button',d);if(first)first.focus();
+  });
+}
+function closeDialog(v){
+  const d=$('#dlg');d.hidden=true;d.innerHTML='';dlgOpen=false;
+  const r=dlgResolve;dlgResolve=null;try{if(dlgReturn&&document.contains(dlgReturn))dlgReturn.focus();}catch(e){}
+  if(r)r(v);
+}
+$('#dlg').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();closeDialog(null);return;}
+  if(e.key==='Tab'){const f=$$('button,textarea,a,input',$('#dlg'));if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
+
+/* ---------- file helpers ---------- */
+function download(name,text,type){
+  try{const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);announce('Download started: '+name);}
+  catch(e){copyFallback(text);}
+}
+function copyText(text,okMsg){
+  const fail=()=>copyFallback(text);
+  try{if(navigator.clipboard&&window.isSecureContext!==false){navigator.clipboard.writeText(text).then(()=>{announce(okMsg||'Copied.');toast(okMsg||'Copied.');},fail);}else fail();}
+  catch(e){fail();}
+}
+function copyFallback(text){
+  openDialog('Copy the text',`<p>Copying was blocked. Select all the text below and copy it.</p><textarea id="fb-ta" readonly>${esc(text)}</textarea>`,[{label:'Done',value:'ok',primary:true}]);
+  const ta=$('#fb-ta');if(ta){ta.focus();ta.select();}
+}
+function toast(t){const m=$('#toast');if(m){m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent='';},2500);}}
+
+/* ---------- load screen ---------- */
+function showLoad(info){
+  screen='load';info=info||{};
+  app.innerHTML=`<h1>Diagnostic Quiz</h1>
+  <section class="card"><h2>Load a quiz</h2>
+   <p>Paste a filled Quiz Template or quiz JSON below, or open a .txt / .json file.</p>
+   <label for="src" class="sr">Quiz template or JSON</label>
+   <textarea id="src" spellcheck="false" placeholder="Paste your filled template here">${esc(info.text||'')}</textarea>
+   ${info.error?`<p class="msg" role="alert">${esc(info.error)}</p>`:''}
+   ${info.warnings&&info.warnings.length?`<div class="warnbox"><b>Problems found:</b><ul class="plain">${info.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+   <p><label>Open a file: <input type="file" id="file" accept=".txt,.json,.md,text/plain,application/json"></label></p>
+   <div class="btns"><button class="primary" id="b-load">Load quiz</button><button id="b-sample">Try the sample quiz</button></div>
+  </section>
+  <section class="card"><h2>Blank template</h2><p>Fill this in (any text editor works), then paste it above.</p>
+   <div class="btns"><button id="b-copytpl">Copy blank template</button><button id="b-dltpl">Download blank template</button></div>
+   <details><summary>Show template</summary><pre style="white-space:pre-wrap;font-size:.85rem">${esc(BLANK_TEMPLATE)}</pre></details>
+   <p id="toast" class="muted" role="status"></p></section>`;
+  const go=text=>{const r=loadSource(text);if(r.ok){if(!EMBEDDED.trim())store.set('dqe-source',text);showStart();}else showLoad({text,error:r.error,warnings:r.warnings});};
+  $('#b-load').onclick=()=>go($('#src').value);
+  $('#b-sample').onclick=()=>go(SAMPLE);
+  $('#b-copytpl').onclick=()=>copyText(BLANK_TEMPLATE,'Template copied.');
+  $('#b-dltpl').onclick=()=>download('quiz-template.txt',BLANK_TEMPLATE,'text/plain;charset=utf-8');
+  $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#src').value=rd.result;};rd.readAsText(f);};
+}
+
+/* ---------- start screen ---------- */
+function showStart(){
+  screen='start';
+  const st=QUIZ.settings,qs=QUIZ.questions;const topics={};qs.forEach(q=>topics[q.topic]=(topics[q.topic]||0)+1);
+  const per=st.perAttempt&&st.perAttempt<qs.length?st.perAttempt:qs.length;
+  const prog=store.get(key('progress')),last=store.get(key('last')),hist=store.get(key('history'))||[];
+  const lim=computeLimit(qs.slice(0,per));
+  app.innerHTML=`<h1>${esc(st.subject)}</h1>
+  <section class="card">
+   <p><b>${per}</b> question${per===1?'':'s'}${per<qs.length?` drawn from a bank of ${qs.length}`:''} · ${esc(limitText(lim))}${lim.kind==='total'&&!parseDuration(st.timeLimit)?' (auto)':''}</p>
+   <h3>Topics</h3><ul class="plain">${Object.keys(topics).map(t=>`<li>${esc(t)} (${topics[t]})</li>`).join('')}</ul>
+   ${Object.keys(QUIZ.diagnoses).length?`<p class="muted">${Object.keys(QUIZ.diagnoses).length} diagnoses tracked.</p>`:''}
+   ${QUIZ.warnings.length?`<details class="warnbox"><summary>${QUIZ.warnings.length} problem(s) in the quiz file</summary><ul class="plain">${QUIZ.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></details>`:''}
+   <fieldset><legend>Mode</legend>
+    <label><input type="radio" name="mode" value="exam" ${st.mode==='exam'?'checked':''}> Exam: answers shown only at the end</label>
+    <label><input type="radio" name="mode" value="practice" ${st.mode==='practice'?'checked':''}> Practice: check each answer as you go</label>
+   </fieldset>
+   <h3>How it works</h3>
+   <ul class="plain"><li>For every answer, say how sure you are: this is part of the diagnosis.</li>
+   <li>Skip or flag questions and come back to them from the navigator.</li>
+   <li>The timer pauses when you leave this tab. Time per question is recorded.</li>
+   <li>Keys: 1–9 or A–I choose · Enter next · F flag · S skip · H hint.</li></ul>
+   ${hist.length?`<p class="muted">Previous attempts: ${hist.length} · last score ${pctStr(hist[hist.length-1].pct)}</p>`:''}
+   <div class="btns">
+    ${prog&&(prog.phase==='quiz'||prog.phase==='reasons')?'<button id="b-resume" class="primary">Resume attempt</button>':''}
+    <button id="b-start" class="${prog?'':'primary'}">${prog?'Start over':'Start quiz'}</button>
+    ${last?'<button id="b-last">View last report</button>':''}
+    <button id="b-other">Load a different quiz</button>
+   </div></section>`;
+  $('#b-start').onclick=async()=>{
+    if(prog){const ok=await openDialog('Start over?','<p>Your unfinished attempt will be discarded.</p>',[{label:'Cancel',value:''},{label:'Start over',value:'y',primary:true}]);if(ok!=='y')return;}
+    store.del(key('progress'));startAttempt(null,'Full quiz',$('input[name=mode]:checked').value);};
+  if($('#b-resume'))$('#b-resume').onclick=()=>{S=prog;if(S.phase==='reasons')showReasons();else{qStart=null;goTo(S.cur);}};
+  if($('#b-last'))$('#b-last').onclick=()=>{S=last;renderReport();};
+  $('#b-other').onclick=()=>showLoad({text:''});
+}
+
+function startAttempt(ids,label,mode){
+  let order=ids?ids.slice():QUIZ.questions.map(q=>q.id);
+  const per=QUIZ.settings.perAttempt;
+  if(!ids&&per&&per<order.length){const pick=new Set(shuffle(order).slice(0,per));order=order.filter(id=>pick.has(id));}
+  if(QUIZ.settings.shuffleQuestions)order=shuffle(order);
+  const qs=order.map(id=>BANK[id]);
+  S={v:1,quizId:QUIZ.id,label:label||'Full quiz',startedAt:Date.now(),endedAt:null,mode:mode||QUIZ.settings.mode,limit:computeLimit(qs),
+     order,view:{},rec:{},visitLog:[],activeMs:0,cur:0,phase:'quiz',grades:null,autoSubmitted:false,historySaved:false};
+  qs.forEach(q=>{
+    const v={};
+    if(['single','multi','truefalse'].includes(q.type)){const idx=q.options.map((_,i)=>i);v.opts=QUIZ.settings.shuffleOptions&&q.type!=='truefalse'?shuffle(idx):idx;}
+    if(q.type==='order'){let o=shuffle(q.items.map((_,i)=>i));if(o.every((x,i)=>x===i))o=o.slice(1).concat(o[0]);v.arr=o;}
+    if(q.type==='match')v.right=shuffle(q.pairs.map((_,i)=>i));
+    S.view[q.id]=v;
+    S.rec[q.id]={timeMs:0,firstAnswerMs:null,visits:0,changes:[],answer:null,confidence:null,skipped:false,flagged:false,hintUsed:false,timedOut:false,checked:false,selfReason:null};
+  });
+  goTo(0);
+}
+
+/* ---------- question screen ---------- */
+function header(){
+  return `<header class="top"><div><b>${esc(QUIZ.settings.subject)}</b> <span class="chip">${S.mode==='practice'?'Practice':'Exam'}</span>${S.label!=='Full quiz'?`<span class="chip">${esc(S.label)}</span>`:''}</div>
+  <div class="timer" id="t-total" role="timer" aria-label="Quiz time"></div></header>`;
+}
+const answeredCount=()=>S.order.filter(id=>isAnswered(BANK[id],S.rec[id].answer)).length;
+function navGrid(){
+  return S.order.map((id,i)=>{const q=BANK[id],r=S.rec[id],a=isAnswered(q,r.answer);
+    const cls=[a?'ans':'',!a&&r.skipped?'skp':'',r.flagged?'flg':'',screen==='question'&&i===S.cur?'cur':''].join(' ');
+    const lab=`Question ${i+1}, ${a?'answered':r.skipped?'skipped':'not answered'}${r.flagged?', flagged':''}`;
+    return `<button class="${cls}" data-goto="${i}" aria-label="${lab}" ${screen==='question'&&i===S.cur?'aria-current="true"':''}>${i+1}</button>`;}).join('');
+}
+function bindNav(){$$('[data-goto]').forEach(b=>b.onclick=()=>goTo(+b.dataset.goto));}
+function goTo(i){
+  flushClock();
+  S.cur=Math.max(0,Math.min(S.order.length-1,i));const q=curQ(),r=S.rec[q.id];
+  r.visits++;S.visitLog.push({id:q.id,at:Date.now()});
+  screen='question';renderQuestion();qStart=document.hidden?null:Date.now();ensureTick();saveProgress();
+}
+const isLocked=r=>r.timedOut||(S.mode==='practice'&&r.checked);
+function nextLabel(){
+  const q=curQ(),r=S.rec[q.id];
+  if(S.mode==='practice'&&!r.checked&&!r.timedOut&&isAnswered(q,r.answer))return 'Check answer';
+  return S.cur===S.order.length-1?'Finish →':'Next →';
+}
+function answerArea(q,r,v,locked){
+  const dis=locked?'disabled':'';
+  if(['single','multi','truefalse'].includes(q.type)){
+    const multi=q.type==='multi';const shown=S.mode==='practice'&&r.checked;
+    return `${multi?'<p class="muted">Select all that apply.</p>':''}<div class="opts" role="${multi?'group':'radiogroup'}" aria-labelledby="qtitle">`+
+      v.opts.map((oi,k)=>{const o=q.options[oi];const chk=multi?(r.answer||[]).includes(oi):r.answer===oi;
+        const cls=shown?(o.correct?'ok':chk?'no':''):'';
+        return `<label class="opt ${cls}"><input type="${multi?'checkbox':'radio'}" name="ans" value="${oi}" ${chk?'checked':''} ${dis}><span class="k" aria-hidden="true">${LETTERS[k]}</span><span>${fmtText(o.text)}</span></label>`;}).join('')+'</div>';
+  }
+  if(q.type==='numeric'||q.type==='short'){
+    return `<label for="ans-text" class="muted">${q.type==='numeric'?'Your answer (a number)':'Your answer'}</label>
+     <input type="text" id="ans-text" ${q.type==='numeric'?'inputmode="decimal"':''} autocomplete="off" value="${esc(r.answer||'')}" ${dis}>`;
+  }
+  if(q.type==='order'){
+    const arr=r.answer||v.arr;
+    return `<p class="muted">Use the arrows to put the items in the right order.</p><ol class="order">`+arr.map((ii,pos)=>`<li><b>${pos+1}.</b><span class="txt">${fmtText(q.items[ii])}</span>
+      <button data-move="${pos}" data-dir="-1" aria-label="Move up: ${esc(q.items[ii])}" ${pos===0||locked?'disabled':''}>↑</button>
+      <button data-move="${pos}" data-dir="1" aria-label="Move down: ${esc(q.items[ii])}" ${pos===arr.length-1||locked?'disabled':''}>↓</button></li>`).join('')+
+      `</ol>${r.answer?'':`<button id="b-keep" ${dis}>This order is my answer</button>`}`;
+  }
+  if(q.type==='match'){
+    const a=r.answer||[];
+    return `<p class="muted">Choose the matching item for each row.</p><table class="match"><tbody>`+q.pairs.map((p,i)=>`<tr><td><label for="m-${i}">${fmtText(p.left)}</label></td><td>
+      <select id="m-${i}" data-row="${i}" ${dis}><option value="">— choose —</option>${v.right.map(ri=>`<option value="${ri}" ${a[i]===ri?'selected':''}>${esc(q.pairs[ri].right)}</option>`).join('')}</select></td></tr>`).join('')+'</tbody></table>';
+  }
+  return '';
+}
+function feedbackHtml(q,r){
+  const g=grade(q,r.answer);
+  return `<div class="feedback ${g.correct?'':'no'}" role="status"><b>${g.correct?'Correct.':g.frac>0?'Partly correct.':'Not quite.'}</b>
+   ${g.correct?'':`<p>Correct answer: ${esc(fmtCorrect(q))}</p>`}${!g.correct&&g.why?`<p>Likely mistake: ${esc(g.why)}</p>`:''}
+   ${q.explanation?`<p>${fmtText(q.explanation)}</p>`:''}${q.keyRule?`<p><b>Rule:</b> ${esc(q.keyRule)}</p>`:''}</div>`;
+}
+function renderQuestion(){
+  const q=curQ(),r=S.rec[q.id],v=S.view[q.id],n=S.order.length,i=S.cur,locked=isLocked(r);
+  const done=answeredCount();
+  app.innerHTML=header()+
+  `<div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${done}"><span id="pbar" style="width:${done/n*100}%"></span></div>
+  <section class="card">
+   <div class="qmeta"><h2 id="qtitle" tabindex="-1">Question ${i+1} of ${n}</h2><span class="chip">${esc(q.topic)}</span><span class="chip">${DIFF[q.difficulty]}</span><span class="chip">${fmtPts(q.points)} pt</span><span class="qtimer" id="t-q" role="timer" aria-label="Time on this question"></span></div>
+   <div class="prompt">${fmtText(q.prompt)}</div>
+   <div id="answer-area">${answerArea(q,r,v,locked)}</div>
+   ${r.hintUsed&&q.hint?`<div class="hint"><b>Hint:</b> ${fmtText(q.hint)}</div>`:''}
+   ${r.timedOut?'<p class="warn">Time ran out for this question, so it is locked.</p>':''}
+   <fieldset ${locked?'disabled':''}><legend>How sure are you?</legend>${['Sure','Unsure','Guessing'].map(c=>`<label><input type="radio" name="conf" value="${c}" ${r.confidence===c?'checked':''}> ${c}</label>`).join('')}</fieldset>
+   <p id="msg" class="msg" role="alert"></p>
+   <div id="feedback">${S.mode==='practice'&&r.checked?feedbackHtml(q,r):''}</div>
+   <div class="btns">
+    <button id="b-prev" ${i===0?'disabled':''}>← Previous</button>
+    <button id="b-skip">Skip</button>
+    <button id="b-flag" aria-pressed="${r.flagged}">${r.flagged?'★ Flagged':'☆ Flag'}</button>
+    ${q.hint?`<button id="b-hint" ${r.hintUsed||locked?'disabled':''}>Hint</button>`:''}
+    <button id="b-next" class="primary end">${nextLabel()}</button>
+   </div>
+  </section>
+  <nav class="card" aria-label="Question navigator"><div class="navgrid" id="navgrid">${navGrid()}</div>
+   <p class="muted">Filled = answered · dashed = skipped · ★ = flagged</p>
+   <button id="b-review">Review and submit</button></nav>
+  <p class="keys">Keys: 1–9 or A–I choose · Enter next · F flag · S skip · H hint</p>`;
+  bindAnswer();bindNav();
+  $$('input[name=conf]').forEach(el=>el.onchange=()=>{r.confidence=el.value;$('#msg').textContent='';updateChrome();saveProgress();});
+  $('#b-prev').onclick=()=>goTo(S.cur-1);
+  $('#b-skip').onclick=onSkip;
+  $('#b-flag').onclick=toggleFlag;
+  if($('#b-hint'))$('#b-hint').onclick=()=>{r.hintUsed=true;renderQuestion();const h=$('.hint');if(h)announce('Hint: '+q.hint);};
+  $('#b-next').onclick=onNext;
+  $('#b-review').onclick=showReview;
+  tick();
+  const t=$('#qtitle');if(t)t.focus({preventScroll:true});
+}
+function bindAnswer(){
+  const q=curQ(),r=S.rec[q.id],v=S.view[q.id];
+  $$('input[name=ans]').forEach(el=>el.onchange=()=>{
+    if(q.type==='multi'){const a=$$('input[name=ans]').filter(x=>x.checked).map(x=>+x.value).sort((x,y)=>x-y);setAnswer(a.length?a:null);}
+    else setAnswer(+el.value);
+  });
+  const ti=$('#ans-text');
+  if(ti){ti.oninput=()=>{r.answer=ti.value.trim()?ti.value:null;if(r.answer!=null&&r.firstAnswerMs==null)r.firstAnswerMs=r.timeMs+pending();updateChrome();};
+    ti.onchange=()=>logChange(r.answer);}
+  $$('[data-move]').forEach(b=>b.onclick=()=>{
+    const pos=+b.dataset.move,dir=+b.dataset.dir,arr=(r.answer||v.arr).slice(),j=pos+dir;if(j<0||j>=arr.length)return;
+    [arr[pos],arr[j]]=[arr[j],arr[pos]];setAnswer(arr);
+    $('#answer-area').innerHTML=answerArea(q,r,v,isLocked(r));bindAnswer();
+    const nb=$(`[data-move="${j}"][data-dir="${dir}"]`)||$(`[data-move="${j}"]`);if(nb)nb.focus();
+  });
+  if($('#b-keep'))$('#b-keep').onclick=()=>{setAnswer(v.arr.slice());$('#answer-area').innerHTML=answerArea(q,r,v,isLocked(r));bindAnswer();};
+  $$('select[data-row]').forEach(s=>s.onchange=()=>{
+    const a=(r.answer||q.pairs.map(()=>null)).slice();a[+s.dataset.row]=s.value===''?null:+s.value;setAnswer(a.some(x=>x!=null)?a:null);
+  });
+}
+function logChange(val){
+  const q=curQ(),r=S.rec[q.id];if(val==null)return;
+  const last=r.changes[r.changes.length-1];if(last&&JSON.stringify(last.value)===JSON.stringify(val))return;
+  r.changes.push({at:new Date().toISOString(),qTimeS:Math.round((r.timeMs+pending())/100)/10,value:clone(val)});
+}
+function setAnswer(val){
+  const r=S.rec[curQ().id];r.answer=val;
+  if(val!=null&&r.firstAnswerMs==null)r.firstAnswerMs=r.timeMs+pending();
+  logChange(val);updateChrome();saveProgress();
+}
+function updateChrome(){
+  const g=$('#navgrid');if(g){g.innerHTML=navGrid();bindNav();}
+  const b=$('#b-next');if(b)b.textContent=nextLabel();
+  const done=answeredCount(),pb=$('#pbar');if(pb){pb.style.width=(done/S.order.length*100)+'%';pb.parentNode.setAttribute('aria-valuenow',done);}
+}
+function toggleFlag(){const r=S.rec[curQ().id];r.flagged=!r.flagged;const b=$('#b-flag');if(b){b.textContent=r.flagged?'★ Flagged':'☆ Flag';b.setAttribute('aria-pressed',r.flagged);}announce(r.flagged?'Flagged':'Flag removed');updateChrome();saveProgress();}
+function onSkip(){const q=curQ(),r=S.rec[q.id];if(!isAnswered(q,r.answer))r.skipped=true;advance();}
+function advance(){if(S.cur<S.order.length-1)goTo(S.cur+1);else showReview();}
+function onNext(){
+  const q=curQ(),r=S.rec[q.id],ans=isAnswered(q,r.answer);
+  const ti=$('#ans-text');if(ti)logChange(r.answer);
+  if(ans&&!r.confidence&&!isLocked(r)){$('#msg').textContent='Choose how sure you are before moving on.';const c=$('input[name=conf]');if(c)c.focus();return;}
+  if(S.mode==='practice'&&ans&&!r.checked&&!r.timedOut){r.checked=true;saveProgress();renderQuestion();const b=$('#b-next');if(b)b.focus();announce(grade(q,r.answer).correct?'Correct':'Not quite. See the explanation.');return;}
+  if(!ans)r.skipped=true;
+  advance();
+}
+document.addEventListener('keydown',e=>{
+  if(dlgOpen||screen!=='question'||!S||S.phase!=='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target,tag=t.tagName,typing=(tag==='INPUT'&&!['radio','checkbox'].includes(t.type))||tag==='TEXTAREA'||tag==='SELECT';
+  if(typing){if(e.key==='Enter'&&tag==='INPUT'){e.preventDefault();onNext();}return;}
+  const k=e.key.toLowerCase();
+  if(k==='enter'){if(tag==='BUTTON'||tag==='A'||tag==='SUMMARY')return;e.preventDefault();onNext();return;}
+  if(k==='f'){e.preventDefault();toggleFlag();return;}
+  if(k==='s'){e.preventDefault();onSkip();return;}
+  if(k==='h'){const b=$('#b-hint');if(b&&!b.disabled){e.preventDefault();b.click();}return;}
+  let idx=-1;if(/^[1-9]$/.test(k))idx=+k-1;else if(/^[a-i]$/.test(k))idx=k.charCodeAt(0)-97;
+  if(idx>=0){const ins=$$('input[name=ans]');if(ins[idx]&&!ins[idx].disabled){e.preventDefault();ins[idx].click();ins[idx].focus();}}
+});
+
+/* ---------- review + submit ---------- */
+function showReview(){
+  flushClock();screen='review';qStart=document.hidden?null:Date.now();ensureTick();
+  const rows=S.order.map((id,i)=>({i,q:BANK[id],r:S.rec[id]}));
+  const una=rows.filter(x=>!isAnswered(x.q,x.r.answer)),flg=rows.filter(x=>x.r.flagged),nc=rows.filter(x=>isAnswered(x.q,x.r.answer)&&!x.r.confidence&&!x.r.timedOut);
+  const list=(t,a)=>a.length?`<h3>${t} (${a.length})</h3><ul class="plain">${a.map(x=>`<li><button data-goto="${x.i}">${x.i+1}. ${esc(trunc(x.q.prompt,70))}</button></li>`).join('')}</ul>`:'';
+  app.innerHTML=header()+`<section class="card"><h2 id="rv" tabindex="-1">Review before submitting</h2>
+   <p>${answeredCount()} of ${S.order.length} answered.</p>
+   ${list('Unanswered',una)}${list('Flagged',flg)}${list('Answered without a confidence rating',nc)}
+   ${!una.length&&!flg.length&&!nc.length?'<p>Everything is answered.</p>':''}
+   <h3>All questions</h3><div class="navgrid">${navGrid()}</div>
+   <div class="btns"><button id="b-back">← Back to questions</button><button class="primary end" id="b-submit">Submit</button></div></section>`;
+  bindNav();
+  $('#b-back').onclick=()=>goTo(S.cur);
+  $('#b-submit').onclick=async()=>{
+    const v=await openDialog('Submit your answers?',`<p>${una.length} unanswered, ${flg.length} flagged. You can't change answers after submitting.</p>`,[{label:'Keep working',value:''},{label:'Submit',value:'y',primary:true}]);
+    if(v==='y')submit(false);
+  };
+  $('#rv').focus();tick();
+}
+function submit(auto){
+  if(!S||S.phase!=='quiz')return;
+  if(dlgOpen)closeDialog(null);
+  flushClock();qStart=null;S.endedAt=Date.now();S.autoSubmitted=!!auto;S.phase='reasons';
+  S.grades={};S.order.forEach(id=>S.grades[id]=grade(BANK[id],S.rec[id].answer));
+  saveProgress();
+  if(S.order.some(id=>!S.grades[id].correct))showReasons();else finish();
+}
+const REASONS=["Didn't know",'Careless','Misread','Ran out of time','Changed my answer'];
+function showReasons(){
+  screen='reasons';
+  const wrong=S.order.map((id,i)=>({i,q:BANK[id],r:S.rec[id],g:S.grades[id]})).filter(x=>!x.g.correct);
+  app.innerHTML=`<h1>${esc(QUIZ.settings.subject)}</h1>
+  <section class="card"><h2 id="rs" tabindex="-1">Why did you miss these?</h2>
+  ${S.autoSubmitted?'<p class="warn">Time ran out, so the quiz was submitted automatically.</p>':''}
+  <p>Optional. Your own reason sits next to the automatic diagnosis and makes the fix list sharper.</p>
+  ${wrong.map(x=>`<fieldset><legend>${x.i+1}. ${esc(trunc(x.q.prompt,110))}</legend>
+    <p class="muted">Your answer: ${esc(fmtAnswer(x.q,x.r.answer))}<br>Correct: ${esc(fmtCorrect(x.q))}</p>
+    ${REASONS.map(rs=>`<label><input type="radio" name="why-${esc(x.q.id)}" value="${esc(rs)}" ${x.r.selfReason===rs?'checked':''}> ${esc(rs)}</label>`).join('')}</fieldset>`).join('')}
+  <div class="btns"><button id="b-skipr">Skip this step</button><button class="primary end" id="b-rep">Show my report</button></div></section>`;
+  $$('input[type=radio]').forEach(el=>el.onchange=()=>{const id=el.name.slice(4);if(S.rec[id])S.rec[id].selfReason=el.value;saveProgress();});
+  $('#b-rep').onclick=finish;$('#b-skipr').onclick=finish;$('#rs').focus();
+}
+function finish(){S.phase='report';store.del(key('progress'));renderReport();}
+
+/* ---------- analysis ---------- */
+function group(rows,fn,sortFn){
+  const m={};rows.forEach(x=>{const k=fn(x);const g=m[k]||(m[k]={label:k,n:0,correct:0,earned:0,possible:0,wrong:0,ids:[],sort:sortFn?sortFn(x):k});
+    g.n++;g.correct+=x.g.correct?1:0;g.wrong+=x.g.correct?0:1;g.earned+=x.earned;g.possible+=x.q.points;g.ids.push(x);});
+  return Object.values(m).map(g=>Object.assign(g,{pct:ratio(g.earned,g.possible)})).sort((a,b)=>a.sort<b.sort?-1:a.sort>b.sort?1:0);
+}
+function countBy(rows,fn){
+  const m={};rows.forEach(x=>{const k=fn(x);if(!k)return;const g=m[k]||(m[k]={key:k,n:0,rows:[],lost:0});g.n++;g.rows.push(x);g.lost+=x.lost;});
+  return Object.values(m).sort((a,b)=>b.n-a.n||b.lost-a.lost);
+}
+const qLabel=x=>'#'+(x.pos+1);
+function analyze(){
+  const rows=S.order.map((id,pos)=>{const q=BANK[id],r=S.rec[id],g=S.grades[id];const time=r.timeMs/1000;const rt=ratio(time,q.expectedSeconds);
+    const speed=rt==null?'normal':rt<0.7?'fast':rt>1.5?'slow':'normal';
+    return {id,pos,q,r,g,time,ratio:rt,speed,answered:isAnswered(q,r.answer),earned:q.points*g.frac,lost:q.points*(1-g.frac)};});
+  const possible=sum(rows,x=>x.q.points),earned=sum(rows,x=>x.earned),p=ratio(earned,possible);
+  const band=p==null?'–':p>=.9?'A':p>=.8?'B':p>=.7?'C':p>=.6?'D':'F';
+  const bd={
+    Topic:group(rows,x=>x.q.topic),
+    Subtopic:group(rows,x=>x.q.subtopic===x.q.topic?x.q.topic:x.q.topic+' › '+x.q.subtopic),
+    Skill:group(rows,x=>x.q.skill),Type:group(rows,x=>x.q.type),
+    Difficulty:group(rows,x=>DIFF[x.q.difficulty],x=>x.q.difficulty)};
+  const wrong=rows.filter(x=>!x.g.correct);
+  // time
+  const QUAD={'fast-right':'Mastered (fast and right)','normal-right':'Solid (normal pace, right)','slow-right':'Needs fluency (slow but right)',
+    'fast-wrong':'Careless or overconfident (fast and wrong)','normal-wrong':'Shaky (normal pace, wrong)','slow-wrong':"Doesn't understand yet (slow and wrong)"};
+  const quads=Object.keys(QUAD).map(k=>({key:k,label:QUAD[k],rows:rows.filter(x=>x.answered&&(x.speed+'-'+(x.g.correct?'right':'wrong'))===k)}));
+  const wasted=sum(wrong,x=>x.time);
+  const n=rows.length,quarters=[0,1,2,3].map(k=>{const rs=rows.filter(x=>Math.floor(x.pos*4/n)===k);
+    return {label:rs.length?`${rs[0].pos+1}–${rs[rs.length-1].pos+1}`:'–',n:rs.length,acc:ratio(rs.filter(x=>x.g.correct).length,rs.length),
+      pace:ratio(sum(rs,x=>x.time),sum(rs,x=>x.q.expectedSeconds))};}).filter(qq=>qq.n);
+  // errors
+  const tags=countBy(wrong,x=>x.g.errorTag||'unclassified');
+  const whys=countBy(wrong.filter(x=>x.g.why),x=>x.g.why).slice(0,8);
+  const conf=countBy(wrong.filter(x=>(x.g.errorTag||'').startsWith('confusion:')),x=>x.q.subtopic+' ↔ '+x.g.errorTag.slice(10));
+  const diag=countBy(wrong.filter(x=>x.g.diagnosis&&QUIZ.diagnoses[x.g.diagnosis]),x=>x.g.diagnosis);
+  // calibration
+  const cal=['Sure','Unsure','Guessing','No rating'].map(c=>{const rs=rows.filter(x=>x.answered&&(x.r.confidence||'No rating')===c);
+    return {label:c,n:rs.length,correct:rs.filter(x=>x.g.correct).length,acc:ratio(rs.filter(x=>x.g.correct).length,rs.length)};}).filter(c=>c.n||c.label!=='No rating');
+  const sureWrong=rows.filter(x=>x.r.confidence==='Sure'&&!x.g.correct),guessRight=rows.filter(x=>x.r.confidence==='Guessing'&&x.g.correct);
+  // behaviour
+  const changed=rows.filter(x=>x.r.changes.length>1).map(x=>{const fc=grade(x.q,x.r.changes[0].value).correct;return {x,from:fc,to:x.g.correct};});
+  const beh={changed:changed.length,rw:changed.filter(c=>c.from&&!c.to),wr:changed.filter(c=>!c.from&&c.to),ww:changed.filter(c=>!c.from&&!c.to),rr:changed.filter(c=>c.from&&c.to),
+    skipped:rows.filter(x=>x.r.skipped),hint:rows.filter(x=>x.r.hintUsed),noHint:rows.filter(x=>!x.r.hintUsed),
+    revisits:rows.filter(x=>x.r.visits>1),timedOut:rows.filter(x=>x.r.timedOut),flagged:rows.filter(x=>x.r.flagged)};
+  beh.skippedBack=beh.skipped.filter(x=>x.answered);beh.skippedRight=beh.skipped.filter(x=>x.g.correct);
+  // fix list
+  const G={};
+  wrong.forEach(x=>{const d=x.g.diagnosis&&QUIZ.diagnoses[x.g.diagnosis];const tag=x.g.errorTag||'unclassified';
+    const k=d?'D:'+d.code:'S:'+x.q.subtopic+'|'+tag;const g=G[k]||(G[k]={d,tag:d?d.type:tag,subtopic:x.q.subtopic,rows:[],lost:0});g.rows.push(x);g.lost+=x.lost;});
+  const fixes=Object.values(G).map(g=>{
+    let ease=tagInfo(g.tag).ease;const rs=g.rows.map(x=>x.r.selfReason).filter(Boolean);
+    if(rs.length&&rs.every(r=>r==='Careless'||r==='Misread'))ease=3;else if(rs.length&&rs.every(r=>r==='Ran out of time'))ease=Math.max(ease,2);
+    const sure=g.rows.some(x=>x.r.confidence==='Sure');const ids=g.rows.map(qLabel).join(', ');
+    const whyTop=countBy(g.rows.filter(x=>x.g.why),x=>x.g.why)[0];
+    const ti=tagInfo(g.tag);
+    return {score:g.lost*ease*(sure?1.5:1),lost:g.lost,ease,sure,rows:g.rows,
+      title:g.d?g.d.name:`${g.subtopic}: ${ti.label.toLowerCase()} errors`,
+      what:`Lost ${fmtPts(g.lost)} point(s) on ${ids}${sure?', including answers you were sure of':''}.`,
+      why:whyTop?whyTop.key:ti.desc,
+      rule:(g.d&&g.d.fix)||g.rows.map(x=>x.q.keyRule).find(Boolean)||ti.rule,
+      action:actionFor(g.tag,g.subtopic,ids,g.rows)};
+  }).sort((a,b)=>b.score-a.score).slice(0,5);
+  // study plan
+  const plan=bd.Subtopic.filter(s=>s.possible-s.earned>0).sort((a,b)=>(b.possible-b.earned)-(a.possible-a.earned)).slice(0,6)
+    .map(s=>({label:s.label,pct:s.pct,count:Math.max(3,Math.min(10,s.wrong*3)),first:s.pct<0.6}));
+  const ans=rows.filter(x=>x.answered&&x.ratio!=null);const pace=ratio(sum(ans,x=>x.time),sum(ans,x=>x.q.expectedSeconds));
+  const fastWrong=quads.find(qq=>qq.key==='fast-wrong').rows.length;
+  let timeTip;
+  if(S.autoSubmitted)timeTip='Time ran out before you finished. Practise timed sets, and move on from any question after about 1.5× its expected time: flag it and come back.';
+  else if(pace!=null&&pace>1.3)timeTip=`You took about ${pace.toFixed(1)}× the expected time. Practise short timed sets of 5 questions to build speed on topics you already get right.`;
+  else if(fastWrong>=2)timeTip=`${fastWrong} questions were answered fast and wrong. Slow down on those: reread the question and check before moving on.`;
+  else timeTip='Your pacing was fine. Use spare time to recheck flagged and "Unsure" answers.';
+  // verdict
+  const tp=bd.Topic.filter(t=>t.possible>0);const best=tp.slice().sort((a,b)=>b.pct-a.pct)[0],worst=tp.slice().sort((a,b)=>a.pct-b.pct)[0];
+  let verdict=`You scored ${fmtPts(earned)} of ${fmtPts(possible)} points (${pctStr(p)}, grade ${band}).`;
+  if(tp.length>1&&best!==worst)verdict+=` Strongest topic: ${best.label} (${pctStr(best.pct)}); weakest: ${worst.label} (${pctStr(worst.pct)}).`;
+  verdict+=fixes[0]?` Fix first: ${fixes[0].title}.`:' No mistakes to fix. Move on to harder material.';
+  if(sureWrong.length)verdict+=` ${sureWrong.length} answer${sureWrong.length>1?'s':''} you were sure of ${sureWrong.length>1?'were':'was'} wrong; these hidden misconceptions matter most.`;
+  return {rows,possible,earned,p,band,bd,wrong,quads,wasted,quarters,tags,whys,conf,diag,cal,sureWrong,guessRight,beh,fixes,plan,pace,timeTip,verdict,
+    timeUsed:S.activeMs/1000,correctN:rows.filter(x=>x.g.correct).length};
+}
+function actionFor(tag,sub,ids,rows){
+  if(tag&&tag.startsWith('confusion:'))return `Make a two-column table: ${sub} vs ${tag.slice(10)}. Write 3 differences and one example of each, then redo ${ids}.`;
+  switch(tag){
+    case 'conceptual':return `Re-learn the idea behind ${sub} from your notes, explain it out loud in 3 sentences, then redo ${ids} without looking.`;
+    case 'procedural':return `Write the steps for ${sub} as a checklist and solve 3 new problems by following it exactly.`;
+    case 'arithmetic':return `Redo ${ids} slowly, checking each line. Estimate the answer before you calculate.`;
+    case 'misread':return `Redo ${ids}. Before answering, underline what the question actually asks.`;
+    case 'partial':return `Redo ${ids}, judging every option or item on its own before deciding.`;
+    case 'unanswered':return `Practise ${sub} under time: aim for about ${Math.round(sum(rows,x=>x.q.expectedSeconds)/rows.length)}s per question.`;
+    default:return `Compare your answer with the explanation for ${ids} and write down the exact step where you went off.`;
+  }
+}
+
+/* ---------- charts ---------- */
+function barChart(items,title){
+  if(!items.length)return '';
+  const rh=28,w=440,lw=140,bw=w-lw-48,h=items.length*rh+6;
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">`;
+  items.forEach((it,i)=>{const y=i*rh+3,v=it.value==null||isNaN(it.value)?0:Math.max(0,Math.min(1,it.value));
+    const cls=it.value==null?'track':it.value<0.6?'bad':it.value<0.8?'mid':'good';
+    s+=`<text x="${lw-8}" y="${y+15}" text-anchor="end">${esc(trunc(it.label,19))}</text><rect class="track" x="${lw}" y="${y+2}" width="${bw}" height="16" rx="3"/>
+     <rect class="${cls}" x="${lw}" y="${y+2}" width="${(bw*v).toFixed(1)}" height="16" rx="3"/><text x="${lw+bw+6}" y="${y+15}">${pctStr(it.value)}</text>`;});
+  return s+'</svg>';
+}
+function timeChart(rows){
+  if(!rows.length)return '';
+  const rh=26,w=440,lw=34,bw=w-lw-90,h=rows.length*rh+24;const max=Math.max(1,...rows.map(x=>Math.max(x.time,x.q.expectedSeconds)));
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Time spent versus expected time per question">`;
+  rows.forEach((x,i)=>{const y=i*rh+2;const a=bw*x.time/max,e=bw*x.q.expectedSeconds/max;
+    s+=`<text x="${lw-8}" y="${y+15}" text-anchor="end">${qLabel(x)}</text><rect class="exp" x="${lw}" y="${y+2}" width="${e.toFixed(1)}" height="7" rx="2"/>
+    <rect class="${x.g.correct?'good':x.g.frac>0?'mid':'bad'}" x="${lw}" y="${y+10}" width="${Math.max(1,a).toFixed(1)}" height="9" rx="2"/>
+    <text x="${lw+Math.max(a,e)+6}" y="${y+17}">${Math.round(x.time)}s / ${x.q.expectedSeconds}s</text>`;});
+  s+=`<text x="0" y="${h-4}">Grey = expected · colour = yours (green right, red wrong)</text>`;
+  return s+'</svg>';
+}
+function spark(vals){
+  const w=160,h=34,pad=4,n=vals.length;if(n<2)return '';
+  const pts=vals.map((v,i)=>[pad+(w-2*pad)*i/(n-1),h-pad-(h-2*pad)*(v==null?0:v)]);
+  return `<svg class="chart" style="width:160px;display:inline-block;margin:0" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trend: ${vals.map(pctStr).join(', ')}"><polyline class="line" points="${pts.map(p=>p.map(c=>c.toFixed(1)).join(',')).join(' ')}"/>${pts.map(p=>`<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.5"/>`).join('')}</svg>`;
+}
+
+/* ---------- history ---------- */
+function saveHistory(A){
+  if(S.historySaved)return;
+  const h=store.get(key('history'))||[];
+  h.push({date:new Date(S.endedAt).toISOString(),label:S.label,pct:A.p,earned:A.earned,possible:A.possible,timeS:Math.round(A.timeUsed),
+    byTopic:Object.fromEntries(A.bd.Topic.map(t=>[t.label,t.pct])),wrongIds:A.wrong.map(x=>x.id),
+    tags:Object.fromEntries(A.tags.map(t=>[t.key,t.n]))});
+  while(h.length>50)h.shift();
+  store.set(key('history'),h);S.historySaved=true;store.set(key('last'),S);
+}
+function historyData(A){
+  const h=store.get(key('history'))||[];if(h.length<2)return null;
+  const prev=h.slice(0,-1),topics={};h.forEach(a=>Object.keys(a.byTopic||{}).forEach(t=>topics[t]=1));
+  const trends=Object.keys(topics).map(t=>{const vals=h.map(a=>a.byTopic&&t in a.byTopic?a.byTopic[t]:null).filter(v=>v!=null);
+    const d=vals.length>=2?vals[vals.length-1]-vals[vals.length-2]:null;return {topic:t,vals,delta:d};});
+  const prevWrong={};prev.forEach(a=>(a.wrongIds||[]).forEach(id=>prevWrong[id]=(prevWrong[id]||0)+1));
+  const repeated=A.wrong.filter(x=>prevWrong[x.id]).map(x=>({x,times:prevWrong[x.id]+1}));
+  return {h,trends,repeated,improved:trends.filter(t=>t.delta!=null&&t.delta>=0.1),worse:trends.filter(t=>t.delta!=null&&t.delta<=-0.1)};
+}
+
+/* ---------- report ---------- */
+function tableHtml(head,rows,badFn){
+  return `<div class="tablewrap"><table><thead><tr>${head.map((h,i)=>`<th class="${i?'n':''}" scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr class="${badFn&&badFn(r)?'bad':''}">${r.cells.map((c,i)=>`<td class="${i?'n':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const bdRows=g=>g.map(x=>({cells:[x.label,x.n,x.correct,fmtPts(x.earned)+'/'+fmtPts(x.possible),pctStr(x.pct)+(x.pct!=null&&x.pct<0.6?' ⚠':'')],pct:x.pct}));
+const ids=rs=>rs.length?rs.map(qLabel).join(', '):'none';
+function renderReport(){
+  screen='report';
+  const A=analyze();saveHistory(A);LAST=A;
+  const H=historyData(A);const b=A.beh;
+  const sec=(n,t,body)=>`<section class="card" aria-labelledby="s${n}"><h2 id="s${n}" ${n===1?'tabindex="-1"':''}>${n}. ${t}</h2>${body}</section>`;
+  let html=`<header class="top"><div><b>${esc(QUIZ.settings.subject)}</b> <span class="chip">Report</span>${S.label!=='Full quiz'?`<span class="chip">${esc(S.label)}</span>`:''}</div></header>`;
+  html+=sec(1,'Summary',`<div class="stats"><div><div class="big">${pctStr(A.p)}</div>Grade ${A.band}</div><div><div class="big">${fmtPts(A.earned)}/${fmtPts(A.possible)}</div>points · ${A.correctN}/${A.rows.length} fully right</div>
+    <div><div class="big">${fmtTime(A.timeUsed)}</div>time used${S.limit.kind==='total'?` of ${fmtTime(S.limit.seconds)}${S.autoSubmitted?' (ran out)':''}`:''}</div></div><p>${esc(A.verdict)}</p>`);
+  html+=sec(2,'Breakdowns',Object.keys(A.bd).map(k=>`<h3>By ${k.toLowerCase()}</h3>${barChart(A.bd[k].map(x=>({label:x.label,value:x.pct})),'Accuracy by '+k)}${tableHtml([k,'Qs','Correct','Points','Accuracy'],bdRows(A.bd[k]),r=>r.pct!=null&&r.pct<0.6)}`).join('')+'<p class="muted">⚠ = under 60%.</p>');
+  html+=sec(3,'Time',`<h3>Time per question</h3>${timeChart(A.rows)}
+    <h3>Speed and accuracy</h3><p class="muted">Fast = under 0.7× expected time, slow = over 1.5×. Unanswered questions are left out.</p>
+    ${tableHtml(['Group','Count','Questions'],A.quads.map(qq=>({cells:[qq.label,qq.rows.length,ids(qq.rows)]})))}
+    <p>Time spent on questions you got wrong: <b>${fmtTime(A.wasted)}</b> (${pctStr(ratio(A.wasted,A.timeUsed))} of your time).</p>
+    <h3>Fatigue check</h3>${tableHtml(['Questions','Accuracy','Pace (× expected)'],A.quarters.map(qq=>({cells:[qq.label,pctStr(qq.acc),qq.pace==null?'–':qq.pace.toFixed(2)+'×']})))}
+    ${fatigueNote(A.quarters)}`);
+  html+=sec(4,'Errors',`${A.tags.length?tableHtml(['Error type','Count','Points lost','Questions'],A.tags.map(t=>({cells:[tagInfo(t.key).label,t.n,fmtPts(t.lost),ids(t.rows)]}))):'<p>No errors.</p>'}
+    ${Object.keys(QUIZ.diagnoses).length?`<h3>Diagnoses</h3>${tableHtml(['Diagnosis','Hits','Points lost','Questions'],Object.values(QUIZ.diagnoses).map(d=>{const f=A.diag.find(x=>x.key===d.code);return {cells:[d.code+' · '+d.name,f?f.n:0,f?fmtPts(f.lost):'0',f?ids(f.rows):'none'],hit:!!f};}),r=>r.hit)}`:''}
+    ${A.whys.length?`<h3>Most common misconceptions</h3><ol>${A.whys.map(w=>`<li>${esc(w.key)} <span class="muted">(${ids(w.rows)})</span></li>`).join('')}</ol>`:''}
+    ${A.conf.length?`<h3>Concepts you confuse</h3><ul class="plain">${A.conf.map(c=>`<li>${esc(c.key)} <span class="muted">(${ids(c.rows)})</span></li>`).join('')}</ul>`:''}`);
+  html+=sec(5,'Confidence',`${tableHtml(['Confidence','Answered','Right','Accuracy'],A.cal.map(c=>({cells:[c.label,c.n,c.correct,pctStr(c.acc)]})))}
+    <h3>Sure but wrong (${A.sureWrong.length}): fix these first</h3>${A.sureWrong.length?`<ul class="plain">${A.sureWrong.map(x=>`<li>${qLabel(x)} ${esc(trunc(x.q.prompt,90))}</li>`).join('')}</ul>`:'<p>None. Your confidence is well calibrated where it matters.</p>'}
+    <h3>Guessing but right (${A.guessRight.length}): unstable knowledge</h3>${A.guessRight.length?`<ul class="plain">${A.guessRight.map(x=>`<li>${qLabel(x)} ${esc(trunc(x.q.prompt,90))}</li>`).join('')}</ul>`:'<p>None.</p>'}`);
+  html+=sec(6,'Behaviour',`<ul class="plain">
+    <li>Answer changes on ${b.changed} question(s): right→wrong ${b.rw.length} (${ids(b.rw.map(c=>c.x))}), wrong→right ${b.wr.length} (${ids(b.wr.map(c=>c.x))}), wrong→wrong ${b.ww.length}.</li>
+    <li>Skipped ${b.skipped.length}: came back and answered ${b.skippedBack.length}, got right ${b.skippedRight.length}.</li>
+    <li>Hints used on ${b.hint.length}: accuracy with hint ${pctStr(ratio(b.hint.filter(x=>x.g.correct).length,b.hint.length))}, without ${pctStr(ratio(b.noHint.filter(x=>x.g.correct).length,b.noHint.length))}.</li>
+    <li>Flagged ${b.flagged.length} · visited more than once ${b.revisits.length}${b.timedOut.length?` · timed out ${b.timedOut.length}`:''}.</li></ul>
+    ${b.rw.length>b.wr.length?'<p>You changed more answers from right to wrong than the other way. Trust your first answer unless you find a clear mistake.</p>':''}`);
+  html+=sec(7,'What to fix first',A.fixes.length?A.fixes.map((f,i)=>`<div class="fix"><h3>${i+1}. ${esc(f.title)}</h3><p>${esc(f.what)}</p><p><b>Why:</b> ${esc(f.why)}</p><p><b>Rule:</b> ${esc(f.rule)}</p><p><b>Do next:</b> ${esc(f.action)}</p></div>`).join(''):'<p>Nothing to fix.</p>');
+  html+=sec(8,'Question by question',`<div class="filters btns" role="group" aria-label="Filter questions">${[['all','All'],['wrong','Wrong'],['flagged','Flagged'],['surewrong','Sure but wrong']].map((f,i)=>`<button data-f="${f[0]}" aria-pressed="${i===0}">${f[1]}</button>`).join('')}</div>
+    <div id="qlist">${A.rows.map(x=>{const st=x.g.correct?'<span class="ok-t">Right</span>':x.g.frac>0?'<span class="part-t">Partly right</span>':x.answered?'<span class="no-t">Wrong</span>':'<span class="no-t">Unanswered</span>';
+     const d=x.g.diagnosis&&QUIZ.diagnoses[x.g.diagnosis];
+     return `<details class="q-item" data-wrong="${!x.g.correct}" data-flagged="${x.r.flagged}" data-surewrong="${x.r.confidence==='Sure'&&!x.g.correct}"><summary>${qLabel(x)} ${st} · ${esc(trunc(x.q.prompt,80))}</summary>
+      <p>${fmtText(x.q.prompt)}</p><p><b>Your answer:</b> ${esc(fmtAnswer(x.q,x.r.answer))}<br><b>Correct:</b> ${esc(fmtCorrect(x.q))}</p>
+      <p class="muted">${fmtPts(x.earned)}/${fmtPts(x.q.points)} pt · ${Math.round(x.time)}s of ${x.q.expectedSeconds}s expected · confidence: ${esc(x.r.confidence||'none')} · changes: ${Math.max(0,x.r.changes.length-1)}${x.r.hintUsed?' · hint used':''}${x.r.flagged?' · flagged':''}</p>
+      ${x.g.correct?'':`<p><b>Error:</b> ${esc(tagInfo(x.g.errorTag).label)}${d?' · '+esc(d.code+' '+d.name):''}${x.g.why?' · '+esc(x.g.why):''}${x.r.selfReason?' · you said: '+esc(x.r.selfReason):''}</p>`}
+      ${x.q.explanation?`<p>${fmtText(x.q.explanation)}</p>`:''}${x.q.keyRule?`<p><b>Rule:</b> ${esc(x.q.keyRule)}</p>`:''}</details>`;}).join('')}</div>`);
+  html+=sec(9,'Study plan',`${A.plan.length?`<ol>${A.plan.map(s=>`<li><b>${esc(s.label)}</b> (${pctStr(s.pct)}): ${s.first?'re-learn the basics, then':'review your mistakes, then'} do ${s.count} practice questions.</li>`).join('')}</ol>`:'<p>No weak areas. Try harder questions or a new topic.</p>'}<p><b>Timing:</b> ${esc(A.timeTip)}</p>`);
+  const weak=weakTopicIds(A);
+  html+=sec(10,'Next steps',`<div class="btns">
+    <button id="a-wrong" ${A.wrong.length?'':'disabled'}>Retry wrong questions (${A.wrong.length})</button>
+    <button id="a-weak" ${weak.length?'':'disabled'}>Retry weak topics (${weak.length})</button>
+    <button id="a-again">Take the whole quiz again</button>
+    <button id="a-txt" class="primary">Download full report (.txt)</button>
+    <button id="a-copy">Copy full report</button>
+    <button id="a-json">Export results (JSON)</button>
+    <button id="a-print">Print / save as PDF</button>
+    <button id="a-load">Load a different quiz</button></div>
+    <p id="toast" class="muted" role="status"></p>
+    <p class="muted">Tip: paste the full report into an AI chat for a deeper explanation of your mistakes.</p>`);
+  if(H)html+=sec(11,'Progress across attempts',`${tableHtml(['Date','Attempt','Score','Time'],H.h.map(a=>({cells:[new Date(a.date).toLocaleString(),a.label,pctStr(a.pct),fmtTime(a.timeS)]})))}
+    <h3>Topic trends</h3><ul class="plain">${H.trends.map(t=>`<li>${spark(t.vals)} ${esc(t.topic)}: ${t.vals.map(pctStr).join(' → ')}</li>`).join('')}</ul>
+    ${H.improved.length?`<p><b>Improved:</b> ${H.improved.map(t=>esc(t.topic)).join(', ')}</p>`:''}${H.worse.length?`<p><b>Got worse:</b> ${H.worse.map(t=>esc(t.topic)).join(', ')}</p>`:''}
+    <h3>Repeated mistakes</h3>${H.repeated.length?`<ul class="plain">${H.repeated.map(r=>`<li>${qLabel(r.x)} ${esc(trunc(r.x.q.prompt,80))} (wrong ${r.times} times)</li>`).join('')}</ul>`:'<p>None this time.</p>'}`);
+  app.innerHTML=html;
+  $$('[data-f]').forEach(btn=>btn.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===btn));const f=btn.dataset.f;
+    $$('.q-item').forEach(d=>d.hidden=f==='all'?false:d.dataset[f]!=='true');});
+  $('#a-wrong').onclick=()=>startAttempt(A.wrong.map(x=>x.id),'Retry: wrong questions',S.mode);
+  $('#a-weak').onclick=()=>startAttempt(weak,'Retry: weak topics',S.mode);
+  $('#a-again').onclick=()=>startAttempt(null,'Full quiz',S.mode);
+  $('#a-txt').onclick=()=>download(`quiz-report-${today()}.txt`,'﻿'+buildTxt(A,H),'text/plain;charset=utf-8');
+  $('#a-copy').onclick=()=>copyText(buildTxt(A,H),'Full report copied.');
+  $('#a-json').onclick=()=>download(`quiz-results-${today()}.json`,JSON.stringify(buildJson(A),null,2),'application/json');
+  $('#a-print').onclick=()=>window.print();
+  $('#a-load').onclick=()=>showLoad({text:''});
+  window.scrollTo(0,0);const s1=$('#s1');if(s1)s1.focus({preventScroll:true});
+}
+function weakTopicIds(A){
+  let t=A.bd.Topic.filter(x=>x.pct!=null&&x.pct<0.6).map(x=>x.label);
+  if(!t.length)t=A.bd.Topic.filter(x=>x.wrong>0).map(x=>x.label);
+  return QUIZ.questions.filter(q=>t.includes(q.topic)).map(q=>q.id);
+}
+function fatigueNote(qs){
+  if(qs.length<2)return '';const a=qs[0],z=qs[qs.length-1];
+  if(a.acc!=null&&z.acc!=null&&a.acc-z.acc>=0.25)return '<p>Accuracy dropped towards the end. Practise longer sets, or take a short pause halfway.</p>';
+  if(a.pace!=null&&z.pace!=null&&z.pace<a.pace*0.6&&z.acc<a.acc)return '<p>You sped up and got less accurate near the end, which looks like rushing.</p>';
+  return '<p class="muted">No clear sign of fatigue.</p>';
+}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>{d.dataset.wasOpen=d.open;d.open=true;});});
+window.addEventListener('afterprint',()=>{$$('details').forEach(d=>{d.open=d.dataset.wasOpen==='true';});});
+
+/* ---------- exports ---------- */
+function txtTable(head,rows){
+  const all=[head].concat(rows).map(r=>r.map(c=>String(c==null?'':c)));
+  const w=head.map((_,i)=>Math.min(48,Math.max(...all.map(r=>(r[i]||'').length))));
+  const line=r=>r.map((c,i)=>{c=c.length>w[i]?c.slice(0,w[i]-1)+'…':c;return i?c.padStart(w[i]):c.padEnd(w[i]);}).join('  ');
+  return [line(all[0]),w.map(x=>'-'.repeat(x)).join('  ')].concat(all.slice(1).map(line)).join('\n');
+}
+function optList(q){
+  if(['single','multi','truefalse'].includes(q.type))return q.options.map((o,i)=>`  ${LETTERS[i]}) ${o.text}  [${o.correct?'CORRECT':'wrong; errorTag: '+o.errorTag+(o.diagnosis?'; diagnosis: '+o.diagnosis:'')+(o.why?'; why: '+o.why:'')}]`).join('\n');
+  if(q.type==='order')return q.items.map((t,i)=>`  ${i+1}. ${t}`).join('\n')+'\n  (listed in the correct order)';
+  if(q.type==='match')return q.pairs.map(p=>`  ${p.left} = ${p.right}`).join('\n');
+  const c=q.commonWrongAnswers.map(c=>`  anticipated wrong: ${c.value} [${c.errorTag}${c.diagnosis?'; '+c.diagnosis:''}${c.why?'; '+c.why:''}]`).join('\n');
+  return c||'  (free answer)';
+}
+function buildTxt(A,H){
+  const L=[],P=s=>L.push(s),hd=t=>{P('');P('=== '+t+' ===');};
+  P('This is a diagnostic quiz report. Analyze my weaknesses, explain my misconceptions and give me targeted practice.');
+  hd('METADATA');
+  P('Subject: '+QUIZ.settings.subject);P('Date: '+new Date(S.endedAt||Date.now()).toLocaleString());P('Attempt: '+S.label);
+  P('Mode: '+S.mode);P('Time limit: '+limitText(S.limit));
+  P('Total active time: '+fmtTime(A.timeUsed)+(S.limit.kind==='total'?` (${S.autoSubmitted?'ran out, auto-submitted':'time left '+fmtTime(S.limit.seconds-A.timeUsed)})`:''));
+  P(`Score: ${fmtPts(A.earned)} / ${fmtPts(A.possible)} points (${pctStr(A.p)}), grade ${A.band}`);P(`Fully correct: ${A.correctN} of ${A.rows.length} questions`);
+  P('Verdict: '+A.verdict);
+  const dk=Object.values(QUIZ.diagnoses);
+  if(dk.length){hd('DIAGNOSES TRACKED');dk.forEach(d=>P(`${d.code} | ${d.type} | ${d.name}${d.fix?' | fix: '+d.fix:''}`));}
+  hd('QUESTIONS (in the order shown)');
+  A.rows.forEach(x=>{const q=x.q,r=x.r,g=x.g,d=g.diagnosis&&QUIZ.diagnoses[g.diagnosis];
+    P('');P(`--- ${qLabel(x)}  id ${q.id} ---`);
+    P(`Topic: ${q.topic} | Subtopic: ${q.subtopic} | Skill: ${q.skill} | Type: ${q.type} | Difficulty: ${q.difficulty} (${DIFF[q.difficulty]}) | Points: ${fmtPts(q.points)}`);
+    P('Prompt: '+q.prompt);P('Options:');P(optList(q));
+    P("User's answer: "+fmtAnswer(q,r.answer));P('Correct answer: '+fmtCorrect(q));
+    P(`Result: ${g.correct?'CORRECT':g.frac>0?'PARTLY CORRECT':isAnswered(q,r.answer)?'WRONG':'UNANSWERED'} | Points earned: ${fmtPts(x.earned)} / ${fmtPts(q.points)}`);
+    P(`Time spent: ${Math.round(x.time)}s (expected ${q.expectedSeconds}s, ratio ${x.ratio==null?'–':x.ratio.toFixed(2)}, pace ${x.speed}) | Time to first answer: ${r.firstAnswerMs==null?'–':Math.round(r.firstAnswerMs/1000)+'s'} | Visits: ${r.visits}`);
+    P(`Answer changes: ${Math.max(0,r.changes.length-1)}${r.changes.length?' | Answer history: ('+r.changes.map(c=>`${new Date(c.at).toLocaleTimeString()} at ${c.qTimeS}s: ${fmtAnswer(q,c.value)}`).join('; ')+')':''}`);
+    P(`Confidence: ${r.confidence||'none'} | Skipped: ${r.skipped?'yes':'no'} | Flagged: ${r.flagged?'yes':'no'} | Hint used: ${r.hintUsed?'yes':'no'} | Timed out: ${r.timedOut?'yes':'no'}`);
+    if(!g.correct)P(`Error tag: ${g.errorTag||'unclassified'}${d?' | Diagnosis: '+d.code+' ('+d.name+')':''}${g.why?' | Why: '+g.why:''}`);
+    if(!g.correct)P('Self-reported reason: '+(r.selfReason||'not given'));
+    if(q.explanation)P('Explanation: '+q.explanation);if(q.keyRule)P('Key rule: '+q.keyRule);
+  });
+  Object.keys(A.bd).forEach(k=>{hd('ACCURACY BY '+k.toUpperCase());P(txtTable([k,'Qs','Correct','Points','Accuracy'],A.bd[k].map(x=>[x.label,x.n,x.correct,fmtPts(x.earned)+'/'+fmtPts(x.possible),pctStr(x.pct)+(x.pct!=null&&x.pct<0.6?' !':'')])));});
+  P('(! = under 60%)');
+  hd('ERROR TYPES');P(A.tags.length?txtTable(['Error type','Count','Points lost','Questions'],A.tags.map(t=>[t.key,t.n,fmtPts(t.lost),ids(t.rows)])):'No errors.');
+  if(dk.length){hd('DIAGNOSES HIT');P(txtTable(['Code','Name','Hits','Questions'],dk.map(d=>{const f=A.diag.find(x=>x.key===d.code);return [d.code,d.name,f?f.n:0,f?ids(f.rows):'none'];})));}
+  hd('TOP MISCONCEPTIONS');P(A.whys.length?A.whys.map((w,i)=>`${i+1}. ${w.key} (${ids(w.rows)})`).join('\n'):'None recorded.');
+  hd('CONFUSION PAIRS');P(A.conf.length?A.conf.map(c=>`- ${c.key} (${ids(c.rows)})`).join('\n'):'None.');
+  hd('CONFIDENCE CALIBRATION');P(txtTable(['Confidence','Answered','Right','Accuracy'],A.cal.map(c=>[c.label,c.n,c.correct,pctStr(c.acc)])));
+  P('');P('Sure but wrong: '+(A.sureWrong.length?A.sureWrong.map(x=>qLabel(x)+' ('+x.q.id+')').join(', '):'none'));
+  P('Guessing but right: '+(A.guessRight.length?A.guessRight.map(x=>qLabel(x)+' ('+x.q.id+')').join(', '):'none'));
+  hd('SPEED / ACCURACY QUADRANTS');P('Fast = under 0.7x expected time, slow = over 1.5x.');P(txtTable(['Group','Count','Questions'],A.quads.map(q=>[q.label,q.rows.length,ids(q.rows)])));
+  P('');P(`Time spent on wrong answers: ${fmtTime(A.wasted)} (${pctStr(ratio(A.wasted,A.timeUsed))} of total)`);
+  hd('FATIGUE CHECK (by quarter)');P(txtTable(['Questions','Accuracy','Pace x expected'],A.quarters.map(q=>[q.label,pctStr(q.acc),q.pace==null?'–':q.pace.toFixed(2)])));
+  const b=A.beh;hd('BEHAVIOUR');
+  P(`Answer changes: ${b.changed} questions | right->wrong ${b.rw.length} (${ids(b.rw.map(c=>c.x))}) | wrong->right ${b.wr.length} (${ids(b.wr.map(c=>c.x))}) | wrong->wrong ${b.ww.length} | right->right ${b.rr.length}`);
+  P(`Skipped: ${b.skipped.length} (${ids(b.skipped)}) | answered later ${b.skippedBack.length} | right ${b.skippedRight.length}`);
+  P(`Hints: used on ${b.hint.length} | accuracy with ${pctStr(ratio(b.hint.filter(x=>x.g.correct).length,b.hint.length))} | without ${pctStr(ratio(b.noHint.filter(x=>x.g.correct).length,b.noHint.length))}`);
+  P(`Flagged: ${b.flagged.length} | Revisited: ${b.revisits.length} | Timed out: ${b.timedOut.length}`);
+  hd('RANKED FIX LIST');P(A.fixes.length?A.fixes.map((f,i)=>`${i+1}. ${f.title}\n   What: ${f.what}\n   Why: ${f.why}\n   Rule: ${f.rule}\n   Do next: ${f.action}`).join('\n'):'Nothing to fix.');
+  hd('STUDY PLAN');P(A.plan.length?A.plan.map((s,i)=>`${i+1}. ${s.label} (${pctStr(s.pct)}): ${s.first?'re-learn basics, then':'review mistakes, then'} ${s.count} practice questions`).join('\n'):'No weak areas.');
+  P('Timing: '+A.timeTip);
+  hd('HISTORY OF ATTEMPTS');
+  if(H){P(txtTable(['Date','Attempt','Score','Time'],H.h.map(a=>[new Date(a.date).toLocaleString(),a.label,pctStr(a.pct),fmtTime(a.timeS)])));
+    P('');H.trends.forEach(t=>P(`${t.topic}: ${t.vals.map(pctStr).join(' -> ')}`));
+    P('Repeated mistakes: '+(H.repeated.length?H.repeated.map(r=>`${r.x.q.id} (wrong ${r.times}x)`).join(', '):'none'));}
+  else P('This is the first stored attempt.');
+  return L.join('\n')+'\n';
+}
+function buildJson(A){
+  return {format:'diagnostic-quiz-results/1',subject:QUIZ.settings.subject,quizId:QUIZ.id,exportedAt:new Date().toISOString(),
+    settings:QUIZ.settings,diagnoses:QUIZ.diagnoses,
+    attempt:{label:S.label,mode:S.mode,startedAt:new Date(S.startedAt).toISOString(),endedAt:new Date(S.endedAt).toISOString(),limit:S.limit,activeSeconds:Math.round(A.timeUsed),autoSubmitted:S.autoSubmitted,visitLog:S.visitLog},
+    summary:{earned:A.earned,possible:A.possible,pct:A.p,grade:A.band,verdict:A.verdict},
+    questions:A.rows.map(x=>({id:x.id,position:x.pos+1,topic:x.q.topic,subtopic:x.q.subtopic,skill:x.q.skill,type:x.q.type,difficulty:x.q.difficulty,points:x.q.points,
+      expectedSeconds:x.q.expectedSeconds,prompt:x.q.prompt,answer:fmtAnswer(x.q,x.r.answer),correctAnswer:fmtCorrect(x.q),correct:x.g.correct,earned:x.earned,
+      timeSeconds:Math.round(x.time*10)/10,firstAnswerSeconds:x.r.firstAnswerMs==null?null:Math.round(x.r.firstAnswerMs/100)/10,visits:x.r.visits,changes:x.r.changes,
+      confidence:x.r.confidence,skipped:x.r.skipped,flagged:x.r.flagged,hintUsed:x.r.hintUsed,timedOut:x.r.timedOut,errorTag:x.g.correct?null:x.g.errorTag,
+      diagnosis:x.g.diagnosis||null,why:x.g.why||null,selfReason:x.r.selfReason})),
+    breakdowns:Object.fromEntries(Object.keys(A.bd).map(k=>[k,A.bd[k].map(g=>({label:g.label,n:g.n,correct:g.correct,earned:g.earned,possible:g.possible,pct:g.pct}))])),
+    fixList:A.fixes.map(f=>({title:f.title,what:f.what,why:f.why,rule:f.rule,action:f.action})),studyPlan:A.plan,timeTip:A.timeTip};
+}
+
+/* ---------- boot ---------- */
+function init(){
+  if(EMBEDDED.trim()){const r=loadSource(EMBEDDED);if(r.ok)return showStart();return showLoad({text:EMBEDDED,error:'The quiz inside this file has a problem: '+r.error,warnings:r.warnings});}
+  const saved=store.get('dqe-source');if(saved){const r=loadSource(saved);if(r.ok)return showStart();}
+  showLoad();
+}
+window.__dqe={parseTemplate,normalize,grade,loadSource,get S(){return S;},get QUIZ(){return QUIZ;},get A(){return LAST;},buildTxt:()=>buildTxt(LAST,historyData(LAST)),submit};
+try{init();}catch(e){app.innerHTML='<div class="card"><h2>Something went wrong</h2><p>'+esc(e.message)+'</p></div>';}
+})();
+</script>
+</body>
+</html>
