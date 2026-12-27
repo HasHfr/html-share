@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maze and puzzle guide</title>
+<meta name="claude:search" content="An interactive C++ homework guide for two console programs: a maze path validator and a number sliding puzzle. Twelve short sections with playable grids, step-by-step checks, C++ code with line-by-line notes, quick quizzes, an error lookup, a test checklist and practice questions. Calm white, pale yellow and blue look with a section list and adjustable text size. Also: C++ tutorial, 2D arrays, switch menu, 15 puzzle lesson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Rubik:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--fs:1;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1d2740,#e9ebf1);--soft:light-dark(#55607a,#adb5c6);--line:light-dark(#dcdfe8,#363b47);--stage:light-dark(#fff1c4,#23262e);--act:light-dark(#2752c8,#a9c0ff);--onact:light-dark(#ffffff,#14203f);--tint:light-dark(#eef2ff,#222a3f);--house:light-dark(#2752c8,#3a4a78);--tile:light-dark(#ffffff,#e9ebf1);--wall:light-dark(#33405f,#0f1219);--wallt:light-dark(#c9d2ea,#8d97ad);--me:#ffb42e;--way:light-dark(#ffe3a1,#f3d28b);--ok:light-dark(#0b6b57,#7fe0c6);--no:light-dark(#a81c43,#ff9db4);--code:light-dark(#f7f8fb,#101217)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;font-size:calc(16px*var(--fs));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}h3{font-size:1.3rem;margin:0 0 10px}
+p{margin:0 0 14px;max-width:66ch}li{margin-bottom:8px;max-width:66ch}ul,ol{padding-left:22px}
+button{font:600 1rem/1.25 Figtree,system-ui,sans-serif;min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid light-dark(#7d88a3,#6d778c);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background .12s}
+button:hover{background:var(--tint)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#next,.go{background:var(--act);color:var(--onact);border-color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+p code,li code,dd code,td code,.nt code{font-size:.9em;overflow-wrap:anywhere;background:var(--tint);padding:1px 6px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header>div:first-child{display:flex;align-items:center;gap:8px;padding:8px max(16px,2vw)}header h1{font-size:1.05rem;flex:1}
+#prog{display:flex;gap:3px;height:6px;padding-inline:max(16px,2vw)}#prog i{flex:1;background:var(--line);border-radius:3px}#prog i.done{background:var(--act)}#prog i.now{background:var(--me)}
+#side{display:none}
+.head{padding-top:clamp(20px,3vw,40px);padding-bottom:18px}.head .part{color:var(--soft);font-weight:600;margin-bottom:6px;font-size:1rem}.head h2+p{font-size:1.15rem;margin:12px 0 0}
+.jump{display:flex;gap:8px;margin-top:16px;overflow-x:auto;padding:4px}.jump button{flex:none;min-height:44px;padding:8px 14px;border-radius:22px}
+.band{background:var(--stage);border-radius:22px;padding:clamp(16px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.say{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;margin-top:12px;font-size:1.02rem}
+.say code{color:var(--act);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.band>div>.row:first-child,.band>div>.say:first-child{margin-top:0}
+.board{display:grid;gap:4px;background:var(--house);padding:10px;border-radius:18px;width:min(100%,420px);margin:auto}
+.board>*{aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;min-height:0;border-radius:6px;font:700 clamp(14px,3vw,20px) Rubik,sans-serif;background:var(--tile);color:#1d2740}
+.board>button:hover{background:var(--way)}
+.board>.trail{background:var(--way)}.board>.wall{background:var(--wall);color:var(--wallt)}.board>.wall.trail{background:var(--way);color:#1d2740}.board>.me{background:var(--me)}.board>.hit{outline:4px solid var(--me);outline-offset:-1px}
+.slide>*{font-size:clamp(22px,5vw,38px);border-radius:10px}.board.slide>.gap{background:transparent;box-shadow:inset 0 0 0 2px #ffffff55}
+#fc{place-items:normal;aspect-ratio:auto;display:block;min-height:230px;padding:24px;font:600 1.3rem/1.4 Rubik,sans-serif;text-align:left}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px;margin-top:12px}.keys button{min-height:56px;padding:0;font-size:1.25rem}.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}
+.body{padding-block:clamp(26px,4vw,44px);display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.simple{background:var(--tint);border-radius:18px;padding:20px 22px}.simple p{font-size:1.2rem;margin:0}
+.code{border:1px solid var(--line);border-radius:16px;overflow:clip;background:var(--code)}
+.code>div:first-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.code h3{flex:1 1 190px;margin:0;font-size:1.12rem}.code>div:first-child button{min-height:44px;padding:6px 14px}
+.lines{overflow-x:auto;container-type:inline-size;padding-block:10px}.lines>div{width:max-content;min-width:100%}
+.ln{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;min-height:0;padding:2px 16px 2px calc(34px + var(--i)*1ch);font:400 .97rem/1.7 "JetBrains Mono",monospace;white-space:pre;tab-size:4;position:relative;color:var(--ink)}
+button.ln{padding-block:5px}button.ln::before{content:"?";position:absolute;left:8px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--tint);color:var(--act);font:700 13px/19px Figtree,sans-serif;text-align:center}button.ln[aria-expanded=true]::before{background:var(--act);color:var(--onact)}button.ln[aria-expanded=true]{background:var(--tint)}button.ln:active{transform:none}button.ln:focus-visible{outline-offset:-3px}
+.nt{position:sticky;left:34px;width:min(calc(100cqw - 50px),64ch);white-space:normal;padding:4px 0 14px;font-size:1.02rem;line-height:1.55}
+.k{color:light-dark(#a3123a,#ff9db4);font-weight:600}.s{color:light-dark(#0b6b57,#7fe0c6)}.n{color:light-dark(#8a4b00,#ffcf6b)}.cm{color:var(--soft)}
+.quiz{border-top:1px solid var(--line);padding-top:28px}.quiz .opts{display:grid;gap:10px;max-width:760px}.quiz .opts button{text-align:left;font-weight:400;font-size:1.05rem;padding:12px 16px}
+.quiz .right{border:3px solid var(--ok)}.quiz .wrong{border:3px dashed var(--no)}
+.fb{min-height:28px;margin-top:12px;max-width:66ch}.fb b.y{color:var(--ok)}.fb b.x{color:var(--no)}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}footer>div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px}footer span{text-align:center;font-size:.95rem;color:var(--soft)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:86dvh;padding:20px;overflow:auto}dialog::backdrop{background:#0b1020a0}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.node{display:block;width:100%;text-align:left}.node small{display:block;font-weight:400;font-size:.9rem;margin-top:2px}.node.now{background:var(--act);color:var(--onact);border-color:var(--act)}
+.stem{width:2px;height:14px;background:var(--line);margin:auto}.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dt{font-weight:700;margin-top:14px}dd{margin:2px 0}
+.sw{border-radius:10px;padding:10px 14px;margin-bottom:6px;background:var(--bg);font:400 .95rem/1.4 "JetBrains Mono",monospace}.sw.on{background:var(--me);color:#1d2740;font-weight:600}.sw.off{color:var(--soft)}
+.chg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--bg);border-radius:10px;margin-bottom:6px}.chg.on{background:var(--me);color:#1d2740;font-weight:600}
+.tally{margin-top:14px}.tally div{background:var(--bg);border-radius:8px;overflow:hidden;margin:4px 0 12px}.tally i{display:block;height:24px;background:var(--house)}
+.tk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.tk input{width:24px;height:24px;flex:none;accent-color:#2752c8;margin:2px 0}
+input[type=range]{flex:1 1 160px;height:44px;accent-color:#2752c8}summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--act);min-height:44px}
+#skip{position:absolute;left:-999px;z-index:9;background:var(--act);color:var(--onact);padding:14px}#skip:focus{left:8px;top:8px}h2:focus{outline:0}
+.code h3 small{display:block;font:400 .9rem/1.4 "JetBrains Mono",monospace;color:var(--soft)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-size:.95rem}
+@media(min-width:761px){.head{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-top:18px;padding-bottom:14px}.head>*{grid-column:1/-1}.head .part{grid-area:1/1;align-self:center;margin:0}.jump{grid-area:1/2;margin:0}.head h2+p{margin-top:6px;max-width:none}.band{padding-block:20px}.board{max-width:min(420px,52vh)}}
+pre{tab-size:4}.board>.ix{background:none;color:#fff;aspect-ratio:auto;font-size:13px;min-height:16px}
+.dh{position:sticky;top:-20px;background:var(--bg);padding-block:12px;margin-top:-12px;z-index:1}
+#swN button{min-width:50px}footer button{flex:none}#where{white-space:nowrap}
+@media(pointer:coarse){button.ln{padding-block:9px}button.ln::before{top:12px}}
+@media(max-width:760px){.nm{display:none}header h1,header button{font-size:15px!important}.say{scroll-margin:100px}
+.cmd{white-space:pre-wrap;overflow-wrap:anywhere}
+.jump{flex-wrap:wrap;gap:6px;padding:0;overflow:visible}.jump button{padding:8px 11px;font-size:.95rem}
+.band:not([style]){gap:10px}.band:not([style])>div{display:contents}.band:not([style])>div>*{order:3;margin-top:0;margin-bottom:0}
+.band:not([style])>div:nth-child(2)>*{order:0}.band:not([style])>div>.say[aria-live]{order:1}.band:not([style])>div>.keys{order:2;margin-inline:auto}
+#mvQ{order:1!important}#mvA{order:2!important}#mvSay{order:2!important}.band>div>#hookVars,.band>div>#pzVars,.band>div>#shT{order:5!important}#rmN{order:-1!important}#rmN{gap:4px!important}#rmN button{flex:1;min-width:34px;padding:8px 2px}#rmSay{order:-1!important}
+.band .row{gap:6px}.band [data-sh]{flex:1 1 46%;padding:8px}}
+.cmd{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.95rem;margin:0 0 14px}
+.tst{border-top:1px solid var(--line);background:var(--bg);padding:4px 16px 8px}.tst p{margin:4px 0 10px}.tst pre{margin:0 0 12px;overflow-x:auto;font-size:.92rem;line-height:1.6;background:var(--code);border-radius:10px;padding:12px}.tst button{margin-bottom:8px}
+input[type=search]{width:100%;min-height:50px;font:1.05rem Figtree,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid light-dark(#7d88a3,#6d778c);background:var(--bg);color:var(--ink);margin-top:6px}
+.er{background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:8px}.er b{display:block}.er code{color:var(--no);font-weight:600;overflow-wrap:anywhere}.er p{margin:6px 0 0}
+.vals{background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:8px}.vals b{display:block;font:700 1.9rem/1.3 Rubik,sans-serif}.vals.on{background:var(--me);color:#1d2740}
+@media(min-width:1080px){
+ #mapBtn{display:none}
+ .app{display:grid;grid-template-columns:270px minmax(0,1fr)}
+ #side{display:block;position:sticky;top:72px;height:calc(100dvh - 72px);overflow-y:auto;padding:22px 14px 110px 20px;border-right:1px solid var(--line)}
+ #side p{font-weight:700;margin:18px 0 4px;color:var(--soft);font-size:.95rem}#side p:first-child{margin-top:0}
+ #side button{display:flex;gap:10px;width:100%;text-align:left;border:0;font-weight:400;min-height:44px;padding:9px 12px;align-items:center}
+ #side button i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--soft);font:700 13px/19px Figtree,sans-serif;text-align:center}#side button i.d{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+ #side button.now{background:var(--tint);font-weight:700}
+ footer{left:270px}
+}
+@media(max-width:760px){.band,.two{grid-template-columns:minmax(0,1fr)}.band>div:nth-child(2){order:-1}.board{width:min(100%,340px)}.keys{justify-content:center;grid-template-columns:repeat(3,72px)}
+ header button{padding:8px 11px}header h1{font-size:.95rem;line-height:1.15}.lines>div{width:100%}.ln{white-space:pre-wrap;overflow-wrap:break-word;padding-right:10px;font-size:.92rem;padding-left:calc(34px + 3ch + var(--i)*.5ch);text-indent:-3ch}.ln::before{text-indent:0}.nt{text-indent:0}footer button{padding-inline:14px;font-size:.95rem}#next{max-width:56vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a id="skip" href="#start">Skip to the lesson</a>
+<header><div><h1>Maze and puzzle guide</h1><button id="sizeBtn" aria-label="Change text size">Aa</button><button id="mapBtn">Map</button><button id="gloBtn">Glossary</button></div><div id="prog" role="img" aria-label="Progress"></div></header>
+<div class="app"><nav id="side" aria-label="Sections"></nav>
+<main>
+
+<section id="start" data-t="Play the maze first">
+<div class="wrap head">
+<p class="part">Start here</p><h2>You are about to build this maze</h2>
+<p>Get from S to E using the buttons or the W A S D keys. Watch the variables: besides the maze itself, your C++ program only keeps track of these four things.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="keys" data-keys="hook"><button>W</button><button>A</button><button>S</button><button>D</button></div>
+<div class="say" id="hookSay" aria-live="polite">You are on S. Pick a direction.</div>
+<div class="row"><button id="hookNew">New maze</button></div>
+</div><div><div class="board" data-ix id="hookB"></div><div class="say" id="hookVars"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>Both homework programs are the same machine: a grid of numbers, a rule that says which moves are legal, and a menu that repeats until you quit.</p></div>
+<div><h3>How to use this guide</h3><p>Every section goes: try it, read the idea, read the code, answer one question. Tap any code line with a question mark to see why it is there. The code pieces, typed in order, make two complete programs.</p><p>Plan on an evening for each assignment. Type the code yourself and compile after every piece, so an error can only be in the few lines you just added. The next section shows how.</p></div></div>
+<div class="quiz" data-q="start"></div></div>
+</section>
+
+<section id="setup" data-t="Before you code">
+<div class="wrap head">
+<p class="part">Start here</p><h2>One small sign decides if changes stay</h2>
+<p>Both programs pass their data to functions. Run the same function with and without <code>&amp;</code> and watch the value in <code>main</code>.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row" id="rfB"><button aria-pressed="true">Without &amp;</button><button aria-pressed="false">With &amp;</button></div>
+<div class="row"><button class="go" id="rfGo">Run the function</button></div>
+<div class="say" id="rfSay" aria-live="polite">Which value will main have afterwards?</div>
+</div><div id="rfV"></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>Without <code>&amp;</code> you give the function a photocopy. It can write on the copy, but your page stays clean. With <code>&amp;</code> it writes on your page.</p></div>
+<div><h3>The fuller picture</h3><p>A <code>struct</code> packs related variables under one name. If <code>g</code> is a <code>Game</code>, then <code>g.r</code> means "the r that belongs to g".</p><p>Use <code>Game &amp;g</code> when a function changes the game, and <code>const Game &amp;g</code> when it only looks. The compiler gives no warning if you forget the <code>&amp;</code>. The player just never moves.</p></div></div>
+<div><h3>How to compile</h3><p>Make two separate files, <code>maze.cpp</code> and <code>puzzle.cpp</code>. In a terminal, the first command checks a program that is not finished yet. No output means the code is correct C++. The other two build and run it.</p>
+<pre class="cmd">g++ -std=c++11 -Wall -c maze.cpp
+g++ -std=c++11 -Wall maze.cpp -o maze
+./maze</pre>
+<p>In Windows PowerShell, the last command is <code>.\maze.exe</code>. In Visual Studio or Code::Blocks, make one project per program and press Build and Run.</p>
+<p><b>Until the last piece there is no <code>main</code>.</b> If you see <code>undefined reference to 'main'</code> (or "entry point must be defined" in Visual Studio), nothing is broken: the program is only unfinished. Under each piece you will find a small test <code>main</code>. Paste it at the bottom, run it, compare the result, and delete it before you add the next piece.</p></div>
+<div><h3>What happens when someone types abc</h3><div class="band"><div><div class="row"><button class="go" id="ciNext">Next step</button><button id="ciReset">Start again</button></div><div class="say" id="ciSay" aria-live="polite"></div></div><div id="ciV"></div></div></div>
+<div class="quiz" data-q="setup"></div></div>
+</section>
+
+<section id="maze-grid" data-t="Store the maze">
+<div class="wrap head">
+<p class="part">Assignment 1: maze</p><h2>A maze is a table of 0s and 1s</h2>
+<p>Tap cells to see their address in the array. Then find the cell the challenge asks for.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="say" id="gridSay" aria-live="polite"></div>
+<div class="row"><label for="dens">Wall chance <b id="densV">30%</b></label><input type="range" id="dens" min="0" max="80" step="10" value="30"></div>
+<div class="row"><button id="gridNew">Generate again</button><button id="gridRoute" aria-pressed="false">Show the guaranteed route</button><button id="carve">Carve one step</button></div>
+</div><div><div class="board" data-ix id="gridB"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>It works like cinema seats: first the row, then the seat in that row. Both start counting from 0.</p></div>
+<div><h3>The fuller picture</h3><p><code>maze[r][c]</code> means row <code>r</code> down, column <code>c</code> across. That is the reverse of (x, y) in maths, and mixing them up is the most common bug here.</p><p>Random walls can seal off E. The fix is to walk from S to E, going only right or down, and clear every cell on the way. Set the wall chance to 80% and show the route: there is always a way through.</p></div></div>
+<div class="code" data-c="m1"></div><div class="code" data-c="m2"></div><div class="code" data-c="m3"></div>
+<div class="quiz" data-q="grid"></div></div>
+</section>
+
+<section id="maze-moves" data-t="Validate a move">
+<div class="wrap head">
+<p class="part">Assignment 1: maze</p><h2>Check first, move second</h2>
+<p>The yellow cell is the player. Predict what the program does with the key shown, then see which checks ran.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="say" id="mvQ"></div>
+<div class="row" id="mvA"><button data-a="ok">It moves</button><button data-a="edge">Blocked: edge</button><button data-a="wall">Blocked: wall</button></div>
+<div class="say" id="mvSay" aria-live="polite">Make your prediction.</div>
+<div class="row"><button id="mvNext">Next situation</button></div>
+</div><div><div class="board" data-ix id="mvB"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>Look before you step. Work out where you would land, ask if that place is allowed, and only then move.</p></div>
+<div><h3>The fuller picture</h3><p>The order matters. If you read <code>maze[nr][nc]</code> before checking the edges, <code>nr</code> could be -1. C++ does not stop you: it reads memory outside the array, which can crash or silently give nonsense.</p><p>Keeping the new position in separate variables <code>nr</code> and <code>nc</code> means a refused move needs no undo.</p></div></div>
+<div class="code" data-c="m4"></div><div class="code" data-c="m5"></div>
+<div class="quiz" data-q="moves"></div></div>
+</section>
+
+<section id="maze-menu" data-t="Build the menu">
+<div class="wrap head">
+<p class="part">Assignment 1: maze</p><h2>A switch that picks one job</h2>
+<p>Choose a menu number and see which lines run. Then remove the <code>break</code> lines and choose 3 again.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row" id="swN"></div>
+<div class="row"><button id="swBr" aria-pressed="false">Remove every break</button></div>
+<div class="say" id="swSay" aria-live="polite">Choose a number.</div>
+</div><div><div id="swL"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>A switch is a lift: it takes you to the floor you pressed. <code>break</code> is the door. Without it you ride past every floor below too.</p></div>
+<div><h3>The fuller picture</h3><p>The menu sits in a <code>do … while</code> loop, because it must appear at least once and repeat until the choice is 6. Each case should be a line or two that calls a function; that satisfies the "separate functions" requirement and keeps <code>main</code> readable.</p></div></div>
+<div class="code" data-c="m6"></div>
+<div class="quiz" data-q="menu"></div></div>
+</section>
+
+<section id="puzzle-slide" data-t="Slide the tiles">
+<div class="wrap head">
+<p class="part">Assignment 2: sliding puzzle</p><h2>Move the tile, not the gap</h2>
+<p>Before pressing W, guess which tile will go up. Tap tiles, or use W A S D.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row" id="pzS"><button aria-pressed="true">3 × 3</button><button aria-pressed="false">4 × 4</button><button aria-pressed="false">5 × 5</button></div>
+<div class="keys" data-keys="pz"><button>W</button><button>A</button><button>S</button><button>D</button></div>
+<div class="say" id="pzSay" aria-live="polite">Press a key to slide a tile.</div>
+<div class="row"><button id="pzNew">Shuffle</button><button id="pzEasy">Almost solved</button></div>
+</div><div><div class="board slide" id="pzB"></div><div class="say" id="pzVars"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>W means "a tile goes up". Only the tile under the gap has room to go up, so that is the one that moves.</p></div>
+<div><h3>The fuller picture</h3><p>When a tile goes up, the gap goes down. So in code, W looks at row <code>er + 1</code>, the opposite of the maze. You never search for the gap: remember its position in <code>er</code> and <code>ec</code>, and swap.</p><p>If that neighbour is outside the grid, no tile can make the move and it is refused. This one check covers both "adjacent to the empty space" and "within the grid".</p></div></div>
+<div class="code" data-c="p1"></div><div class="code" data-c="p2"></div><div class="code" data-c="p3"></div>
+<div class="quiz" data-q="slide"></div></div>
+</section>
+
+<section id="puzzle-shuffle" data-t="Shuffle it fairly">
+<div class="wrap head">
+<p class="part">Assignment 2: sliding puzzle</p><h2>Half of all random grids are impossible</h2>
+<p>Compare two ways to shuffle. Run each one 100 times and look at how many puzzles can be solved.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row"><button data-sh="r1">Random tiles, once</button><button data-sh="r100">Random tiles, 100 times</button></div>
+<div class="row"><button data-sh="s1">Legal slides, once</button><button data-sh="s100">Legal slides, 100 times</button></div>
+<div class="say" id="shSay" aria-live="polite">Pick a method.</div>
+</div><div><div class="board slide" id="shB"></div><div id="shT"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>If you mix a puzzle by sliding it, you can always slide it back. If you pull the tiles out and push them in anywhere, it may never go back.</p></div>
+<div><h3>The fuller picture</h3><p>Start from the solved grid and make hundreds of random legal moves. Every slide can be undone, so a solution must exist. You also reuse your <code>slide</code> function, so there is no new logic to get wrong.</p>
+<details><summary>Why exactly half?</summary><p>Count inversions: pairs of tiles where the bigger number comes first. On a 3 × 3 grid a slide never changes whether that count is even or odd. The solved grid has 0, which is even, so grids with an odd count can never be reached. On 4 × 4 the gap's row matters too, which is why shuffling with legal moves is the easier method.</p></details></div></div>
+<div class="code" data-c="p4"></div>
+<div class="quiz" data-q="shuffle"></div></div>
+</section>
+
+<section id="puzzle-win" data-t="Detect a win">
+<div class="wrap head">
+<p class="part">Assignment 2: sliding puzzle</p><h2>Compare each cell with what it should be</h2>
+<p>Choose a grid and step through the check, one cell at a time.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row" id="wnG"><button aria-pressed="true">Solved</button><button aria-pressed="false">Two swapped</button><button aria-pressed="false">Gap first</button></div>
+<div class="row"><button id="wnStep">Check next cell</button><button id="wnReset">Start again</button></div>
+<div class="say" id="wnSay" aria-live="polite">Nothing checked yet.</div>
+</div><div><div class="board slide" id="wnB"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>Read the grid like a page and count 1, 2, 3. If any number is not the one you expected, stop: it is not solved.</p></div>
+<div><h3>The fuller picture</h3><p>One wrong cell is enough to say no, but only the end of the loop is enough to say yes. So <code>return true</code> goes after the loops, never inside them.</p><p>The high score is the <em>fewest</em> moves. Keep an array indexed by grid size, so <code>best[4]</code> is the 4 × 4 record, and use 0 to mean "no record yet".</p></div></div>
+<div class="code" data-c="p5"></div>
+<div class="quiz" data-q="win"></div></div>
+</section>
+
+<section id="puzzle-menu" data-t="Add the R menu">
+<div class="wrap head">
+<p class="part">Assignment 2: sliding puzzle</p><h2>Seven options, five pieces of data</h2>
+<p>Tap an option to see what it changes and what it must leave alone. Compare 1, 4 and 5 closely.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row" id="rmN"></div>
+</div><div><div id="rmT"></div><div class="say" id="rmSay" aria-live="polite"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>New game deals a new puzzle. Restart gives you the same puzzle again. Resume closes the menu and touches nothing.</p></div>
+<div><h3>The fuller picture</h3><p>Restart only works if you saved a copy of the grid right after shuffling, which is what the <code>first</code> array is for. The menu function returns <code>true</code> to keep playing and <code>false</code> to quit, so the main loop decides when to stop.</p><p>The assignment does not say what happens to the move count after "Shuffle current grid". Here it goes back to 0, otherwise a lucky shuffle could earn an unfair record. Mention that choice in your comments.</p></div></div>
+<div class="code" data-c="p6"></div><div class="code" data-c="p7"></div>
+<div class="quiz" data-q="rmenu"></div></div>
+</section>
+
+<section id="fix-errors" data-t="When it breaks">
+<div class="wrap head">
+<p class="part">Both assignments</p><h2>Find out what went wrong</h2>
+<p>These are real messages and symptoms from beginner mistakes in these programs. Search for a word you see, or browse the list.</p>
+</div>
+<div class="wrap"><div class="band" style="grid-template-columns:minmax(0,1fr)"><div>
+<label for="erQ"><b>Search</b></label><input id="erQ" type="search" placeholder="wall, declared, same maze" autocomplete="off">
+<div class="row" id="erB"><button aria-pressed="true">All</button><button aria-pressed="false">Compiler messages</button><button aria-pressed="false">Wrong behaviour</button></div>
+<p id="erN" aria-live="polite" style="margin:14px 0 8px"></p><div id="erL"></div></div></div></div>
+<div class="wrap body">
+<div class="two"><div class="simple"><h3>In simple words</h3><p>Fix only the first error, then compile again. One missing bracket can cause ten messages.</p></div>
+<div><h3>When the program runs but is wrong</h3><p>Print what you think you know. Add <code>cout &lt;&lt; "r=" &lt;&lt; g.r &lt;&lt; " c=" &lt;&lt; g.c &lt;&lt; "\n";</code> before the line you doubt, and run the smallest case that fails. A 2 × 2 maze is much easier to follow than a 20 × 20 one.</p><p>The line number in a message is where the compiler got confused. The mistake is often on the line above.</p></div></div>
+<div class="quiz" data-q="errors"></div></div>
+</section>
+
+<section id="test-document" data-t="Test and document">
+<div class="wrap head">
+<p class="part">Both assignments</p><h2>Try to break it before your teacher does</h2>
+<p>Run each test and tick it off. Your ticks are remembered in this browser.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="say" id="tsSay" aria-live="polite"></div>
+</div><div class="say" style="margin:0"><b>Win the puzzle in seconds</b><p style="margin:8px 0">To test winning, change <code>p.size * p.size * 40</code> in <code>shuffle</code> to <code>3</code> for a moment. The puzzle is then at most 3 slides from solved. For a worse score, slide back and forth first. Change it back afterwards.</p><b>Win the maze in seconds</b><p style="margin:8px 0 0">Choose a 2 × 2 maze. Either <code>DS</code> or <code>SD</code> always works.</p></div></div></div>
+<div class="wrap body">
+<div class="two"><div><h3>Maze tests</h3><div id="ts1"></div></div><div><h3>Puzzle tests</h3><div id="ts2"></div></div></div>
+<div class="two" id="req"><div><h3>Maze requirements</h3><table><thead><tr><th>The task asks for</th><th>Where it is</th></tr></thead><tbody><tr><td>Maximum 20 × 20, global constant</td><td><code>MAX</code></td></tr><tr><td>Walls, paths, S and E</td><td><code>generateMaze</code>, <code>showMaze</code></td></tr><tr><td>Checked input</td><td><code>readInt</code>, <code>tryMove</code></td></tr><tr><td>Separate generation and validation</td><td><code>generateMaze</code>, <code>tryMove</code></td></tr><tr><td>Maze after each valid move</td><td><code>playPath</code></td></tr><tr><td>Menu with switch</td><td><code>main</code></td></tr><tr><td>Number of moves</td><td><code>moves</code></td></tr><tr><td>Description and screenshots</td><td>Your PDF</td></tr></tbody></table></div><div><h3>Puzzle requirements</h3><table><thead><tr><th>The task asks for</th><th>Where it is</th></tr></thead><tbody><tr><td>Maximum 5 × 5, constant</td><td><code>MAX</code></td></tr><tr><td>Three sizes from a menu</td><td><code>askSize</code></td></tr><tr><td>Valid moves only</td><td><code>slide</code></td></tr><tr><td>Solvable shuffle</td><td><code>shuffle</code></td></tr><tr><td>Even spacing</td><td><code>setw</code> in <code>showGrid</code></td></tr><tr><td>Win check</td><td><code>isSolved</code></td></tr><tr><td>High score per size</td><td><code>best</code>, <code>saveBest</code></td></tr><tr><td>R menu with switch</td><td><code>openMenu</code></td></tr><tr><td>Comments and screenshots</td><td>Your code and document</td></tr></tbody></table></div></div>
+<div class="two"><div><h3>What goes in the PDF</h3><ol><li><b>Description.</b> What the program does and how to use it, in one paragraph.</li><li><b>Implementation.</b> The data you store, then each function in one or two sentences, and why you chose it.</li><li><b>Screenshots.</b> For the maze: start screen, a valid path, a wall hit, an edge hit, a win, position, history, and bad input being refused. For the puzzle: size menu, all three grid sizes, a valid slide, a refused slide, the R menu, the score screen and a win.</li><li><b>Problems.</b> One bug you hit and how you found it. This is easy to write if you note bugs as you go.</li></ol></div>
+<div><h3>Check with your teacher</h3><p>Assignment 1 asks for a PDF. In Assignment 2 the last line of the task stops in the middle: "include screenshots on". Ask where the screenshots should go.</p><p>Also check the course rule on AI help. If it is allowed, say how you used it. Write the comments and PDF in your own words: explaining it yourself is the best test of whether you understand it.</p></div></div>
+<div class="quiz" data-q="test"></div></div>
+</section>
+
+<section id="recap" data-t="Prove you know it">
+<div class="wrap head">
+<p class="part">Finish</p><h2>Can you explain it without the code?</h2>
+<p>These are questions a teacher could ask. Answer out loud, then turn the card.</p>
+</div>
+<div class="wrap"><div class="band"><div>
+<div class="row"><button id="fcFlip">Show answer</button><button id="fcNext">Next question</button></div>
+</div><div class="board" style="display:block"><div id="fc" aria-live="polite"></div></div></div></div>
+<div class="wrap body">
+<div><h3>Change it yourself</h3><p>Small changes show whether the code is really yours. Try at least two without looking anything up.</p>
+<ul><li><b>Maze:</b> count refused moves for the whole maze. Add <code>int refused;</code>, set it to 0 in <code>generateMaze</code>, and add 1 before each <code>return false</code> in <code>tryMove</code>.</li><li><b>Maze:</b> let the user choose the wall chance.</li><li><b>Maze:</b> mark visited cells with <code>*</code> when printing.</li><li><b>Puzzle:</b> show how many tiles are already in the right place.</li><li><b>Puzzle:</b> save the high scores to a file with <code>&lt;fstream&gt;</code>, so they survive closing the program.</li></ul></div>
+<div class="simple"><h3>Five things to remember</h3><ul style="margin:0"><li>Row first, column second, both from 0.</li><li>Check the edges, then the wall, then move.</li><li>Every case ends with <code>break</code> or <code>return</code>.</li><li>Shuffle with legal moves, so the puzzle stays solvable.</li><li>Return true only after checking every cell.</li></ul></div>
+<div class="quiz" data-q="recap"></div></div>
+</section>
+</main></div>
+
+<footer><div class="wrap"><button id="back">Back</button><span id="where"></span><button id="next">Next</button></div></footer>
+<dialog id="mapD" aria-label="Lesson map"><div class="dh"><h3>Lesson map</h3><button data-close>Close</button></div><div id="mapC"></div></dialog>
+<dialog id="gloD" aria-label="Glossary"><div class="dh"><h3>Glossary</h3><button data-close>Close</button></div><dl>
+<dt>2D array</dt><dd>A table of values. You pick one with a row number and a column number.</dd>
+<dt>Index</dt><dd>A position number in an array. It starts at 0, so the last index of 8 items is 7.</dd>
+<dt>Constant</dt><dd>A named value that cannot change while the program runs, such as <code>const int MAX = 20;</code></dd>
+<dt>struct</dt><dd>Several related variables packed under one name, so you can pass them to a function together.</dd>
+<dt>Reference (&amp;)</dt><dd>Lets a function work on the original variable instead of a copy, so its changes stay.</dd>
+<dt>bool</dt><dd>A value that is either true or false.</dd>
+<dt>switch, case, break</dt><dd>Jump to the matching case, run it, and leave at <code>break</code>.</dd>
+<dt>Fall-through</dt><dd>Running on into the next case because <code>break</code> is missing.</dd>
+<dt>Seed</dt><dd>The starting number for <code>rand()</code>. Using the time gives different results on each run.</dd>
+<dt>rand() % n</dt><dd>A random number from 0 to n - 1. The % gives the remainder after dividing.</dd>
+<dt>cin.clear and cin.ignore</dt><dd>The first removes the error after bad input. The second throws away the text that is still waiting.</dd>
+<dt>cin.eof</dt><dd>True when the input has ended, so there is nothing more to read.</dd>
+<dt>&amp;&amp; and ||</dt><dd>"And" and "or". C++ skips the right side when the left side already decides the answer.</dd>
+<dt>a ? b : c</dt><dd>A short if: gives b when a is true, otherwise c.</dd>
+<dt>Prototype</dt><dd>The first line of a function followed by a semicolon. It lets you call the function before it is written.</dd>
+<dt>Inversion</dt><dd>A pair of tiles where the bigger number comes first.</dd></dl></dialog>
+
+<script id="cpp" type="text/plain">
+@@m1|1. Constants and data
+#include <iostream>
+#include <string>
+#include <cstdlib>~~Gives you rand, srand and exit.
+#include <ctime>~~Gives you time, used to seed the random numbers.
+#include <cctype>~~Gives you toupper, so w and W both work.
+using namespace std;
+
+const int MAX = 20;~~The task asks for the maximum size as a global constant. Arrays need a fixed size, so you always reserve 20 × 20 and use only part of it.
+
+struct Game {~~Everything about one game in one place. Without it, each function would need seven parameters.
+    int maze[MAX][MAX];~~1 is a wall, 0 is a path. S and E are not stored, because they are always the first and last cell.
+    int rows, cols;~~The part of the 20 × 20 table that is in use now.
+    int r, c;~~Where the player is now.
+    int moves;
+    string history;~~Each valid move adds one letter, so the history is simply a word like DDSD.
+};
+
+@@m2|2. Read numbers safely
+int readInt(string prompt, int low, int high) {~~One function validates the sizes and the menu, so you write the checking once.
+    int n;
+    while (true) {
+        cout << prompt;
+        if (cin >> n && cin.peek() == '\n' && n >= low && n <= high) {~~cin >> n is false if the user typed letters. peek looks at the next character: Enter must come right after the number, so 3abc and 4.5 are refused.
+            cin.ignore(1000, '\n');~~Throw away anything left on the line.
+            return n;
+        }
+        if (cin.eof()) exit(0);~~Input was closed. Without this line the loop would never end.
+        cin.clear();~~After bad input, cin refuses to read until you clear its error.
+        cin.ignore(1000, '\n');~~Remove the bad text, or cin would read the same letters again.
+        cout << "Enter a number from " << low << " to " << high << ".\n";
+    }
+}
+
+@@m3|3. Generate and print the maze
+void resetPlayer(Game &g) {~~The & means the function changes your real game, not a copy.
+    g.r = 0;
+    g.c = 0;
+    g.moves = 0;
+    g.history = "";
+}
+
+void generateMaze(Game &g) {
+    for (int r = 0; r < g.rows; r++)
+        for (int c = 0; c < g.cols; c++)
+            g.maze[r][c] = (rand() % 100 < 30) ? 1 : 0;~~rand() % 100 is a number from 0 to 99. It is below 30 about 30% of the time, and then the cell is a wall.
+
+    int r = 0, c = 0;~~Now carve one safe route, starting at S.
+    g.maze[0][0] = 0;
+    while (r < g.rows - 1 || c < g.cols - 1) {~~Continue until both the row and the column are the last ones.
+        if (r == g.rows - 1) c++;~~In the bottom row the only way left is right.
+        else if (c == g.cols - 1) r++;~~In the last column the only way left is down.
+        else if (rand() % 2 == 0) r++;~~Anywhere else, flip a coin: 0 means down, 1 means right.
+        else c++;
+        g.maze[r][c] = 0;~~Clear the cell. This is why E can always be reached.
+    }
+    resetPlayer(g);
+}
+
+void showMaze(const Game &g) {~~const promises that printing changes nothing.
+    cout << "\n";
+    for (int r = 0; r < g.rows; r++) {
+        for (int c = 0; c < g.cols; c++) {
+            if (r == g.r && c == g.c) cout << "@ ";~~The player is tested first, so @ covers S or E when you stand there.
+            else if (r == 0 && c == 0) cout << "S ";
+            else if (r == g.rows - 1 && c == g.cols - 1) cout << "E ";~~The last index is one less than the size.
+            else cout << g.maze[r][c] << " ";
+        }
+        cout << "\n";~~End the line after each full row.
+    }
+    cout << "Moves: " << g.moves << "\n";
+}
+
+@@m4|4. Validate one move
+// Moves the player one step. Returns false if an edge or wall is in the way.~~Your teacher wants comments. Write one line like this above each function: what it does and what it returns.
+bool tryMove(Game &g, char key) {~~Returns true if the move happened and false if it was refused.
+    int nr = g.r, nc = g.c;~~n is for new. The real position does not change yet.
+    switch (key) {
+        case 'W': nr--; break;~~Row 0 is at the top, so going up makes the row smaller.
+        case 'A': nc--; break;
+        case 'S': nr++; break;
+        case 'D': nc++; break;
+        default:~~Any other letter ends up here.
+            cout << key << " is not a move. Use W, A, S or D.\n";
+            return false;
+    }
+    if (nr < 0 || nr >= g.rows || nc < 0 || nc >= g.cols) {~~The edge check comes first, because the next check reads the array.
+        cout << key << " leaves the maze.\n";
+        return false;
+    }
+    if (g.maze[nr][nc] == 1) {~~Safe to read now: we know this cell exists.
+        cout << key << " hits a wall.\n";
+        return false;
+    }
+    g.r = nr;~~All checks passed, so now the player really moves.
+    g.c = nc;
+    g.moves++;
+    g.history += key;
+    return true;
+}
+
+@@m5|5. Follow a whole path
+bool atEnd(const Game &g) {
+    return g.r == g.rows - 1 && g.c == g.cols - 1;
+}
+
+void playPath(Game &g) {
+    string path;
+    cout << "Moves (for example DDSSD): ";
+    getline(cin, path);~~Reads the whole line. cin >> path would stop at the first space, and the rest would land in the menu.
+    resetPlayer(g);~~The task checks a path from start to end, so each attempt begins at S.
+    for (char key : path) {~~Takes the letters one at a time.
+        if (key == ' ') continue;~~Skip spaces, so D D S works like DDS.
+        if (!tryMove(g, toupper(key))) {~~The ! means not. A refused move ends the attempt.
+            cout << "Path is not valid.\n";
+            return;
+        }
+        showMaze(g);~~The task asks for the maze after each valid move.
+        if (atEnd(g)) {
+            cout << "You reached E in " << g.moves << " moves!\n";
+            return;
+        }
+    }
+    cout << "Valid so far, but E is not reached.\n";~~All letters were used and there was no error, but no win either.
+}
+
+@@m6|6. The menu and main
+void askSize(Game &g) {
+    g.rows = readInt("Rows (2-20): ", 2, MAX);
+    g.cols = readInt("Columns (2-20): ", 2, MAX);
+    generateMaze(g);
+}
+
+int main() {
+    srand(time(0));~~Seed once, at the start. Without it you get the same maze on every run.
+    Game g;
+    askSize(g);
+    showMaze(g);
+
+    int choice;~~Declared outside the loop, because the while at the bottom needs it.
+    do {
+        cout << "\n1. Generate new maze\n2. Change maze size\n"
+             << "3. Input and validate path\n4. Show current position\n"
+             << "5. Show path history\n6. Quit\n";
+        choice = readInt("Choose: ", 1, 6);
+        switch (choice) {
+            case 1:
+                generateMaze(g);~~Rows and columns stay the same, so the size does too.
+                showMaze(g);
+                break;~~Leave the switch, not the loop.
+            case 2:
+                askSize(g);
+                showMaze(g);
+                break;
+            case 3:
+                playPath(g);
+                break;
+            case 4:
+                cout << "Row " << g.r << ", column " << g.c << "\n";
+                break;
+            case 5:
+                cout << "History: " << (g.history.empty() ? "no moves yet" : g.history)
+                     << " (" << g.moves << " moves)\n";
+                break;
+            case 6:
+                cout << "Goodbye!\n";
+                break;
+        }
+    } while (choice != 6);~~After Goodbye the condition is false and the program ends.
+    return 0;
+}
+
+@@p1|1. Constants and data
+#include <iostream>
+#include <iomanip>~~Gives you setw, for columns that line up.
+#include <string>
+#include <cstdlib>
+#include <ctime>
+#include <cctype>
+using namespace std;
+
+const int MAX = 5;~~The largest grid is 5 × 5.
+
+struct Puzzle {
+    int grid[MAX][MAX];~~0 is the empty space.
+    int first[MAX][MAX];~~A copy of the grid right after shuffling, needed for Restart.
+    int size;
+    int er, ec;~~Row and column of the empty space. Remembering them saves a search on every move.
+    int moves;
+};
+
+int readInt(string prompt, int low, int high) {~~The same function as in the maze. If you started with the puzzle, read piece 2 of Store the maze: every line is explained there.
+    int n;
+    while (true) {
+        cout << prompt;
+        if (cin >> n && cin.peek() == '\n' && n >= low && n <= high) {
+            cin.ignore(1000, '\n');
+            return n;
+        }
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Enter a number from " << low << " to " << high << ".\n";
+    }
+}
+
+@@p2|2. Fill and print the grid
+void fillSolved(Puzzle &p) {
+    int n = 1;
+    for (int r = 0; r < p.size; r++)
+        for (int c = 0; c < p.size; c++)
+            p.grid[r][c] = n++;~~Use n, then add 1 to it. This writes 1, 2, 3 and so on.
+    p.er = p.size - 1;
+    p.ec = p.size - 1;
+    p.grid[p.er][p.ec] = 0;~~The last cell becomes the empty space.
+}
+
+void showGrid(const Puzzle &p) {
+    cout << "\n";
+    for (int r = 0; r < p.size; r++) {
+        for (int c = 0; c < p.size; c++) {
+            if (p.grid[r][c] == 0) cout << setw(4) << "_";
+            else cout << setw(4) << p.grid[r][c];~~Every number takes 4 characters, so 7 and 24 stay in line.
+        }
+        cout << "\n";
+    }
+    cout << "Moves: " << p.moves << "\n";
+}
+
+@@p3|3. Slide a tile
+// Slides one tile into the gap. Returns false if no tile can move that way.~~Write one comment like this above each function, in your own words.
+bool slide(Puzzle &p, char key) {~~The & lets the function change your real puzzle. Without it, only a copy would change.
+    int tr = p.er, tc = p.ec;~~t is for tile. We look for the tile that can make this move.
+    switch (key) {
+        case 'W': tr++; break;~~The tile that goes up is the one below the gap.
+        case 'S': tr--; break;
+        case 'A': tc++; break;~~The tile that goes left is the one right of the gap.
+        case 'D': tc--; break;
+        default: return false;
+    }
+    if (tr < 0 || tr >= p.size || tc < 0 || tc >= p.size)~~There is no tile on that side of the gap.
+        return false;
+    p.grid[p.er][p.ec] = p.grid[tr][tc];~~Put the tile into the gap.
+    p.grid[tr][tc] = 0;~~The tile's old place is the new gap.
+    p.er = tr;~~Remember where the gap went.
+    p.ec = tc;
+    return true;
+}
+
+@@p4|4. Shuffle so it can be solved
+bool isSolved(const Puzzle &p);~~A prototype. It promises the compiler that this function comes later in the file. Until you add it, the program compiles with -c but cannot run.
+
+void copyGrid(const int from[MAX][MAX], int to[MAX][MAX]) {~~C++ cannot copy an array with =, so copy it cell by cell.
+    for (int r = 0; r < MAX; r++)
+        for (int c = 0; c < MAX; c++)
+            to[r][c] = from[r][c];
+}
+
+void shuffle(Puzzle &p) {
+    const string keys = "WASD";
+    do {
+        for (int i = 0; i < p.size * p.size * 40; i++)~~Bigger grids need more mixing: 360 tries for 3 × 3 and 1000 for 5 × 5.
+            slide(p, keys[rand() % 4]);~~Some of these are refused at the edges. That does no harm.
+    } while (isSolved(p));~~In the rare case that it ends up solved, mix again.
+    p.moves = 0;~~The shuffle's own moves must not count for the player.
+    copyGrid(p.grid, p.first);
+}
+
+void newGame(Puzzle &p) {
+    fillSolved(p);
+    shuffle(p);
+}
+
+@@p5|5. Check for a win
+bool isSolved(const Puzzle &p) {
+    for (int r = 0; r < p.size; r++)
+        for (int c = 0; c < p.size; c++) {
+            int expected = r * p.size + c + 1;~~Full rows above, plus the position in this row, plus 1 because tiles start at 1.
+            if (expected == p.size * p.size) expected = 0;~~The last cell should be the gap.
+            if (p.grid[r][c] != expected) return false;~~One wrong cell is enough to stop.
+        }
+    return true;~~We only get here if every cell was right.
+}
+
+void saveBest(const Puzzle &p, int best[]) {~~Arrays are passed without a copy, so this changes the real one.
+    if (best[p.size] == 0 || p.moves < best[p.size]) {~~Save it if there is no record yet or this one is lower.
+        best[p.size] = p.moves;
+        cout << "New high score for this size!\n";
+    }
+}
+
+@@p6|6. The R menu
+void askSize(Puzzle &p) {
+    cout << "\n1. 3x3\n2. 4x4\n3. 5x5\n";
+    p.size = readInt("Grid size: ", 1, 3) + 2;~~Choice 1 becomes 3, 2 becomes 4 and 3 becomes 5.
+    newGame(p);
+}
+
+void showScore(const Puzzle &p, const int best[]) {
+    cout << "Current moves: " << p.moves << "\n";
+    for (int s = 3; s <= MAX; s++) {
+        cout << "Best " << s << "x" << s << ": ";
+        if (best[s] == 0) cout << "none yet\n";
+        else cout << best[s] << " moves\n";
+    }
+}
+
+bool openMenu(Puzzle &p, const int best[]) {~~Returns false only when the player wants to quit.
+    cout << "\n1. Start new game\n2. Change grid size\n3. Show current score\n"
+         << "4. Shuffle current grid\n5. Restart game\n6. Resume\n7. Quit\n";
+    switch (readInt("Choose: ", 1, 7)) {
+        case 1: newGame(p); break;
+        case 2: askSize(p); break;
+        case 3: showScore(p, best); break;
+        case 4: shuffle(p); break;~~Mixes from where the tiles are now, so it can still be solved.
+        case 5:
+            copyGrid(p.first, p.grid);~~Bring back the saved starting grid.
+            for (int r = 0; r < p.size; r++)~~The gap moved too, so find it again.
+                for (int c = 0; c < p.size; c++)
+                    if (p.grid[r][c] == 0) { p.er = r; p.ec = c; }
+            p.moves = 0;
+            break;
+        case 6: break;~~Resume: nothing to change.
+        case 7: return false;
+    }
+    return true;
+}
+
+@@p7|7. The game loop
+int main() {
+    srand(time(0));
+    int best[MAX + 1] = {0};~~Indexes 0 to 5, so best[5] exists. All start at 0, meaning no record.
+    Puzzle p;
+    askSize(p);
+
+    bool playing = true;
+    while (playing) {
+        showGrid(p);
+        cout << "W/A/S/D to slide, R for menu: ";
+        char key;
+        if (!(cin >> key)) break;~~Stop if the input is closed.
+        key = toupper(key);
+
+        if (key == 'R') {
+            playing = openMenu(p, best);~~Quit returns false, and the loop ends.
+        } else if (key != 'W' && key != 'A' && key != 'S' && key != 'D') {~~A wrong key gets its own message, different from a blocked slide.
+            cout << "Use W, A, S, D or R.\n";
+        } else if (slide(p, key)) {
+            p.moves++;~~Counted here and not in slide, because shuffle uses slide too.
+            if (isSolved(p)) {
+                showGrid(p);
+                cout << "Solved in " << p.moves << " moves!\n";
+                saveBest(p, best);
+                cout << "Here is a new puzzle:\n";~~Tells the player why the numbers are suddenly mixed again.
+                newGame(p);
+            }
+        } else {
+            cout << "That move is not possible.\n";
+        }
+    }
+    cout << "Goodbye!\n";
+    return 0;
+}
+</script>
+
+<script id="tst" type="text/plain">
+@@m1|It prints 3.
+int main() {
+    Game g;
+    g.rows = 3;
+    cout << g.rows << endl;
+}
+@@m2|Type abc, 1, 3abc and then 8. Only 8 is accepted, and it prints: You typed 8
+int main() {
+    int n = readInt("Number 2-20: ", 2, MAX);
+    cout << "You typed " << n << endl;
+}
+@@m3|You see 5 rows and 8 columns, with @ at the top left and E at the bottom right. Run it again after a second: the walls change.
+int main() {
+    srand(time(0));
+    Game g;
+    g.rows = 5;
+    g.cols = 8;
+    generateMaze(g);
+    showMaze(g);
+}
+@@m4|W leaves the maze, D hits a wall, X is not a move, S and D work. The last line is: SD 2
+int main() {
+    Game g;
+    g.rows = 2;
+    g.cols = 2;
+    g.maze[0][0] = 0; g.maze[0][1] = 1;
+    g.maze[1][0] = 0; g.maze[1][1] = 0;
+    resetPlayer(g);
+    for (char k : string("WDXSD")) tryMove(g, k);
+    cout << g.history << " " << g.moves << endl;
+}
+@@m5|This maze never changes, so you know the right answers. DSSDDS wins in 6 moves. D S S D D S does the same. S hits a wall. DD makes one move and then hits a wall. W leaves the maze. DXS stops at X. These runs are also good screenshots for your PDF.
+int main() {
+    Game g;
+    g.rows = 4;
+    g.cols = 4;
+    int t[4][4] = {{0, 0, 1, 0},
+                   {1, 0, 1, 0},
+                   {0, 0, 0, 0},
+                   {0, 1, 1, 0}};
+    for (int r = 0; r < 4; r++)
+        for (int c = 0; c < 4; c++)
+            g.maze[r][c] = t[r][c];
+    resetPlayer(g);
+    showMaze(g);
+    playPath(g);
+}
+@@p1|Type abc, 7 and then 4. Only 4 is accepted, and it prints: You typed 4
+int main() {
+    int n = readInt("Number 3-5: ", 3, MAX);
+    cout << "You typed " << n << endl;
+}
+@@p2|Three straight columns: 1 to 8, then _ in the last place.
+int main() {
+    Puzzle p;
+    p.size = 3;
+    p.moves = 0;
+    fillSolved(p);
+    showGrid(p);
+}
+@@p3|It prints 01: W is refused because nothing is below the gap, and S works. The gap is now in the middle row, on the right, and 6 is below it.
+int main() {
+    Puzzle p;
+    p.size = 3;
+    p.moves = 0;
+    fillSolved(p);
+    cout << slide(p, 'W') << slide(p, 'S');
+    showGrid(p);
+}
+@@p4|A mixed 3 x 3 grid, different each time. The first line is a stand-in for the real isSolved. Delete it together with this main.
+bool isSolved(const Puzzle &) { return false; }
+
+int main() {
+    srand(time(0));
+    Puzzle p;
+    p.size = 3;
+    newGame(p);
+    showGrid(p);
+}
+@@p5|It prints 10: solved at first, and no longer solved after one slide.
+int main() {
+    Puzzle p;
+    p.size = 3;
+    fillSolved(p);
+    cout << isSolved(p);
+    slide(p, 'S');
+    cout << isSolved(p) << endl;
+}
+@@p6|Run it once for each option. 7 ends with 0, all the others end with 1. Option 2 also asks for a size.
+int main() {
+    srand(time(0));
+    int best[MAX + 1] = {0};
+    Puzzle p;
+    p.size = 3;
+    newGame(p);
+    showGrid(p);
+    bool again = openMenu(p, best);
+    showGrid(p);
+    cout << again << endl;
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)],esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rnd=n=>Math.floor(Math.random()*n);
+const KEY='maze-puzzle-guide';let st={done:[],ticks:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.done)&&Array.isArray(x.ticks))st=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const press=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+/* code blocks */
+const kw=/(\/\/.*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|&lt;(?:iostream|iomanip|string|cstdlib|ctime|cctype)&gt;)|\b(int|char|bool|void|string|const|struct|return|if|else|for|while|do|switch|case|default|break|true|false|using|namespace)\b|\b(\d+)\b/g;
+const ind=c=>c.length-c.trimStart().length;
+const hl=s=>esc(s).replace(kw,(m,a,b,c,d)=>`<span class="${a?'cm':b?'s':c?'k':'n'}">${m}</span>`);
+const X={};$('tst').textContent.split(/^@@/m).slice(1).forEach(b=>{const i=b.indexOf('\n'),[id,t]=b.slice(0,i).split('|');X[id]={t,c:b.slice(i+1).trimEnd()}});
+const hl0=t=>t.split('\n').map(hl).join('\n');
+const C={};$('cpp').textContent.split(/^@@/m).slice(1).forEach(b=>{const i=b.indexOf('\n'),[id,t]=b.slice(0,i).split('|');C[id]={t,l:b.slice(i+1).trimEnd().split('\n').map(x=>x.split('~~'))}});
+all('.code').forEach(el=>{const b=C[el.dataset.c];
+ el.innerHTML=`<div><h3>${b.t}<small>${el.dataset.c[0]==='m'?'maze.cpp':'puzzle.cpp'}</small></h3><button class="ex" aria-pressed="false">Explain all</button><button class="cp">Copy</button></div><div class="lines"><div>${b.l.map(([c,n])=>n?`<button class="ln" style="--i:${ind(c)}" aria-expanded="false">${hl(c.trimStart())}</button><div class="nt" hidden>${esc(n)}</div>`:`<div class="ln" style="--i:${ind(c)}">${hl(c.trimStart())||' '}</div>`).join('')}</div></div>${X[el.dataset.c]?`<details class="tst"><summary>Test this piece</summary><p>${esc(X[el.dataset.c].t)}</p><pre>${hl0(X[el.dataset.c].c)}</pre><button class="ct">Copy test</button> Delete it before you add the next piece.</details>`:`<details class="tst" open><summary>This is the last piece</summary><p>Delete any test main that is left, then build and run the whole program. The file may contain only one main.</p><button class="cw">Copy the whole file</button> Use it to compare with your own version, or to send it from your phone to a computer.</details>`}`;
+ const set=(q,o)=>{q.setAttribute('aria-expanded',o);q.nextElementSibling.hidden=!o};
+ el.onclick=e=>{const q=e.target.closest('button');if(!q)return;
+  if(q.classList.contains('ln'))set(q,q.nextElementSibling.hidden);
+  else if(q.classList.contains('ex')){const o=q.getAttribute('aria-pressed')!=='true';q.setAttribute('aria-pressed',o);all('button.ln',el).forEach(x=>set(x,o))}
+  else{const o=q.dataset.o||(q.dataset.o=q.textContent);navigator.clipboard.writeText(q.classList.contains('cw')?Object.keys(C).filter(k=>k[0]===el.dataset.c[0]).map(k=>C[k].l.map(x=>x[0]).join('\n')).join('\n\n')+'\n':q.classList.contains('ct')?X[el.dataset.c].c+'\n':b.l.map(x=>x[0]).join('\n')+'\n').then(()=>q.textContent='Copied',()=>q.textContent='Select and copy by hand').then(()=>setTimeout(()=>q.textContent=o,1800))}}});
+
+/* quizzes: [question,[option,why,correct?]...] */
+const Q={
+start:['Which part do both programs share?',['A 2D array, a legal-move check and a repeating menu','That is the whole skeleton. Only the rules differ.',1],['Drawing graphics in a window','Both are console programs. They only print text.'],['Finding the shortest path automatically','Neither task asks for that. The user supplies the moves and you validate them.']],
+setup:['You wrote void resetPlayer(Game g) and moves never goes back to 0. Why?',['The function changes a copy. It needs Game &g','Without the & your real game is never touched, and the compiler does not warn you.',1],['A struct cannot be passed to a function','It can. It is copied unless you add &.'],['moves must be a global variable','A global would hide the problem. Passing by reference is the clean solution.']],
+errors:['The compiler shows 12 errors. What do you do first?',['Fix the first one and compile again','The others are often caused by the first and may disappear.',1],['Fix the last one, because it is the newest','The compiler reads from top to bottom, so the first message is closest to the cause.'],['Delete the piece and start over','Rarely needed. You compile after each piece, so the mistake is in the few lines you just added.']],
+grid:['The player is at maze[2][5]. Which cell is directly below?',['maze[3][5]','Down means the next row, and the column stays the same.',1],['maze[2][6]','That is one step right. The second number is the column.'],['maze[1][5]','That is one step up. Row 0 is at the top, so rows grow downwards.']],
+moves:['Why must the edge check come before the wall check?',['Because reading maze[-1][0] is outside the array','C++ will not warn you. You may get a crash or a random value.',1],['Because edges are more common than walls','How often it happens does not matter. The problem is reading a cell that does not exist.'],['The order makes no difference','It does: the wall check reads the array, so the index must already be proven safe.']],
+menu:['You choose 4 and the program shows the position and then the history. What is wrong?',['case 4 has no break','Execution falls through into case 5.',1],['The loop runs twice','Then the menu would be printed again between the two.'],['readInt returned 5','Then you would see only the history, not both.']],
+slide:['The gap is in the bottom row. The player presses W. What happens?',['Nothing: there is no tile below the gap','A tile going up must come from below, and that is outside the grid.',1],['The tile above the gap moves up','That tile has no gap above it to move into. It can only move down.'],['The gap moves up','That is what S does: the tile above slides down, so the gap goes up.']],
+shuffle:['Why shuffle by making legal moves?',['Each move can be undone, so a solution always exists','Reverse the shuffle and you are back at the solved grid.',1],['It is faster than placing tiles at random','It is slower, but still instant on a computer. Solvability is the reason.'],['It makes sure the gap ends in the corner','It does not, and the gap may start anywhere.']],
+win:['What happens if return true is inside the loop, after the if?',['It says solved after checking only the first cell','return leaves the function at once, so the other cells are never checked.',1],['Nothing changes','return ends the whole function immediately, not just this round of the loop.'],['It never says solved','The opposite: any grid with 1 in the first cell counts as solved.']],
+rmenu:['Why does Restart need the array called first?',['The current grid has changed, so the starting layout must be saved','You cannot work out the start from the current grid. You need the copy.',1],['To store the high scores','Those are in best, which Restart must not touch.'],['To put the tiles in order 1, 2, 3','That is fillSolved. Restart gives back the shuffled puzzle.']],
+test:['Which input tests your validation best?',['Typing abc where a number is expected','It puts cin into an error state, which loops forever if you forget cin.clear().',1],['Typing a normal size such as 8','Good as a first test, but it never reaches your validation code.'],['Pressing Quit','Worth doing, but it tests the menu and not the validation.']],
+recap:['Your teacher asks for diagonal moves in the maze: Q for up-left. What do you change?',['Add case \'Q\': nr--; nc--; break; to tryMove','The edge and wall checks already work for any new position. That is the benefit of nr and nc.',1],['Write a new checking function for diagonals','Not needed. The same checks work on nr and nc wherever they came from.'],['Change the maze array','The data stays the same. Only the rule for a new key is added.']]};
+const T=all('main>section');
+all('.quiz').forEach(el=>{const [q,...o]=Q[el.dataset.q],sec=el.closest('section').id;let k=o.map((x,i)=>i).sort(()=>Math.random()-.5);
+ el.innerHTML=`<h3>Quick check</h3><p>${esc(q)}</p><div class="opts">${k.map(i=>`<button data-i="${i}">${esc(o[i][0])}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=o[b.dataset.i];all('[data-i]',el).forEach(x=>x.className='');b.className=a[2]?'right':'wrong';
+  el.querySelector('.fb').innerHTML=`<b class="${a[2]?'y':'x'}">${a[2]?'✓ Correct.':'✗ Not quite.'}</b> ${esc(a[1])}${a[2]?'':' Try another answer.'}`;
+  if(a[2]&&!st.done.includes(sec)){st.done.push(sec);save();prog()}}});
+
+/* navigation */
+let cur=0;const GR=[['Begin',[0,1]],['Assignment 1: maze',[2,3,4]],['Assignment 2: puzzle',[5,6,7,8]],['Finish',[9,10,11]]];
+const prog=()=>{$('prog').innerHTML=T.map((s,i)=>`<i class="${st.done.includes(s.id)?'done':''} ${i===cur?'now':''}"></i>`).join('');$('prog').setAttribute('aria-label',`${st.done.length} of ${T.length} sections completed`);
+ const n=i=>{const s=T[i],d=st.done.includes(s.id);return `<button class="node ${i===cur?'now':''}" data-go="${i}">${s.dataset.t}<small>${i===cur?'You are here':d?'✓ Completed':'Not completed'}${i===cur&&d?', ✓ completed':''}</small></button>`},stem='<div class="stem"></div>',col=(t,a)=>`<div><p><b>${t}</b></p>${a.map(n).join(stem)}</div>`;
+ const sb=i=>{const x=T[i],d=st.done.includes(x.id);return `<button class="${i===cur?'now':''}" data-go="${i}" ${i===cur?'aria-current="page"':''}><i class="${d?'d':''}">${d?'✓':''}</i>${x.dataset.t}</button>`};$('side').innerHTML=GR.map(([t,a])=>`<p>${t}</p>`+a.map(sb).join('')).join('');
+ $('mapC').innerHTML=n(0)+stem+n(1)+stem+`<div class="fork">${col('Assignment 1',[2,3,4])}${col('Assignment 2',[5,6,7,8])}</div>`+stem+n(9)+stem+n(10)+stem+n(11)};
+const show=(i,push)=>{cur=Math.max(0,Math.min(T.length-1,i));T.forEach((s,j)=>s.hidden=j!==cur);$('back').disabled=!cur;$('next').disabled=cur===T.length-1;$('where').textContent=`${cur+1} of ${T.length}`;$('next').innerHTML=cur<T.length-1?`Next<span class="nm">: ${T[cur+1].dataset.t}</span>`:'Done';st.at=T[cur].id;save();prog();scrollTo(0,0);if(push){try{history.pushState(null,'','#'+T[cur].id)}catch(e){location.hash=T[cur].id}h2()}};
+const h2=()=>{const h=T[cur].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})};
+const route=()=>{const i=T.findIndex(s=>'#'+s.id===location.hash);show(i<0?Math.max(0,T.findIndex(s=>s.id===st.at)):i)};
+addEventListener('hashchange',route);addEventListener('popstate',route);
+$('back').onclick=()=>show(cur-1,1);$('next').onclick=()=>show(cur+1,1);
+$('side').onclick=e=>{const g=e.target.closest('[data-go]');if(g)show(+g.dataset.go,1)};
+const size=()=>document.documentElement.style.setProperty('--fs',[1,1.15,1.3][st.fs||0]);$('sizeBtn').onclick=()=>{const e=all('p,li,h3,.ln,button,.say,.board',T[cur]).find(x=>x.getBoundingClientRect().top>=80),y=e?.getBoundingClientRect().top;st.fs=((st.fs||0)+1)%3;size();save();if(e&&scrollY>40)scrollBy(0,e.getBoundingClientRect().top-y)};size();
+const hro=new ResizeObserver(()=>document.documentElement.style.scrollPaddingTop=document.querySelector('header').offsetHeight+12+'px');hro.observe(document.querySelector('header'));
+T.forEach(s=>{const go=[['Try it','.band'],['The idea','.two'],['The code','.code'],['Quick check','.quiz']].filter(x=>s.querySelector(x[1]));const j=document.createElement('div');j.className='jump';j.innerHTML=go.map((x,i)=>`<button data-j="${x[1]}">${s.id==='test-document'&&i===1?'Tests and PDF':x[0]}</button>`).join('');j.onclick=e=>{const b=e.target.closest('button');if(b)s.querySelector(b.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};s.querySelector('.head').append(j)});
+$('mapBtn').onclick=()=>$('mapD').showModal();$('gloBtn').onclick=()=>$('gloD').showModal();
+all('dialog').forEach(d=>d.onclick=e=>{const g=e.target.closest('[data-go]');if(g){d.close();show(+g.dataset.go,1)}else if(e.target===d||e.target.closest('[data-close]'))d.close()});
+
+/* maze engine, same rules as the C++ */
+const gen=(R,Cn,p)=>{const m=Array.from({length:R},()=>Array.from({length:Cn},()=>rnd(100)<p?1:0)),route=new Set(['0,0']);let r=0,c=0;m[0][0]=0;while(r<R-1||c<Cn-1){if(c===Cn-1||(r<R-1&&rnd(2)))r++;else c++;m[r][c]=0;route.add(r+','+c)}return{m,route}};
+const D={W:[-1,0],A:[0,-1],S:[1,0],D:[0,1]};
+const check=(m,r,c,k)=>{const nr=r+D[k][0],nc=c+D[k][1];return nr<0||nr>=m.length||nc<0||nc>=m[0].length?{nr,nc,s:'edge'}:{nr,nc,s:m[nr][nc]?'wall':'ok'}};
+const face=(m,r,c)=>r+c===0?'S':r===m.length-1&&c===m[0].length-1?'E':m[r][c];
+const draw=(el,m,f,tag='div')=>{const fp=el.contains(document.activeElement)&&document.activeElement.dataset.p;const ix='ix'in el.dataset;el.style.gridTemplateColumns=(ix?'18px ':'')+`repeat(${m[0].length},minmax(0,1fr))`;el.innerHTML=(ix?'<span class="ix"></span>'+m[0].map((_,c)=>`<span class="ix">${c}</span>`).join(''):'')+m.map((row,r)=>(ix?`<span class="ix">${r}</span>`:'')+row.map((v,c)=>{const [cls,t]=f(r,c,v);return `<${tag} class="${cls}" ${tag==='button'?`data-p="${r},${c}" aria-label="row ${r}, column ${c}, ${t||'gap'}"`:''}>${t}</${tag}>`}).join('')).join('');if(fp)el.querySelector(`[data-p="${fp}"]`)?.focus({preventScroll:true})};
+
+/* hook */
+let H;const hookDraw=()=>{draw($('hookB'),H.m,(r,c,v)=>[r===H.r&&c===H.c?'me':v?'wall':H.tr.has(r+','+c)?'trail':'',r===H.r&&c===H.c?'@':face(H.m,r,c)]);$('hookVars').innerHTML=`<code>r = ${H.r}, c = ${H.c}<br>moves = ${H.h.length}<br>history = "${H.h}"</code>`};
+const hookNew=()=>{H={...gen(8,8,34),r:0,c:0,h:'',tr:new Set(['0,0'])};$('hookSay').textContent='You are on S. Pick a direction.';hookDraw()};
+const hookKey=k=>{if(H.r===7&&H.c===7){$('hookSay').textContent='You already reached E. Press New maze to play again.';return}const x=check(H.m,H.r,H.c,k);if(x.s==='ok'){H.r=x.nr;H.c=x.nc;H.h+=k;H.tr.add(H.r+','+H.c);$('hookSay').textContent=H.r===7&&H.c===7?`You reached E in ${H.h.length} moves. The shortest route is 14.`:`${k} is valid. Now at row ${H.r}, column ${H.c}.`}else $('hookSay').textContent=x.s==='wall'?`${k} hits a wall: maze[${x.nr}][${x.nc}] is 1. Nothing changes.`:`${k} would leave the maze. Nothing changes.`;hookDraw()};
+$('hookNew').onclick=hookNew;hookNew();
+
+/* grid */
+let G,want,pick,rt=false;const ask=()=>{do want=[rnd(6),rnd(6)];while(want[0]===want[1]);};
+const gDraw=()=>draw($('gridB'),G.m,(r,c,v)=>[(v?'wall ':'')+(rt&&G.route.has(r+','+c)?'trail ':'')+(pick&&pick[0]===r&&pick[1]===c?'hit':''),face(G.m,r,c)],'button');
+const gNew=()=>{G=gen(6,6,+$('dens').value);pick=null;gDraw()};
+const gAsk=p=>$('gridSay').innerHTML=(p||'')+`Challenge: tap <code>maze[${want[0]}][${want[1]}]</code>.`;
+$('gridB').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const [r,c]=pick=b.dataset.p.split(',').map(Number);gDraw();let t=`That is <code>maze[${r}][${c}]</code>, value ${G.m[r][c]} (${G.m[r][c]?'wall':'path'}). `;
+ if(r===want[0]&&c===want[1]){ask();t+='✓ Found it. '}else if(r===want[1]&&c===want[0])t+='Row and column are swapped: the first number counts down. ';gAsk(t)};
+let cv=null;$('carve').onclick=()=>{const m=G.m,L=5;if(!cv||cv.G!==G||(cv.r===L&&cv.c===L)){G={m:Array.from({length:6},(_,r)=>Array.from({length:6},(_,c)=>r+c&&(rnd(100)<Math.max(50,+$('dens').value))?1:0)),route:new Set(['0,0'])};cv={G,r:0,c:0};rt=true;$('gridRoute').setAttribute('aria-pressed',true);pick=[0,0];gDraw();$('gridSay').innerHTML='New walls, and nothing is carved yet. The carver stands on S. Press again.';return}
+ let w;if(cv.r===L){cv.c++;w='bottom row, so it must go right'}else if(cv.c===L){cv.r++;w='last column, so it must go down'}else if(rnd(2)){cv.r++;w='coin flip: down'}else{cv.c++;w='coin flip: right'}
+ const was=G.m[cv.r][cv.c];G.m[cv.r][cv.c]=0;G.route.add(cv.r+','+cv.c);pick=[cv.r,cv.c];gDraw();$('gridSay').innerHTML=`<code>r = ${cv.r}, c = ${cv.c}</code>: ${w}. ${was?'A wall was here, so it is cleared.':'It was already a path.'}${cv.r===L&&cv.c===L?' Reached E, done.':''}`};
+$('gridNew').onclick=gNew;$('dens').oninput=()=>{$('densV').textContent=$('dens').value+'%';gNew()};$('gridRoute').onclick=e=>{rt=!rt;e.target.setAttribute('aria-pressed',rt);gDraw()};ask();gNew();gAsk();
+
+/* move checks */
+const MM=[[0,0,1,0,0],[1,0,1,0,1],[0,0,0,0,0],[0,1,1,1,0],[0,0,0,1,0]],MS=[[2,2,'W'],[2,1,'W'],[2,4,'D'],[4,1,'W'],[4,2,'S'],[2,3,'D'],[2,0,'A']];let mi=0;
+const mvDraw=()=>{const [r,c,k]=MS[mi];draw($('mvB'),MM,(a,b,v)=>[a===r&&b===c?'me':v?'wall':'',a===r&&b===c?'@':face(MM,a,b)]);$('mvQ').innerHTML=`Player at row ${r}, column ${c}. Key pressed: <code>${k}</code>`;$('mvSay').textContent='Make your prediction.';all('#mvA button').forEach(b=>b.removeAttribute('aria-pressed'))};
+$('mvA').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const [r,c,k]=MS[mi],x=check(MM,r,c,k);press(all('#mvA button'),b);
+ $('mvSay').innerHTML=`${b.dataset.a===x.s?'✓ Right.':'✗ Not this time.'}<br>New position: <code>nr = ${x.nr}, nc = ${x.nc}</code><br>Edge check: ${x.s==='edge'?'✗ outside, stop':'✓ inside'}<br>Wall check: ${x.s==='edge'?'never runs, and that is what keeps it safe':x.s==='wall'?`✗ maze[${x.nr}][${x.nc}] is 1, stop`:`✓ maze[${x.nr}][${x.nc}] is 0`}<br>Player: ${x.s==='ok'?'moves':'stays where it is'}`;$('mvSay').scrollIntoView({block:'nearest'})};
+$('mvNext').onclick=()=>{mi=(mi+1)%MS.length;mvDraw();const b=$('mvB').closest('.band');if(b.getBoundingClientRect().top<60)b.scrollIntoView({block:'start'})};mvDraw();
+
+/* switch */
+const SW=['generateMaze(g);','askSize(g);','playPath(g);','show position','show history','Goodbye!'];let sc=0,nob=false;
+const swDraw=()=>{$('swL').innerHTML=SW.map((s,i)=>{const on=sc&&(nob?i>=sc-1:i===sc-1);return `<div class="sw ${on?'on':sc?'off':''}">case ${i+1}: ${s} ${nob?'<s>break;</s>':'break;'}${on?' ◀ runs':''}</div>`}).join('');
+ if(sc)$('swSay').textContent=nob&&sc<6?`Choice ${sc} starts at case ${sc} and then falls through every case below, all the way to Goodbye.`:`Choice ${sc} runs case ${sc} only.`+(sc===6?' It is the last case, so even without break nothing follows it.':'')};
+$('swN').innerHTML=SW.map((s,i)=>`<button aria-pressed="false">${i+1}</button>`).join('');$('swN').onclick=e=>{const b=e.target.closest('button');if(b){sc=+b.textContent;press(all('#swN button'),b);swDraw()}};$('swBr').onclick=e=>{nob=!nob;e.target.setAttribute('aria-pressed',nob);swDraw()};swDraw();
+
+/* puzzle engine, same rules as the C++ */
+const solved=n=>({n,g:Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>(r*n+c+1)%(n*n))),er:n-1,ec:n-1});
+const TD={W:[1,0],S:[-1,0],A:[0,1],D:[0,-1]};
+const sl=(p,k)=>{const r=p.er+TD[k][0],c=p.ec+TD[k][1];if(r<0||c<0||r>=p.n||c>=p.n)return 0;const t=p.g[r][c];p.g[p.er][p.ec]=t;p.g[r][c]=0;p.er=r;p.ec=c;return t};
+const won=p=>p.g.flat().every((v,i)=>v===(i+1)%(p.n*p.n));
+const mix=(p,k)=>{do for(let i=0;i<k;i++)sl(p,'WASD'[rnd(4)]);while(won(p));return p};
+const pDraw=(el,g,f=()=>'',tag)=>draw(el,g,(r,c,v)=>[(v?'':'gap ')+f(r,c),v||''],tag);
+let P,pm=0,ps=3,best={};
+const pzV=()=>{pDraw($('pzB'),P.g,undefined,'button');$('pzVars').innerHTML=`<code>er = ${P.er}, ec = ${P.ec} (the gap)<br>moves = ${pm}<br>best[${ps}] = ${best[ps]||0}${best[ps]?'':' (none yet)'}</code>`};
+const pzNew=k=>{P=mix(solved(ps),k);pm=0;$('pzSay').textContent='Press a key to slide a tile.';pzV()};
+const NAME={W:'up',A:'left',S:'down',D:'right'},SIDE={W:'below',S:'above',A:'to the right of',D:'to the left of'};
+const pzKey=k=>{if(won(P)){$('pzSay').textContent='Solved. Press Shuffle for a new game.';return}const t=sl(P,k);if(!t)$('pzSay').textContent=`${k} is refused: there is no tile ${SIDE[k]} the gap.`;else{pm++;$('pzSay').textContent=`${k}: tile ${t} was ${SIDE[k]} the gap, so it slid ${NAME[k]}.`;if(won(P)){best[ps]=Math.min(best[ps]||1e9,pm);$('pzSay').textContent=`Solved in ${pm} moves.`}}pzV()};
+$('pzB').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const [r,c]=b.dataset.p.split(',').map(Number),k=Object.keys(TD).find(k=>P.er+TD[k][0]===r&&P.ec+TD[k][1]===c);if(k)pzKey(k);else if(P.g[r][c])$('pzSay').textContent=`Tile ${P.g[r][c]} is not next to the gap, so it cannot move.`};
+$('pzS').onclick=e=>{const b=e.target.closest('button');if(b){ps=parseInt(b.textContent);press(all('#pzS button'),b);pzNew(ps*ps*40)}};
+$('pzNew').onclick=()=>pzNew(ps*ps*40);$('pzEasy').onclick=()=>pzNew(5);pzNew(360);
+
+/* shuffle test */
+const tl={r:[0,0],s:[0,0]},inv=g=>{const a=g.flat().filter(Boolean);let n=0;a.forEach((x,i)=>a.slice(i+1).forEach(y=>n+=x>y));return n};
+const shT=()=>$('shT').innerHTML='<div class="tally" style="background:none">'+[['r','Random tiles'],['s','Legal slides']].map(([k,t])=>`<span>${t}: ${tl[k][0]?`${tl[k][1]} of ${tl[k][0]} solvable`:'not tried yet'}</span><div><i style="width:${tl[k][0]?tl[k][1]/tl[k][0]*100:0}%"></i></div>`).join('')+'</div>';
+all('[data-sh]').forEach(b=>b.onclick=()=>{const k=b.dataset.sh[0],n=+b.dataset.sh.slice(1);let g,ok,s=0;for(let i=0;i<n;i++){if(k==='r'){const a=[...Array(9).keys()];for(let j=8;j;j--){const q=rnd(j+1);[a[j],a[q]]=[a[q],a[j]]}g=[a.slice(0,3),a.slice(3,6),a.slice(6)]}else g=mix(solved(3),360).g;ok=inv(g)%2===0;s+=ok;tl[k][0]++;tl[k][1]+=ok}
+ pDraw($('shB'),g);$('shSay').textContent=n===1?`This grid has ${inv(g)} inversions, which is ${ok?'even: it can be solved.':'odd: it can never be solved.'}`:`${s} of these 100 can be solved. The grid shown is the last one.`;shT()});
+pDraw($('shB'),solved(3).g);shT();
+
+/* win check */
+const WG=[[[1,2,3],[4,5,6],[7,8,0]],[[1,2,3],[4,5,6],[8,7,0]],[[0,1,2],[3,4,5],[6,7,8]]];let wg=0,wi=0,bad=false;
+const wDraw=()=>pDraw($('wnB'),WG[wg],(r,c)=>r*3+c===wi-1?'hit':r*3+c<wi-1?'trail':'');
+const wReset=()=>{wi=0;bad=false;$('wnStep').disabled=false;$('wnSay').textContent='Nothing checked yet.';wDraw()};
+$('wnStep').onclick=()=>{const r=Math.floor(wi/3),c=wi%3,f=WG[wg][r][c],raw=r*3+c+1,x=raw===9?0:raw;wi++;bad=f!==x;$('wnSay').innerHTML=`<code>expected = ${r} * 3 + ${c} + 1 = ${raw}</code>${raw===9?', the last cell, so it becomes 0':''}. Found ${f}. `+(bad?'✗ Different: <code>return false</code>. The other cells are not checked.':wi===9?'✓ All nine match: <code>return true</code>.':'✓ Match, continue.');$('wnStep').disabled=bad||wi===9;wDraw()};
+$('wnReset').onclick=wReset;$('wnG').onclick=e=>{const b=e.target.closest('button');if(b){wg=all('#wnG button').indexOf(b);press(all('#wnG button'),b);wReset()}};wReset();
+
+/* R menu */
+const RF=['Tiles (grid)','Saved start (first)','Grid size','Moves','High scores (best)'],RM=[
+['Start new game',['New shuffle','New copy',0,'Back to 0',0],'Same size, new puzzle.'],['Change grid size',['New shuffle','New copy','You choose','Back to 0',0],'Each size keeps its own record, so the high scores stay.'],['Show current score',[0,0,0,0,0],'Only prints. Nothing may change.'],['Shuffle current grid',['Mixed further','New copy',0,'Back to 0',0],'Mixes from the current position, so it stays solvable.'],['Restart game',['Copied from first',0,0,'Back to 0',0],'The same puzzle again. This is the only option that reads the saved start.'],['Resume',[0,0,0,0,0],'Goes straight back to the game.'],['Quit',[0,0,0,0,0],'Returns false, and the loop in main ends.']];
+const rm=i=>{$('rmT').innerHTML=RF.map((f,j)=>{const v=RM[i][1][j];return `<div class="chg ${v?'on':''}"><span>${f}</span><span>${v||'Stays the same'}</span></div>`}).join('');$('rmSay').innerHTML=`<b>${i+1}. ${RM[i][0]}.</b> ${RM[i][2]}`;press(all('#rmN button'),all('#rmN button')[i])};
+$('rmN').innerHTML=RM.map((x,i)=>`<button aria-label="${i+1}. ${x[0]}">${i+1}<span class="nm">. ${x[0]}</span></button>`).join('');$('rmN').onclick=e=>{const b=e.target.closest('button');if(b)rm(all('#rmN button').indexOf(b))};rm(0);
+
+/* tests */
+const TS=[['Sizes 1, 21, abc and 3abc are refused, and it asks again','Sizes 2 × 2 and 20 × 20 both work','W as the first move says it leaves the maze','A path into a wall stops at the wall','A correct path reaches E and shows the number of moves','Lowercase wasd works, and D D S works like DDS','X in the middle of a path is refused','Option 1 keeps the size and clears the history','Position and history match the moves you made'],['All three sizes print in straight columns','A move with no tile on that side is refused and not counted','You can solve a 3 × 3 and see the win message','A better result replaces the high score, a worse one does not','A 3 × 3 record does not change the 4 × 4 record','Restart brings back exactly the same starting grid','After Shuffle and then Restart, you get the newly shuffled grid, and the first slide works','Resume changes nothing','Both r and R open the menu, and X shows a help message']];
+const tsC=()=>{$('tsSay').textContent=`${st.ticks.length} of ${TS.flat().length} tests passed`};
+TS.forEach((a,g)=>{$('ts'+(g+1)).innerHTML=a.map((t,i)=>`<label class="tk"><input type="checkbox" id="t${g}-${i}" ${st.ticks.includes(g+'-'+i)?'checked':''}><span>${t}</span></label>`).join('');$('ts'+(g+1)).onchange=e=>{const id=e.target.id.slice(1);st.ticks=st.ticks.filter(x=>x!==id);if(e.target.checked)st.ticks.push(id);save();tsC()}});tsC();
+
+/* reference demo */
+let ra=false,rr=false;const rf=()=>{$('rfV').innerHTML=`<pre class="cmd">${hl(`void move(Game ${ra?'&':''}g) {`)}\n${hl('    g.r = 5;')}\n}</pre><div class="vals ${rr?'on':''}">g.r inside the function<b>${rr?5:0}</b></div><div class="vals ${rr&&ra?'on':''}">g.r in main afterwards<b>${rr&&ra?5:0}</b></div>`;$('rfSay').textContent=!rr?'Which value will main have afterwards?':ra?'main has 5. The function worked on the original.':'main still has 0. Only the copy changed, and the copy is gone now.'};
+$('rfB').onclick=e=>{const b=e.target.closest('button');if(b){ra=all('#rfB button').indexOf(b)===1;rr=false;press(all('#rfB button'),b);rf()}};$('rfGo').onclick=()=>{rr=true;rf()};rf();
+/* cin demo */
+const CI=[['abc⏎','ready','The user typed abc and pressed Enter. The text waits to be read.'],['abc⏎','failed','cin >> n wants a number but finds a. It gives up, and the text stays there.'],['abc⏎','ready','cin.clear() removes the error. The text is still waiting.'],['(empty)','ready','cin.ignore(1000, \'\\n\') throws the text away, up to and including Enter.'],['8⏎','ready','The loop asks again, and the user types 8. This time it works. Without clear and ignore, the message would repeat forever.']];let ci=0;
+const cd=()=>{const [a,b,t]=CI[ci];$('ciV').innerHTML=`<div class="vals">Waiting text<b>${a}</b></div><div class="vals ${b==='failed'?'on':''}">State of cin<b>${b}</b></div>`;$('ciSay').textContent=`Step ${ci+1} of ${CI.length}. ${t}`;$('ciNext').disabled=ci===CI.length-1};$('ciNext').onclick=()=>{ci++;cd()};$('ciReset').onclick=()=>{ci=0;cd()};cd();
+/* error lookup: [type, sign, cause, fix] */
+const ER=[[1,"undefined reference to 'main'",'The program has no main yet.','Paste the test main under the piece, or check with -c.'],[1,"undefined reference to 'isSolved'",'You promised the function with a prototype but have not written it yet.','Add puzzle piece 5, or use the stand-in from the test of piece 4.'],[1,"multiple definition / redefinition of 'int main()'",'An old test main is still in the file.','Delete it. Only one main may exist.'],
+[1,"expected ';' after struct definition",'A struct ends with a semicolon, unlike a function.','Write }; at the end of the struct.'],[1,"'cout' was not declared in this scope",'The include or the namespace line is missing.','Add #include <iostream> and using namespace std;'],[1,"'askSize' was not declared in this scope",'A function is used above the place where it is written.','Move it above main, or add a prototype at the top.'],[1,"'choice' was not declared in this scope",'int choice; is inside the do block, but while at the bottom needs it.','Declare it before do.'],
+[1,"could not convert '\"W\"' to 'int'",'Double quotes make a text. A case needs a single character.',"Write 'W' with single quotes."],[1,'suggest parentheses around assignment used as truth value','You wrote = (store) where you meant == (compare).','Write if (g.maze[nr][nc] == 1).'],[1,"a function-definition is not allowed here before '{'",'A closing } is missing in the function above.','Count the brackets of the previous function.'],
+[2,'Every move says it hits a wall','= in place of == in the wall check. It writes a 1 into the maze.','Use ==. Always compile with -Wall, which warns about this.'],[2,'@ never leaves S, or moves stays 0','tryMove works on a copy.','Write Game &g.'],[2,'Moves shows a huge number like 521228112','The variable was never set. Often resetPlayer has no &.','Write Game &g, and call resetPlayer when the maze is generated.'],[2,'It hits a wall where the screen shows 0','Row and column are swapped.','Write maze[nr][nc], row first.'],
+[2,'One choice does two things','A menu case has no break.','End every case with break.'],[2,'S moves diagonally',"case 'S' has no break, so it also runs case 'D'.",'Add the break.'],[2,'An extra column, or E is not at the edge','A loop uses <= and runs one time too many.','Use c < g.cols, because indexes start at 0.'],[2,'Same maze or same puzzle every time','srand is missing, or it is called again inside the generator.','Call srand(time(0)) once, as the first line of main.'],
+[2,'A message repeats without end','cin is in its error state after someone typed letters.','Call cin.clear() and then cin.ignore(1000, \'\\n\').'],[2,'After D D S the menu complains','cin >> path stops at a space, and the menu reads the rest.','Use getline(cin, path) and skip the spaces.'],[2,'Typing ww makes two slides','cin >> key reads one letter at a time, and the second one waits for the next round.','This is normal. You can mention it in your PDF.']];
+let et=0;const ed=()=>{const q=$('erQ').value.trim().toLowerCase(),a=ER.filter(e=>(!et||e[0]===et)&&(!q||e.slice(1).join(' ').toLowerCase().includes(q)));$('erN').textContent=a.length?`${a.length} of ${ER.length} problems`:'Nothing found. Try one word from the message, such as declared or expected.';$('erL').innerHTML=a.map(e=>`<div class="er">${e[0]===1?`<code>${esc(e[1])}</code>`:`<b>${esc(e[1])}</b>`}<p>${esc(e[2])} <strong>Fix:</strong> ${esc(e[3])}</p></div>`).join('')};
+$('erQ').oninput=ed;$('erB').onclick=e=>{const b=e.target.closest('button');if(b){et=all('#erB button').indexOf(b);press(all('#erB button'),b);ed()}};ed();
+
+/* flashcards */
+const FC=[['Why does tryMove use nr and nc and not change r and c directly?','So the position changes only after every check has passed. A refused move then needs no undo.'],['How do you know E can always be reached?','After placing random walls, the program walks from S to E going only right or down, and clears each cell on that route.'],['What does the & in Game &g do?','It passes the original game and not a copy, so changes made in the function stay.'],['Why do you call srand only once?','It sets where the random sequence starts. Calling it again within the same second would restart the same sequence.'],['Why does W look at the row below the gap?','W moves a tile up. The only tile with room to go up is the one under the gap.'],['Why is the shuffled puzzle always solvable?','It is mixed with legal moves from the solved grid, and every legal move can be undone.'],['Why is moves++ in main and not in slide?','shuffle uses slide as well, and its moves must not count for the player.'],['Why does best have MAX + 1 elements?','The grid size is used as the index. For best[5] to exist, the array needs indexes 0 to 5, which is six elements.'],['What happens if the user types letters in the menu?','cin fails. The program clears the error, throws away the text and asks again.']];let fi=0,ff=false;
+const fc=()=>{$('fc').innerHTML=`<p style="font:400 1rem Figtree,sans-serif">Question ${fi+1} of ${FC.length}</p>${esc(FC[fi][0])}${ff?`<p style="font:400 1.1rem/1.5 Figtree,sans-serif;margin-top:16px">${esc(FC[fi][1])}</p>`:''}`;$('fcFlip').textContent=ff?'Hide answer':'Show answer'};
+$('fcFlip').onclick=()=>{ff=!ff;fc()};$('fcNext').onclick=()=>{fi=(fi+1)%FC.length;ff=false;fc()};fc();
+
+/* keys */
+const KH={hook:hookKey,pz:pzKey};all('[data-keys]').forEach(d=>d.onclick=e=>{const b=e.target.closest('button');if(b)KH[d.dataset.keys](b.textContent)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'))return;const k=e.key.toUpperCase(),d=T[cur].querySelector('[data-keys]');
+ if(d&&/^[WASD]$/.test(k)){const b=T[cur].querySelector('.board').getBoundingClientRect(),v=Math.min(b.bottom,innerHeight-70)-Math.max(b.top,70);if(v>b.height/2)KH[d.dataset.keys](k)}else if(k==='M')$('mapD').showModal();});
+route();if(!location.hash)try{history.replaceState(null,'','#'+T[cur].id)}catch(e){}
+$('skip').onclick=e=>{e.preventDefault();h2()};
+}
+</script>
+</body>
+</html>
